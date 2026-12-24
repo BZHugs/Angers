@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Angers vu d’avion</title>
-<meta name="description" content="Angers vu d'avion : l'atlas « Angers vu du ciel, 1923-2025 », « Angers, même point de vue » (photos obliques et vue actuelle), « Angers, lieu par lieu » (huit quartiers et monuments) et la planche de la crue de janvier 1995. Bandeau interactif du centre-ville à six époques. Fond ardoise, adapté au téléphone.">
+<meta name="description" content="Angers vu d'avion : l'atlas « Angers vu du ciel, 1923-2025 », « Angers, même point de vue » (photos obliques et vue actuelle), « Angers, lieu par lieu » (huit quartiers et monuments) la planche de la crue de janvier 1995 et le récit « La rive et la route » (voies sur berge, Saint-Serge, ponts). Bandeau interactif du centre-ville à six époques. Fond ardoise, adapté au téléphone.">
 <link rel="stylesheet" href="polices/polices.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23222a35'/%3E%3Cpath d='M4 16h24' stroke='%23f0e7d6' stroke-width='0'/%3E%3Crect x='6' y='6' width='9' height='20' fill='%23bfc3c4'/%3E%3Crect x='17' y='6' width='9' height='20' fill='%23ff5c3d'/%3E%3C/svg%3E">
 <style>
@@ -30,7 +30,7 @@ h1{font-size:clamp(40px,6.6vw,92px)}#tete p{margin:0;max-width:52ch;font-size:cl
 .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v img+img{clip-path:inset(0 0 0 var(--c,50%));transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}
 .v i{position:absolute;top:0;bottom:0;left:var(--c,50%);width:3px;margin-left:-1.5px;background:var(--rouge);transition:left .5s cubic-bezier(.2,.7,.2,1)}
 .v em{position:absolute;bottom:10px;font-style:normal;font-weight:600;font-size:16px;line-height:1;background:#171d26e6;border-radius:4px;padding:7px 9px}.v em:first-of-type{left:10px}.v em:last-of-type{right:10px}.v.haut em{bottom:auto;top:10px}
-.p h2 a{text-decoration:none}.liens{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+@media(min-width:761px){.p.large{grid-column:1/-1}.p.large .v{aspect-ratio:21/9}}.p h2 a{text-decoration:none}.liens{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .liens a{font-weight:600;font-size:15px;line-height:1;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:4px;background:var(--clair);text-decoration:none;white-space:nowrap}.liens .o{background:var(--tuffeau);color:var(--nuit)}
 @media(hover:hover){.p:hover .v{--c:26%}.liens a:hover{background:#435266}.liens .o:hover{background:#fff8ea}.p h2 a:hover{text-decoration:underline;text-decoration-color:var(--rouge);text-decoration-thickness:3px;text-underline-offset:6px}}
 footer{background:var(--nuit);color:var(--doux);font-size:14px}footer p{margin:0;padding-block:18px;max-width:100ch}
@@ -59,6 +59,9 @@ footer{background:var(--nuit);color:var(--doux);font-size:14px}footer p{margin:0
 <article class="p"><a class="v" href="crue-1995/index.html" tabindex="-1" aria-hidden="true"><img src="img/crue-1.webp" alt=""><img src="img/crue-2.webp" alt=""><i></i><em>31 janvier 1995</em><em>Aujourd’hui</em></a>
 <h2><a href="crue-1995/index.html">La crue de janvier 1995</a></h2><p>La Maine à 6,66 mètres, de l’île Saint-Aubin au lac de Maine : soixante clichés pris au lendemain du pic, assemblés en une seule planche.</p>
 <div class="liens"><a class="o" href="crue-1995/index.html">Ouvrir la planche</a><a href="crue-1995/index.html#centre">Le centre</a><a href="crue-1995/index.html#saint-serge">Saint-Serge</a><a href="crue-1995/index.html#lac-de-maine">Lac de Maine</a><a href="crue-1995/index.html#ile-saint-aubin">Île Saint-Aubin</a></div></article>
+<article class="p large"><a class="v" href="rive-et-route/index.html" tabindex="-1" aria-hidden="true"><img src="img/rive-1.webp" alt=""><img src="img/rive-2.webp" alt=""><i></i><em>1960</em><em>2025</em></a>
+<h2><a href="rive-et-route/index.html">La rive et la route</a></h2><p>Comment Angers a changé son port en voie rapide, ses prés inondables en quartier, et ajouté quatre ponts à la Maine. Le récit défile, la photo suit.</p>
+<div class="liens"><a class="o" href="rive-et-route/index.html">Lire le récit</a><a href="rive-et-route/index.html#berges">Les voies sur berge</a><a href="rive-et-route/index.html#saint-serge">Saint-Serge</a><a href="rive-et-route/index.html#ponts">Les ponts</a></div></article>
 </div>
 </main>
 <footer><div class="in"><p>Photographies aériennes et orthophotographies © IGN, Remonter le temps et BD ORTHO. Vue actuelle de biais : Google.</p></div></footer>
