@@ -197,7 +197,10 @@ function show(i,push){
  cadrer();const loin=push&&remonter();if(!vire){let vu=true;try{vu=!!localStorage.getItem('angers-guide')}catch{}if(!push&&!vu&&!cible&&!calme())setTimeout(()=>{if(cur===i&&!cible&&!encours)guide()},900);else balancer(loin?900:push?250:700)}
 }
 // démonstration : le rideau se balance puis se pose au milieu ; le moindre geste l'arrête
-let demo=0,jeu=0,finir=null,tuto=0,encours=false;const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,tactile=matchMedia('(pointer:coarse)');
+let demo=0,jeu=0,finir=null,tuto=0,encours=false;const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+// téléphone et tablette : au doigt ; ordinateur : à la souris, sauf si le dernier geste était tactile
+let souris=null;for(const t of ['pointermove','pointerdown'])addEventListener(t,e=>{souris=e.pointerType==='mouse'},{capture:true,passive:true});
+const auDoigt=()=>/Android|iPhone|iPad/.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches||souris===false;
 function cesser(c){jeu++;finir?.();finir=null;if(!demo)return;cancelAnimationFrame(demo);demo=0;if(!c){x=50;draw()}}
 async function balancer(att,force){
  cesser(1);const n=jeu;if(cible||(calme()&&!force))return;
@@ -211,14 +214,14 @@ const dire=(k,t)=>{$('aide').hidden=false;$('mot').textContent=t;[...$('pas').ch
 function arreter(){if(!encours)return;tuto++;encours=false;$('aide').hidden=true;doigt(1,0,-99,0);doigt(2,0,-99,0)}
 async function guide(){
  arreter();cesser();lacher();if(sel>=0)cadrer();encours=true;const n=++tuto,att=async ms=>{await new Promise(r=>setTimeout(r,ms));if(n!==tuto)throw 0},anime=async(ms,g)=>{const t0=performance.now();for(;;){const t=await new Promise(requestAnimationFrame);if(n!==tuto)throw 0;const k=Math.min(1,Math.max(0,(t-t0)/ms));g(k<.5?2*k*k:1-(2-2*k)**2/2);if(k===1)return}};
- const T=tactile.matches,ou=()=>$('vue').getBoundingClientRect(),taper=async(a,b)=>{const r=ou();await anime(550,k=>doigt(1,r.left+W/2+(a-W/2)*k,r.top+H*.86+(b-H*.86)*k));$('doigt1').classList.add('tape');await att(260);$('doigt1').classList.remove('tape')};
+ const T=auDoigt();let place=null;const ou=()=>$('vue').getBoundingClientRect(),taper=async(a,b,fois=1)=>{const r=ou(),[u,v]=place||[W/2,H*.86];if(Math.hypot(a-u,b-v)>4)await anime(550,k=>doigt(1,r.left+u+(a-u)*k,r.top+v+(b-v)*k));else doigt(1,r.left+a,r.top+b);place=[a,b];for(let n=0;n<fois;n++){if(n)await att(90);$('doigt1').classList.add('tape');try{await att(fois>1?170:260)}finally{$('doigt1').classList.remove('tape')}}};
  try{try{localStorage.setItem('angers-guide','1')}catch{}
   if(remonter())await att(900);if(mode!=='rideau')setMode('rideau');if($('vue').classList.contains('sans'))$('nums').click();
   dire(0,'Faites glisser le trait rouge pour comparer les deux époques.');await balancer(500,true);if(n!==tuto)throw 0;await att(500);
   const [bw,bh]=base(),k=V[cur].voir.map(([,a,b],i)=>[Math.hypot((a-.5)*1.2,b-.45)+(a<.12||a>.88?1:0),i]).sort((a,b)=>a[0]-b[0])[0][1],[,a,b]=V[cur].voir[k];
-  dire(1,(T?'Touchez':'Cliquez sur')+' un numéro pour voir l’endroit de près.');await taper(tx+a*bw*z,ty+b*bh*z);choisir(k,true);doigt(1,0,-99,0);await att(2700);
-  dire(2,T?'Pincez, ou touchez la photo, pour revenir à la vue entière.':'Cliquez sur la photo pour revenir à la vue entière.');await att(500);
-  if(T){const z0=z,x0=tx,y0=ty,z1=depart(),r=ou();await anime(1100,k=>{const e=100-68*k;doigt(1,r.left+W/2-e,r.top+H/2+e*.5);doigt(2,r.left+W/2+e,r.top+H/2-e*.5);z=z0+(z1-z0)*k;tx=x0+((W-bw*z1)/2-x0)*k;ty=y0+((H-bh*z1)/2-y0)*k;draw()});doigt(2,0,-99,0)}else await taper(W*.35,H*.4);
+  dire(1,(T?'Touchez':'Cliquez sur')+' un numéro pour voir l’endroit de près.');await taper(tx+a*bw*z,ty+b*bh*z);choisir(k,true);if(T)doigt(1,0,-99,0);await att(1200);
+  dire(2,T?'Pincez, ou touchez la photo, pour revenir à la vue entière.':'Double-cliquez sur la photo pour revenir à la vue entière, ou pour zoomer.');await att(150);
+  if(T){const z0=z,x0=tx,y0=ty,z1=depart(),r=ou();await anime(1100,k=>{const e=100-68*k;doigt(1,r.left+W/2-e,r.top+H/2+e*.5);doigt(2,r.left+W/2+e,r.top+H/2-e*.5);z=z0+(z1-z0)*k;tx=x0+((W-bw*z1)/2-x0)*k;ty=y0+((H-bh*z1)/2-y0)*k;draw()});doigt(2,0,-99,0)}else{const c=[W*.62,H*.45];await taper(...c,2);cadrer();await att(900);await taper(...c,2);zoom(2.5,...c);await att(900);await taper(...c,2)}
   cadrer();doigt(1,0,-99,0);await att(1000);
   const y0=scrollY,L=$('liste'),fond=()=>document.documentElement.scrollHeight-innerHeight,vers=(e,part)=>Math.max(0,Math.min(fond(),scrollY+e.getBoundingClientRect().top-innerHeight*part)),aller2=async(y,ms)=>{const a=scrollY;if(Math.abs(y-a)>4)await anime(ms,k=>scrollTo(0,a+(y-a)*k))};
   const bande=L.scrollWidth>L.clientWidth+20;dire(3,bande?'Faites défiler les photos pour changer de point de vue ou d’époque.':(T?'Touchez':'Cliquez sur')+' une autre photo pour changer de point de vue ou d’époque.');
@@ -240,8 +243,8 @@ $('vue').onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=loc(e);pts.se
  if(!drag)return;if(drag.k>=0){if(Math.hypot(p[0]-drag.p[0],p[1]-drag.p[1])<6)return;drag.k=-1}if(drag.rideau)return glisser(p[0]/W*100+drag.dx);{tx=drag.tx+p[0]-drag.p[0];ty=drag.ty+p[1]-drag.p[1];touche=true}draw()};
 $('vue').onpointerup=$('vue').onpointercancel=e=>{const q=pts.get(e.pointerId),d=drag;pts.delete(e.pointerId);drag=null;if(pts.size<2)pinch=null;
  // toucher un repère
- if(e.type!=='pointerup'||!d||!q)return;if(d.k>=0)choisir(d.k);else if(sel>=0&&!d.rideau&&Math.hypot(q[0]-d.p[0],q[1]-d.p[1])<6)cadrer()};
-$('vue').ondblclick=e=>{const p=loc(e);z>depart()*1.05?cadrer():zoom(2.5,...p)};
+ if(e.type!=='pointerup'||!d||!q)return;if(d.k>=0){choisir(d.k);saut=performance.now()}else if(sel>=0&&e.pointerType!=='mouse'&&!d.rideau&&Math.hypot(q[0]-d.p[0],q[1]-d.p[1])<6){cadrer();saut=performance.now()}};
+let saut=-1e4;$('vue').ondblclick=e=>{if(performance.now()-saut<600)return;const p=loc(e);z>depart()*1.05?cadrer():zoom(2.5,...p)};
 $('vue').addEventListener('wheel',e=>{if(!e.ctrlKey&&!touche&&!$('scene').classList.contains('plein'))return;e.preventDefault();zoom(Math.exp(-e.deltaY*.0018),...loc(e));if(z<=1.001)touche=false},{passive:false});
 $('pos').oninput=e=>glisser(+e.target.value);$('rideau').onclick=()=>setMode('rideau');$('fondu').onclick=()=>setMode('fondu');$('plus').onclick=()=>zoom(1.5);$('moins').onclick=()=>zoom(1/1.5);
 $('nums').onclick=()=>{const s=$('vue').classList.toggle('sans');$('nums').setAttribute('aria-pressed',!s)};
