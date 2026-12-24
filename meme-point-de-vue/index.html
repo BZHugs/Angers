@@ -29,7 +29,7 @@ header .in{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify
 h1{font-size:clamp(28px,3.4vw,42px)}header p{margin:0;color:var(--doux)}
 </style>
 <main>
-<header><div class="in"><a class="retour" href="../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg><span>Accueil</span></a><h1>Angers, même point de vue</h1><p>Trente et une photos prises du ciel ou du haut de la cathédrale entre 1908 et 1956, et la ville d’aujourd’hui vue de la même place.</p></div></header>
+<header><div class="in"><a class="retour" href="../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg><span>Accueil</span></a><h1>Angers, même point de vue</h1><p>Trente et une photos prises du ciel ou du haut de la cathédrale entre 1908 et 1956, et la ville d’aujourd’hui vue de la même place. <button id="revoir">Mode d’emploi</button></p></div></header>
 
 <style>
 #scene{background:var(--nuit)}
@@ -69,6 +69,10 @@ h1{font-size:clamp(28px,3.4vw,42px)}header p{margin:0;color:var(--doux)}
 @media(max-width:899px),(max-height:520px){#tour{padding:12px 16px 0;background:var(--nuit);text-align:center}#ici{display:block;margin:0;font:600 20px/1.2 "Barlow Semi Condensed","Arial Narrow",sans-serif}#ici small{display:block;font:400 14px/1.3 Barlow,system-ui,sans-serif;color:var(--doux)}
 #cadran{gap:4px;max-width:520px}#cadran button{min-height:36px;padding:0;border:0;background:none!important;font-size:0;display:flex;align-items:center}#cadran small{display:none}#cadran button::before{content:"";width:100%;height:5px;border-radius:3px;background:var(--clair)}#cadran [aria-pressed=true]::before{background:var(--rouge)}}
 @media(orientation:landscape) and (max-height:520px){#tour{padding:4px 12px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}#ici{font-size:15px;text-align:left}#ici small{display:inline;font-size:13px;margin-right:6px}#cadran button{min-height:30px}#tour[hidden]{display:none}}
+@media(max-width:700px) and (orientation:portrait){#cg.flotte,#cd.flotte{top:calc(var(--vh,250px) + 8px);width:56px;height:56px}#cg.flotte{left:10px}#cd.flotte{right:10px}.flotte svg,.flotte:hover svg{width:48px;height:48px;padding:12px;background:var(--rouge);color:var(--nuit);box-shadow:none}.flotte:active svg{transform:scale(.92)}#ici{min-height:48px;padding-inline:58px;display:grid;align-content:center;font-size:18px;text-wrap:balance}#tour{padding-top:12px}}
+#revoir{min-height:0;padding:0;margin:0 0 0 2px;font:inherit;background:none;color:var(--tuffeau);display:inline;text-decoration:underline;text-decoration-color:var(--rouge);text-underline-offset:3px;position:relative}#revoir::after{content:"";position:absolute;inset:-12px -8px}
+.doigt{position:fixed;z-index:20;left:0;top:0;width:46px;height:46px;margin:-23px;border-radius:50%;background:#f0e7d6a6;border:3px solid #fff;box-shadow:0 2px 14px #0009;opacity:0;pointer-events:none;transition:opacity .2s}.doigt.tape::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #fff;animation:onde .45s ease-out}@keyframes onde{to{transform:scale(2);opacity:0}}
+#aide{position:fixed;z-index:21;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 24px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 14px 14px 18px;border-radius:6px;background:var(--tuffeau);color:var(--nuit);box-shadow:0 8px 30px #000a}#aide[hidden]{display:none}#aide p{margin:0;font-weight:600;font-size:17px;line-height:1.3;min-height:2.6em;display:grid;align-items:center}#aide button{grid-row:1/3;grid-column:2;background:var(--nuit)}#pas{display:flex;gap:5px}#pas i{width:26px;height:4px;border-radius:2px;background:#171d2633}#pas .on{background:var(--rouge)}
 #vue .fantome{position:absolute;inset:0;z-index:0}#vue.tourne #reperes,#vue.tourne #barre{visibility:hidden}
 #serie{margin:0 0 12px;max-width:62ch}#serie:empty{display:none}
 #liste{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;padding-block:16px;scrollbar-color:var(--clair) transparent}
@@ -97,7 +101,7 @@ footer{background:var(--nuit);color:var(--doux);font-size:14px}footer p{margin:0
 /* téléphone tenu droit : photo haute, on la fait glisser du doigt */
 @media(max-width:700px) and (orientation:portrait){
 header .in{padding-block:10px 8px}h1{font-size:26px}header p{font-size:14px;line-height:1.35}
-#vue{width:100%;aspect-ratio:auto;height:clamp(300px,56svh,560px)}
+#vue{width:100%;height:auto;aspect-ratio:var(--r,1.39)}#reperes i{width:25px;height:25px;margin:-12.5px;font-size:14px}#barre::after{width:38px;height:38px;margin:-19px}
 .et{font-size:14px;padding:5px 8px;top:8px;max-width:54%}#e1{left:8px}#e2{right:8px}
 #outils{gap:4px 8px;padding-block:4px 10px}#outils label{order:-1;flex:1 0 100%}#lpos{position:absolute;clip-path:inset(50%)}#outils .g{flex:1 1 auto}#outils .g button{flex:1 1 auto;padding:0 10px;font-size:14px}
 #liste{padding-block:10px;gap:8px;scrollbar-width:none}#liste button{flex:0 0 148px}#liste span{padding:8px 10px 10px;font-size:14px}#liste small{font-size:13px}
@@ -119,6 +123,8 @@ header .in{padding-block:10px 0}h1{font-size:22px}header p{font-size:14px;line-h
 <section class="in" id="fiche"><div><h2 id="titre"></h2><p class="d" id="date"></p><p id="serie"></p><ol id="voir"></ol><dl id="cam"></dl><p id="note"></p><p id="lieux"></p><a class="b" id="maps" target="_blank" rel="noopener">Ouvrir cette vue dans Google Maps</a></div>
 <figure><svg id="carte" viewBox="0 0 1000 750" role="group" aria-label="Carte des trente et une prises de vue"></svg><figcaption>Chaque point marque un appareil, le cône rouge ce que voit la photo choisie. Touchez un point pour changer de vue. Nord en haut.</figcaption></figure></section>
 </main>
+<div id="doigt1" class="doigt" aria-hidden="true"></div><div id="doigt2" class="doigt" aria-hidden="true"></div>
+<div id="aide" role="status" hidden><p id="mot"></p><div id="pas"><i></i><i></i><i></i><i></i></div><button>Passer</button></div>
 <footer><p class="in"><a style="color:inherit" href="../index.html">Accueil : Angers vu d’avion</a></p><p class="in">Photographies en ballon : Louis de Farcy, Archives patrimoniales d’Angers, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r24475zkxdzcwk/f1?context=ead::FRAC049007_Fi_04Fi_de-2442" target="_blank" rel="noopener">4 Fi 2728</a> (château), <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26106zrp2lmwk/f1?context=ead::FRAC049007_Fi_04Fi_de-829" target="_blank" rel="noopener">4 Fi 1082</a> (cathédrale) et <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r23938znc7xxhk/f1?context=ead::FRAC049007_Fi_04Fi_de-1153" target="_blank" rel="noopener">4 Fi 1425</a> (caserne). Cartes postales vers 1908 : Valentin Laroute, Archives patrimoniales d’Angers, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26076zlx9jl1k/f1?context=ead::FRAC049007_Fi_04Fi_de-264" target="_blank" rel="noopener">4 Fi 241</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26069zlpn8xtk/f1?context=ead::FRAC049007_Fi_04Fi_de-257" target="_blank" rel="noopener">4 Fi 234</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26113zhv9rb5k/f1?context=ead::FRAC049007_Fi_04Fi_de-1264" target="_blank" rel="noopener">4 Fi 1543</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26162zt80jnfk/f1?context=ead::FRAC049007_Fi_04Fi_de-2994" target="_blank" rel="noopener">4 Fi 3266</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26189z54gz72k/f1?context=ead::FRAC049007_Fi_04Fi_de-3504" target="_blank" rel="noopener">4 Fi 3776</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26061zhm5xmzk/f1?context=ead::FRAC049007_Fi_04Fi_de-249" target="_blank" rel="noopener">4 Fi 226</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26079z40f8qnk/f1?context=ead::FRAC049007_Fi_04Fi_de-267" target="_blank" rel="noopener">4 Fi 244</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26056z1h7vjnk/f1?context=ead::FRAC049007_Fi_04Fi_de-83" target="_blank" rel="noopener">4 Fi 75</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26107ztjcnsrk/f1?context=ead::FRAC049007_Fi_04Fi_de-831" target="_blank" rel="noopener">4 Fi 1085</a>. Photographies aériennes vers 1926 : Entreprises Photo-Aériennes, Archives patrimoniales d’Angers, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26993znp7v61k/f1?context=ead::FRAC049007_Fi_05Fi_de-738" target="_blank" rel="noopener">5 Fi 1384</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26994zm1z5mfk/f1?context=ead::FRAC049007_Fi_05Fi_de-739" target="_blank" rel="noopener">5 Fi 1385</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26995zxr5r79k/f1?context=ead::FRAC049007_Fi_05Fi_de-740" target="_blank" rel="noopener">5 Fi 1386</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26996z0fh76fk/f1?context=ead::FRAC049007_Fi_05Fi_de-741" target="_blank" rel="noopener">5 Fi 1387</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26997zbk5qszk/f1?context=ead::FRAC049007_Fi_05Fi_de-742" target="_blank" rel="noopener">5 Fi 1388</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r26998zl1h4c4k/f1?context=ead::FRAC049007_Fi_05Fi_de-743" target="_blank" rel="noopener">5 Fi 1389</a>, <a style="color:inherit" href="https://recherche-archives.angers.fr/ark:/34887/r162854zm60h0k/f1?context=ead::FRAC049007_Fi_05Fi_de-1193" target="_blank" rel="noopener">5 Fi 2334</a>. Photographies de 1919, 1929 et 1956 © IGN, Remonter le temps. Photographie de 1949 : tirage trouvé en ligne, source et auteur inconnus. Vues actuelles Google Earth Studio, rendues les 23 et 24 décembre 2026, imagerie Google, Vexcel Imaging US, Inc., Airbus, Landsat / Copernicus, Data SIO, NOAA, U.S. Navy, NGA, GEBCO. Fond de carte © IGN. Repères historiques d’après les Archives patrimoniales et la Ville d’Angers, l’Inventaire général et Wikipédia. Positions de caméra reconstituées à partir des monuments et du relief.</p></footer>
 <script>
 {
@@ -144,7 +150,7 @@ $('carte').innerHTML=`<image href="${FOND}" width="1000" height="750"/>`+V.map((
 
 // taille de l'image à z = 1 : entière dans le cadre
 const base=()=>{const r=V[cur].ratio,w=Math.min(W,H*r);return[w,w/r]};
-const depart=()=>{const [bw,bh]=base();return droit.matches&&!$('scene').classList.contains('plein')?Math.max(W/bw,H/bh):1};
+const depart=()=>{const [bw,bh]=base();return 1};
 // retour à la vue d'ensemble : plus de repère choisi, tous les numéros reviennent
 function oublier(){sel=-1;glisse=false;clearTimeout(tNom);clearTimeout(tFondu);for(const e of $('reperes').children)e.classList.remove('on','fin');for(const e of document.querySelectorAll('#voir button'))e.setAttribute('aria-pressed',false)}
 function cadrer(){oublier();marges();W=$('vue').clientWidth;H=$('vue').clientHeight;z=depart();const [bw,bh]=base();tx=(W-bw*z)/2;ty=(H-bh*z)/2;touche=false;draw()}
@@ -168,18 +174,18 @@ function nette(){const v=V[cur],k=cur;if(v.net)return;v.net=true;for(const i of 
 function glisser(n){x=Math.max(0,Math.min(100,n));glisse=true;clearTimeout(tFondu);if(mode==='fondu')tFondu=setTimeout(()=>{glisse=false;draw()},1000);draw()}
 function setMode(m){mode=m;glisse=false;clearTimeout(tFondu);$('rideau').setAttribute('aria-pressed',m==='rideau');$('fondu').setAttribute('aria-pressed',m==='fondu');$('lpos').textContent=m==='rideau'?'Position':'Fondu';x=50;draw()}
 function zoom(f,cx=W/2,cy=H/2){const n=Math.min(8,Math.max(1,z*f)),k=n/z;tx=cx-(cx-tx)*k;ty=cy-(cy-ty)*k;z=n;touche=true;if(f<1&&z<=depart()*1.05)oublier();draw()}
-function choisir(i){
+function choisir(i,auto){
  lacher(); sel=sel===i?-1:i;for(const e of document.querySelectorAll('#voir button'))e.setAttribute('aria-pressed',+e.dataset.f===sel);[...$('reperes').children].forEach((e,k)=>{e.classList.toggle('on',k===sel);e.classList.remove('fin')});clearTimeout(tNom);glisse=false;
  if(sel<0){cadrer();return}
  tNom=setTimeout(()=>$('reperes').children[sel]?.classList.add('fin'),2500);
  $('vue').classList.remove('sans');$('nums').setAttribute('aria-pressed',true);
- const [,a,b]=V[cur].voir[i],[bw,bh]=base();z=Math.max(depart(),1)*1.9;tx=W/2-a*bw*z;ty=H/2-b*bh*z;touche=true;
- if(mode==='rideau')x=50;draw();const r=$('scene').getBoundingClientRect();if(r.top<-40||r.top>innerHeight*.5)$('scene').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ const [,a,b]=V[cur].voir[i],[bw,bh]=base();z=droit.matches?2.6:1.9;tx=W/2-a*bw*z;ty=H/2-b*bh*z;touche=true;
+ if(mode==='rideau')x=50;draw();if(!auto)remonter();
 }
 function show(i,push){
  lacher();cur=i;sel=-1;glisse=false;clearTimeout(tNom);clearTimeout(tFondu);const v=V[i];x=50;
  $('vue').style.setProperty('--r',v.ratio);$('neuf').src=v.neuf[0];$('neuf').alt='Angers aujourd’hui, '+v.titre;$('vieux').src=v.vieux[0];$('vieux').alt='Angers, '+v.date+', '+v.titre;
- $('e1').textContent=v.date;$('e2').textContent=v.source;$('titre').textContent=v.titre;$('serie').textContent=v.serie;$('tour').hidden=!v.tour;$('scene').classList.toggle('pan',!!v.tour);if(v.tour){vt=i;for(const b of $('cadran').children){const on=+b.dataset.i===i;b.setAttribute('aria-pressed',on)}$('ici').innerHTML=`<small>${v.phare[0]}</small>${v.phare[1]}`}$('date').textContent=`${v.date}, ${v.ref}`;
+ $('e1').textContent=v.date;$('e2').textContent=v.source;$('titre').textContent=v.titre;$('serie').textContent=v.serie;$('tour').hidden=!v.tour;$('scene').classList.toggle('pan',!!v.tour);if(v.tour){vt=i;for(const b of $('cadran').children){const on=+b.dataset.i===i;b.setAttribute('aria-pressed',on)}$('ici').innerHTML=`<small>${v.phare[0]}</small><span>${v.phare[1].replace(/-/g,'\u2011')}</span>`}$('date').textContent=`${v.date}, ${v.ref}`;
  $('reperes').innerHTML=v.voir.map(([n],k)=>`<i data-n="${n}">${k+1}</i>`).join('');
  $('voir').innerHTML=v.voir.map(([n,,,t,l],k)=>`<li><button data-f="${k}" aria-pressed="false"><i>${k+1}</i><span><b>${n}</b>${t}</span></button>${l?`<a class="l" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`:''}</li>`).join('');
  $('cam').innerHTML=[['Altitude',fr(v.alt)+' m'],['Regard vers',v.vers+' ('+fr(v.cap)+'°)'],['Plongée',fr(v.plongee,1)+'°'],['Champ',fr(v.fov[0],1)+'° × '+fr(v.fov[1],1)+'°'],...(v.focale?[['Focale',fr(v.focale/10,1)+' cm']]:[])].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
@@ -188,15 +194,37 @@ function show(i,push){
  for(const e of document.querySelectorAll('#carte g'))e.classList.toggle('on',+e.dataset.i===i);
  const g=document.querySelector('#carte g.on');g.parentNode.append(g);
  if(push)try{history.replaceState(null,'','#'+v.id)}catch{}
- cadrer();if(!vire)balancer(push?250:700);
+ cadrer();const loin=push&&remonter();if(!vire){let vu=true;try{vu=!!localStorage.getItem('angers-guide')}catch{}if(!push&&!vu&&!cible&&!calme())setTimeout(()=>{if(cur===i&&!cible&&!encours)guide()},900);else balancer(loin?900:push?250:700)}
 }
 // démonstration : le rideau se balance puis se pose au milieu ; le moindre geste l'arrête
-let demo=0,jeu=0;function cesser(c){jeu++;if(!demo)return;cancelAnimationFrame(demo);demo=0;if(!c){x=50;draw()}}
-async function balancer(att){
- cesser(1);const n=jeu;if(cible||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let demo=0,jeu=0,finir=null,tuto=0,encours=false;const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,tactile=matchMedia('(pointer:coarse)');
+function cesser(c){jeu++;finir?.();finir=null;if(!demo)return;cancelAnimationFrame(demo);demo=0;if(!c){x=50;draw()}}
+async function balancer(att,force){
+ cesser(1);const n=jeu;if(cible||(calme()&&!force))return;
  await Promise.all([$('vieux').decode().catch(()=>{}),$('neuf').decode().catch(()=>{}),new Promise(r=>setTimeout(r,att))]);if(n!==jeu||cible||sel>=0)return;
- const t0=performance.now(),T=2600,pas=t=>{const k=Math.min(1,Math.max(0,(t-t0)/T));x=50+34*Math.sin(k*Math.PI*5)*(1-k)**1.7;if(k===1)x=50;draw();demo=k<1?requestAnimationFrame(pas):0};demo=requestAnimationFrame(pas)}
-for(const t of ['pointerdown','keydown','wheel'])addEventListener(t,e=>cesser(e.target.closest?.('#vue,#pos')),{capture:true,passive:true});
+ return new Promise(ok=>{finir=ok;const t0=performance.now(),T=2600,pas=t=>{const k=Math.min(1,Math.max(0,(t-t0)/T));x=50+34*Math.sin(k*Math.PI*5)*(1-k)**1.7;if(k===1)x=50;draw();if(encours){const r=$('vue').getBoundingClientRect();doigt(1,r.left+W*x/100,r.top+H*.86)}if(k<1)demo=requestAnimationFrame(pas);else{demo=0;finir=null;ok()}};demo=requestAnimationFrame(pas)})}
+// remonter jusqu'à la photo quand on choisit plus bas
+let suite=0;function remonter(){const v=$('vue').getBoundingClientRect();if(v.top>=-2&&v.bottom<=innerHeight+2)return false;const haut=()=>$('scene').getBoundingClientRect().top;$('scene').scrollIntoView({block:'start',behavior:calme()?'auto':'smooth'});clearTimeout(suite);suite=setTimeout(()=>{const v=$('vue').getBoundingClientRect();if(v.top<-2||v.bottom>innerHeight+2)$('scene').scrollIntoView({block:'start'})},900);return true}
+// mode d'emploi : à la première visite, la page se montre elle-même
+const doigt=(n,a,b,on=1)=>{const d=$('doigt'+n).style;d.transform=`translate(${a}px,${b}px)`;d.opacity=on};
+const dire=(k,t)=>{$('aide').hidden=false;$('mot').textContent=t;[...$('pas').children].forEach((e,i)=>e.classList.toggle('on',i<=k))};
+function arreter(){if(!encours)return;tuto++;encours=false;$('aide').hidden=true;doigt(1,0,-99,0);doigt(2,0,-99,0)}
+async function guide(){
+ arreter();cesser();lacher();if(sel>=0)cadrer();encours=true;const n=++tuto,att=async ms=>{await new Promise(r=>setTimeout(r,ms));if(n!==tuto)throw 0},anime=async(ms,g)=>{const t0=performance.now();for(;;){const t=await new Promise(requestAnimationFrame);if(n!==tuto)throw 0;const k=Math.min(1,Math.max(0,(t-t0)/ms));g(k<.5?2*k*k:1-(2-2*k)**2/2);if(k===1)return}};
+ const T=tactile.matches,ou=()=>$('vue').getBoundingClientRect(),taper=async(a,b)=>{const r=ou();await anime(550,k=>doigt(1,r.left+W/2+(a-W/2)*k,r.top+H*.86+(b-H*.86)*k));$('doigt1').classList.add('tape');await att(260);$('doigt1').classList.remove('tape')};
+ try{try{localStorage.setItem('angers-guide','1')}catch{}
+  if(remonter())await att(900);if(mode!=='rideau')setMode('rideau');if($('vue').classList.contains('sans'))$('nums').click();
+  dire(0,'Faites glisser le trait rouge pour comparer les deux époques.');await balancer(500,true);if(n!==tuto)throw 0;await att(500);
+  const [bw,bh]=base(),k=V[cur].voir.map(([,a,b],i)=>[Math.hypot((a-.5)*1.2,b-.45)+(a<.12||a>.88?1:0),i]).sort((a,b)=>a[0]-b[0])[0][1],[,a,b]=V[cur].voir[k];
+  dire(1,(T?'Touchez':'Cliquez sur')+' un numéro pour voir l’endroit de près.');await taper(tx+a*bw*z,ty+b*bh*z);choisir(k,true);doigt(1,0,-99,0);await att(2700);
+  dire(2,T?'Pincez, ou touchez la photo, pour revenir à la vue entière.':'Cliquez sur la photo pour revenir à la vue entière.');await att(500);
+  if(T){const z0=z,x0=tx,y0=ty,z1=depart(),r=ou();await anime(1100,k=>{const e=100-68*k;doigt(1,r.left+W/2-e,r.top+H/2+e*.5);doigt(2,r.left+W/2+e,r.top+H/2-e*.5);z=z0+(z1-z0)*k;tx=x0+((W-bw*z1)/2-x0)*k;ty=y0+((H-bh*z1)/2-y0)*k;draw()});doigt(2,0,-99,0)}else await taper(W*.35,H*.4);
+  cadrer();doigt(1,0,-99,0);await att(1000);
+  dire(3,'Plus bas : les autres photos, puis la légende de chaque numéro.');await att(700);const y0=scrollY,c=$('voir').getBoundingClientRect(),y1=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+c.top-innerHeight*.3));
+  if(matchMedia('(orientation:landscape) and (max-height:520px)').matches||y1>y0+20){await anime(1500,k=>scrollTo(0,y0+(y1-y0)*k));await att(2300);await anime(900,k=>scrollTo(0,y1+(y0-y1)*k))}else await att(1500);
+  await att(300)}catch(e){if(e!==0)console.error(e)}if(n===tuto)arreter()}
+$('revoir').onclick=()=>guide();$('aide').querySelector('button').onclick=()=>{cesser();arreter();if(sel>=0)cadrer()};
+for(const t of ['pointerdown','keydown','wheel'])addEventListener(t,e=>{if(e.target.closest?.('#aide'))return;cesser(e.target.closest?.('#vue,#pos'));arreter()},{capture:true,passive:true});
 const loc=e=>{const r=$('vue').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 const vise=p=>{if($('vue').classList.contains('sans'))return -1;const [bw,bh]=base(),m=$('reperes').children;return V[cur].voir.findIndex(([,a,b],k)=>k!==sel&&!m[k].classList.contains('pres')&&Math.hypot(tx+a*bw*z-p[0],ty+b*bh*z-p[1])<22)};
 const large=()=>{const [bw,bh]=base();return bw*z>W+1||bh*z>H+1};
@@ -206,7 +234,7 @@ $('vue').onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=loc(e);pts.se
  if(!drag)return;if(drag.k>=0){if(Math.hypot(p[0]-drag.p[0],p[1]-drag.p[1])<6)return;drag.k=-1}if(drag.rideau)return glisser(p[0]/W*100+drag.dx);{tx=drag.tx+p[0]-drag.p[0];ty=drag.ty+p[1]-drag.p[1];touche=true}draw()};
 $('vue').onpointerup=$('vue').onpointercancel=e=>{const q=pts.get(e.pointerId),d=drag;pts.delete(e.pointerId);drag=null;if(pts.size<2)pinch=null;
  // toucher un repère
- if(e.type==='pointerup'&&d&&d.k>=0)choisir(d.k)};
+ if(e.type!=='pointerup'||!d||!q)return;if(d.k>=0)choisir(d.k);else if(sel>=0&&!d.rideau&&Math.hypot(q[0]-d.p[0],q[1]-d.p[1])<6)cadrer()};
 $('vue').ondblclick=e=>{const p=loc(e);z>depart()*1.05?cadrer():zoom(2.5,...p)};
 $('vue').addEventListener('wheel',e=>{if(!e.ctrlKey&&!touche&&!$('scene').classList.contains('plein'))return;e.preventDefault();zoom(Math.exp(-e.deltaY*.0018),...loc(e));if(z<=1.001)touche=false},{passive:false});
 $('pos').oninput=e=>glisser(+e.target.value);$('rideau').onclick=()=>setMode('rideau');$('fondu').onclick=()=>setMode('fondu');$('plus').onclick=()=>zoom(1.5);$('moins').onclick=()=>zoom(1/1.5);
@@ -216,7 +244,7 @@ function plein(on){$('scene').classList.toggle('plein',on);document.documentElem
 $('plein').onclick=async()=>{const on=!$('scene').classList.contains('plein');plein(on);try{on?await $('scene').requestFullscreen():document.fullscreenElement&&await document.exitFullscreen()}catch{}};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('scene').classList.contains('plein'))plein(false)});
 $('voir').onclick=e=>{const b=e.target.closest('[data-f]');if(b)choisir(+b.dataset.f)};
-for(const id of ['liste','carte'])$(id).onclick=e=>{const b=e.target.closest('[data-i]');if(b){show('tour' in b.dataset?vt:+b.dataset.i,true);if(id==='carte'&&$('scene').getBoundingClientRect().bottom<200)$('scene').scrollIntoView({block:'start'})}};
+for(const id of ['liste','carte'])$(id).onclick=e=>{const b=e.target.closest('[data-i]');if(b)show('tour' in b.dataset?vt:+b.dataset.i,true)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('scene').classList.contains('plein'))return plein(false);if(e.target.matches('input'))return;if(e.key==='ArrowRight')V[cur].tour?tourner(1):show((cur+1)%V.length,true);if(e.key==='ArrowLeft')V[cur].tour?tourner(-1):show((cur+V.length-1)%V.length,true)});
 const taille=new ResizeObserver(()=>{const v=$('vue');if(v.clientWidth!==W||v.clientHeight!==H){cadrer();if(cible)viser()}});taille.observe($('vue'));
 const route=()=>{const h=location.hash.slice(1),i=V.findIndex(v=>h===v.id||h.startsWith(v.id+'-'));show(i<0?23:i,false);const l=i<0?null:V[i].lieux.find(l=>h===V[i].id+'-'+l[0]);if(l){cible=l;if(W)viser()}};addEventListener('hashchange',route);route();
