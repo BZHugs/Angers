@@ -22,7 +22,7 @@ Le site est statique. Pour l'ouvrir en local : `python3 -m http.server`, puis <h
 | Code (HTML, CSS, JavaScript) | [MIT](LICENSE) |
 | Textes du site | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), en citant « BZHugs, Angers vu d'avion » |
 | Photos aériennes, orthophotos et données de l'IGN | © IGN, Remonter le temps, BD ORTHO, BD TOPO et LiDAR HD. [Licence Ouverte 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0), en citant l'IGN |
-| Photos d'archives, `rive-et-route/p/`, `meme-point-de-vue/img/1908-*-vieux*`, `meme-point-de-vue/img/1910-*-vieux*`, `meme-point-de-vue/img/1926-*-vieux*` et `lieu-par-lieu/img/*/o-1910-*` | Tous droits réservés. Archives patrimoniales d'Angers, dont Louis de Farcy, Valentin Laroute et les Entreprises Photo-Aériennes, © Fonds Heurtier et © Le Courrier de l'Ouest |
+| Photos d'archives, `rive-et-route/p/`, `crue-1995/p/`, `meme-point-de-vue/img/1908-*-vieux*`, `meme-point-de-vue/img/1910-*-vieux*`, `meme-point-de-vue/img/1926-*-vieux*` et `lieu-par-lieu/img/*/o-1910-*` | Tous droits réservés. Archives patrimoniales d'Angers, dont Louis de Farcy, Valentin Laroute et les Entreprises Photo-Aériennes, © Fonds Heurtier et © Le Courrier de l'Ouest |
 | Vues Google Earth, `meme-point-de-vue/img/*-neuf*` et `img/biais-2.webp` | Google et ses fournisseurs d'images. [Conditions de Google](https://about.google/brand-resource-center/products-and-services/geo-guidelines/) |
 | Photo du centre en 1949, fichiers `1949-centre-vieux*` et `o-1949-centre.webp` | Source et auteur inconnus. Aucun droit de réutilisation n'est accordé |
 | Police Barlow, `polices/` | [SIL Open Font License 1.1](polices/OFL.txt) |
