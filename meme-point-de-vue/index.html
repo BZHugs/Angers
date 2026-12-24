@@ -224,13 +224,14 @@ async function guide(){
   if(T){const z0=z,x0=tx,y0=ty,z1=depart(),r=ou();await anime(1100,k=>{const e=100-68*k;doigt(1,r.left+W/2-e,r.top+H/2+e*.5);doigt(2,r.left+W/2+e,r.top+H/2-e*.5);z=z0+(z1-z0)*k;tx=x0+((W-bw*z1)/2-x0)*k;ty=y0+((H-bh*z1)/2-y0)*k;draw()});doigt(2,0,-99,0)}else{const c=[W*.62,H*.45];await taper(...c,2);cadrer();await att(900);await taper(...c,2);zoom(2.5,...c);await att(900);await taper(...c,2)}
   cadrer();doigt(1,0,-99,0);await att(1000);
   const y0=scrollY,L=$('liste'),fond=()=>document.documentElement.scrollHeight-innerHeight,vers=(e,part)=>Math.max(0,Math.min(fond(),scrollY+e.getBoundingClientRect().top-innerHeight*part)),aller2=async(y,ms)=>{const a=scrollY;if(Math.abs(y-a)>4)await anime(ms,k=>scrollTo(0,a+(y-a)*k))};
-  const bande=L.scrollWidth>L.clientWidth+20;dire(3,bande?'Faites défiler les photos pour changer de point de vue ou d’époque.':(T?'Touchez':'Cliquez sur')+' une autre photo pour changer de point de vue ou d’époque.');
+  dire(3,'Plus bas : la légende explique chaque numéro.');await att(300);await aller2(vers($('voir'),.3),1300);await att(2300);
+  const bande=L.scrollWidth>L.clientWidth+20;dire(4,bande?'Faites défiler les photos pour changer de point de vue ou d’époque.':(T?'Touchez':'Cliquez sur')+' une autre photo pour changer de point de vue ou d’époque.');
   await att(300);const lr=L.getBoundingClientRect();if(lr.top<0||lr.bottom>innerHeight-130)await aller2(vers(L,.25),900);await att(300);
   if(bande){const s0=L.scrollLeft,r=L.getBoundingClientRect(),y=r.top+Math.min(r.height*.4,70),d=r.width*.62,max=L.scrollWidth-L.clientWidth;L.style.scrollSnapType='none';L.style.scrollBehavior='auto';let s1=s0;
    try{for(let n=0;n<2;n++){const a=L.scrollLeft;doigt(1,r.left+r.width*.82,y);await att(280);await anime(800,k=>{doigt(1,r.left+r.width*.82-d*k,y);L.scrollLeft=Math.min(max,a+d*k)});doigt(1,r.left+r.width*.82-d,y,0);await att(350)}
     s1=L.scrollLeft;await att(500);await anime(800,k=>L.scrollLeft=s1+(s0-s1)*k)}finally{L.style.scrollSnapType='';L.style.scrollBehavior=''}}
   else{const v=[...L.querySelectorAll('button')].slice(1,4);for(const b of v){const r=b.getBoundingClientRect();doigt(1,r.left+r.width/2,r.top+r.height*.35);await att(650)}doigt(1,0,-99,0)}
-  dire(4,'Plus bas : la légende explique chaque numéro.');await att(300);await aller2(vers($('voir'),.3),1300);await att(2300);await aller2(y0,900);
+  await aller2(y0,900);
   await att(300)}catch(e){if(e!==0)console.error(e)}if(n===tuto)arreter()}
 $('revoir').onclick=()=>guide();$('aide').querySelector('button').onclick=()=>{cesser();arreter();if(sel>=0)cadrer()};
 for(const t of ['pointerdown','keydown','wheel'])addEventListener(t,e=>{if(e.target.closest?.('#aide'))return;cesser(e.target.closest?.('#vue,#pos'));arreter()},{capture:true,passive:true});

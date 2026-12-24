@@ -66,6 +66,12 @@ main{grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr)}#bas{padding:4px 8p
 #ligne{display:flex;gap:6px;min-width:0}#ligne #dates{flex:1;min-width:0}#ligne .retour{display:none;min-height:40px;min-width:42px;background:none;box-shadow:inset 0 0 0 2px var(--clair)}#scene.photo #bas .retour{visibility:visible}
 #haut{position:sticky;top:0;z-index:4;display:flex;justify-content:flex-end;margin-inline:calc(-1*clamp(16px,2.4vw,40px));padding:9px clamp(16px,2.4vw,40px);background:var(--ardoise);box-shadow:0 1px 0 #0e1218}#recit{padding-top:0}header{padding-top:clamp(12px,2vh,24px)}html{scroll-padding-top:70px}
 @media(max-width:860px) and (orientation:portrait){#haut{display:none}#ligne .retour{display:inline-flex}#recit{padding-top:24px}html{scroll-padding-top:12px}}
+/*GUIDE*/
+.revoir{min-height:0;padding:0;margin:0 0 0 2px;font:inherit;background:none!important;color:var(--tuffeau);display:inline;text-decoration:underline;text-decoration-color:var(--rouge);text-underline-offset:3px;position:relative}.revoir::after{content:"";position:absolute;inset:-12px -8px}
+.gd-doigt{position:fixed;z-index:20;left:0;top:0;width:46px;height:46px;margin:-23px;border-radius:50%;background:#f0e7d6a6;border:3px solid #fff;box-shadow:0 2px 14px #0009;opacity:0;pointer-events:none;transition:opacity .2s}.gd-doigt.tape::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #fff;animation:gd-onde .45s ease-out}@keyframes gd-onde{to{transform:scale(2);opacity:0}}
+.gd-aide{position:fixed;z-index:21;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 24px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 14px 14px 18px;border-radius:6px;background:var(--tuffeau);color:var(--nuit);box-shadow:0 8px 30px #000a}.gd-aide[hidden]{display:none}.gd-aide p.gd-mot{margin:0;font-weight:600;font-size:17px;line-height:1.3;min-height:2.6em;display:grid;align-items:center;max-width:none;color:inherit}.gd-aide button{grid-row:1/3;grid-column:2;background:var(--nuit)}.gd-pas{display:flex;gap:5px}.gd-pas i{width:26px;height:4px;border-radius:2px;background:#171d2633}.gd-pas .on{background:var(--rouge)}
+@media(orientation:landscape) and (max-height:520px){.gd-aide{padding:8px 8px 8px 14px;gap:6px 14px}.gd-aide p.gd-mot{font-size:15px;min-height:0}}
+/*FIN GUIDE*/
 </style>
 </head>
 <body>
@@ -76,7 +82,7 @@ main{grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr)}#bas{padding:4px 8p
 </div>
 <div id="recit">
 <div id="haut"><a class="retour" href="../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg><span>Accueil</span></a></div>
-<header><h1>La rive et la route</h1><p>En un siècle, Angers a changé son port en voie rapide, ses prés inondables en quartier, et ajouté quatre ponts à la Maine. Fais défiler : la photo suit le récit.</p><nav id="chap" aria-label="Chapitres"></nav></header>
+<header><h1>La rive et la route</h1><p>En un siècle, Angers a changé son port en voie rapide, ses prés inondables en quartier, et ajouté quatre ponts à la Maine. Faites défiler : la photo suit le récit. <button class="revoir">Mode d’emploi</button></p><nav id="chap" aria-label="Chapitres"></nav></header>
 <div id="corps"></div>
 <div id="fin"><h2>Continuer</h2><div class="liens"><a class="b" href="../index.html">Accueil</a><a class="b" href="../vu-du-ciel/index.html">Atlas 1923-2025</a><a class="b" href="../lieu-par-lieu/index.html#port-ligny">Port-Ligny de près</a><a class="b" href="../crue-1995/index.html#saint-serge">La crue de 1995</a></div></div>
 <footer id="pied"></footer>
@@ -140,6 +146,64 @@ $('vue').ondblclick=e=>{if(!e.target.closest('button'))zoom(2.2,...loc(e))};$('v
 $('pos').oninput=e=>{fin();x=+e.target.value;redraw()};$('plus').onclick=()=>{fin();zoom(1.6)};$('moins').onclick=()=>{fin();zoom(1/1.6)};$('tout').onclick=()=>{fin();vole(TW/2,TH/2,0)};
 let pret=false;new ResizeObserver(()=>{const w=$('vue').clientWidth,h=$('vue').clientHeight;if(!w||!h)return;const a=(W/2-ox)/s,c=(H/2-oy)/s,neuf=!W;W=w;H=h;D=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(W*D);cv.height=Math.round(H*D);if(neuf){s=mini();ox=(W-TW*s)/2;oy=(H-TH*s)/2;pret=true;debut();requestAnimationFrame(suit)}else{ox=W/2-a*s;oy=H/2-c*s;draw()}}).observe($('vue'));
 document.fonts?.ready.then(redraw);
+/*GUIDE*/
+// mode d'emploi animé, commun aux pages (source : analysis/guide). La page fournit ses étapes ; le moindre geste l'arrête.
+function creerGuide(o){
+ const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,cree=(t,c)=>{const e=document.createElement(t);e.className=c;return e},STOP={};
+ const doigts=[cree('div','gd-doigt'),cree('div','gd-doigt')],aide=cree('div','gd-aide');doigts.forEach(d=>d.setAttribute('aria-hidden','true'));aide.hidden=true;aide.setAttribute('role','status');
+ aide.innerHTML='<p class="gd-mot"></p><div class="gd-pas"></div><button type="button">Passer</button>';document.body.append(...doigts,aide);
+ let n=0,actif=false,souris=null,pos=null,etat=null,osc=0,r0=50;
+ for(const t of ['pointermove','pointerdown'])addEventListener(t,e=>{souris=e.pointerType==='mouse'},{capture:true,passive:true});
+ const auDoigt=()=>/Android|iPhone|iPad/.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches||souris===false;
+ const met=(i,p,on=1)=>{doigts[i].style.transform=`translate(${p[0]}px,${p[1]}px)`;doigts[i].style.opacity=on},cacher=()=>{for(const d of doigts)d.style.opacity=0;pos=null};
+ const centre=c=>{if(Array.isArray(c))return c;const r=c.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},adoucit=k=>k<.5?2*k*k:1-(2-2*k)**2/2;
+ const ecran=()=>o.vue.getBoundingClientRect();
+ // le message se met en bas, ou en haut de la photo s'il cachait ce qu'on montre
+ const placer=(L=[],dessus)=>{aide.style.top='';aide.style.bottom='';const a=aide.getBoundingClientRect(),gene=L.some(e=>{const r=e.getBoundingClientRect();return r.width&&r.bottom>a.top-8&&r.top<a.bottom+8});if(!gene)return;const v=ecran();aide.style.bottom='auto';aide.style.top=(dessus||v.bottom<220?12:Math.max(12,v.top+66))+'px'};
+ const loger=(e=document.body)=>e.append(...doigts,aide);
+ const h={get T(){return auDoigt()},cacher,placer,loger,centre,aide,
+  async att(ms){const m=n;await new Promise(r=>setTimeout(r,ms));if(m!==n)throw STOP},
+  async anime(ms,g){const m=n,t0=performance.now();for(;;){const t=await new Promise(requestAnimationFrame);if(m!==n)throw STOP;const k=Math.min(1,Math.max(0,(t-t0)/ms));g(adoucit(k));if(k===1)return}},
+  async vers(c,ms=550){const q=centre(c),p=pos||[q[0]+(innerWidth/2-q[0])*.35,Math.min(innerHeight-40,q[1]+110)];if(Math.hypot(q[0]-p[0],q[1]-p[1])>4)await h.anime(ms,k=>met(0,[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]));else met(0,q);pos=q},
+  async tape(c,fois=1){await h.vers(c);for(let i=0;i<fois;i++){if(i)await h.att(90);doigts[0].classList.add('tape');try{await h.att(fois>1?170:240)}finally{doigts[0].classList.remove('tape')}}},
+  // amener un bouton au milieu de sa bande, puis le toucher
+  async amener(b){const L=b.parentNode;if(L.scrollWidth<=L.clientWidth+4)return;const a=L.scrollLeft,r=b.getBoundingClientRect(),q=L.getBoundingClientRect(),z=Math.max(0,Math.min(L.scrollWidth-L.clientWidth,a+r.left-q.left-(q.width-r.width)/2));if(Math.abs(z-a)<8)return;const y=q.top+q.height/2,d=Math.max(-q.width*.6,Math.min(q.width*.6,a-z)),m=q.left+q.width/2;cacher();if(h.T)await h.vers([m-d/2,y],300);await h.anime(650,k=>{L.scrollLeft=a+(z-a)*k;if(h.T)met(0,[m-d/2+d*k,y])});if(h.T)pos=[m+d/2,y]},
+  async bande(L){if(L.scrollWidth<=L.clientWidth+20){const v=[...L.children].slice(1,4);for(const b of v){await h.vers(b,420);await h.att(320)}return}const s=L.scrollLeft,r=L.getBoundingClientRect(),y=r.top+r.height/2,d=r.width*.6,m=L.scrollWidth-L.clientWidth;cacher();await h.vers([r.left+r.width*.82,y],300);await h.anime(850,k=>{met(0,[r.left+r.width*.82-d*k,y]);L.scrollLeft=Math.min(m,s+d*k)});cacher();await h.att(700);const e=L.scrollLeft;await h.anime(600,k=>L.scrollLeft=e+(s-e)*k)},
+  haut:(e,part=.3)=>Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+e.getBoundingClientRect().top-innerHeight*part)),
+  async page(y,ms=1100,x=innerWidth/2){const a=scrollY;if(Math.abs(y-a)<5)return;const d=h.T?Math.sign(a-y)*innerHeight*.28:0,m=innerHeight*.62;cacher();await h.anime(ms,k=>{scrollTo(0,a+(y-a)*k);if(d)met(0,[x,m-d/2+d*k])});cacher()},
+  // deux doigts qui s'écartent (sens 1) ou se rapprochent (sens -1)
+  async pince(c,sens,g,ms=1100){const [a,b]=c;cacher();await h.anime(ms,k=>{const e=sens>0?30+70*k:100-70*k;met(0,[a-e,b+e*.5]);met(1,[a+e,b-e*.5]);g(k)});cacher()},
+  async zoome(f,g,part=[.5,.5]){const r=ecran(),p=[r.width*part[0],r.height*part[1]],c=[r.left+p[0],r.top+p[1]];if(h.T){let z=1;await h.pince(c,1,k=>{const q=f**k;g(q/z,...p);z=q})}else{await h.tape(c,2);g(f,...p)}},
+  async traine(dx,dy,g,part=[.6,.55]){const r=ecran(),c=[r.left+r.width*part[0],r.top+r.height*part[1]];await h.vers(c,350);let a=0,b=0;await h.anime(900,k=>{const u=dx*k,v=dy*k;met(0,[c[0]+u,c[1]+v]);g(u-a,v-b);a=u;b=v});pos=[c[0]+dx,c[1]+dy]},
+  async rideau(){const R=o.rideau,m=n;r0=R.lire();const A=Math.min(34,r0-8,92-r0),t0=performance.now();for(;;){const t=await new Promise(requestAnimationFrame);if(m!==n)throw STOP;const k=Math.min(1,Math.max(0,(t-t0)/2600)),v=k===1?r0:r0+A*Math.sin(k*Math.PI*5)*(1-k)**1.7;R.ecrire(v);if(actif){const r=ecran();met(0,[r.left+r.width*v/100,r.top+r.height-(R.bas?R.bas(r.height):r.height*.14)])}if(k===1)break}cacher()}};
+ function arreter(rendre){n++;osc=0;if(!actif)return;actif=false;aide.hidden=true;cacher();loger();rendre?o.rendre(etat):o.rompre?.()}
+ async function lancer(){
+  arreter(true);actif=true;const m=++n;try{localStorage.setItem(o.cle,'1')}catch{}etat=o.etat();const E=o.etapes.filter(e=>!e.si||e.si());aide.querySelector('.gd-pas').innerHTML=E.map(()=>'<i></i>').join('');
+  try{if(o.vue.getBoundingClientRect().top<-20)await h.page(0,500);
+   for(const [i,e] of E.entries()){aide.hidden=false;aide.querySelector('p').textContent=typeof e.t==='function'?e.t(h.T):e.t;[...aide.querySelectorAll('i')].forEach((p,k)=>p.classList.toggle('on',k<=i));placer(e.vise?.());await h.att(350);await e.fait(h);cacher()}
+  }catch(e){if(e!==STOP)console.error(e)}
+  if(m===n)arreter(true)}
+ async function balancer(ms=700){if(actif||calme())return;const m=++n;try{await h.att(ms);osc=1;await h.rideau()}catch(e){if(e!==STOP)console.error(e)}if(m===n)osc=0}
+ for(const t of ['pointerdown','keydown','wheel'])addEventListener(t,e=>{if(e.target.closest?.('.gd-aide,.revoir'))return;const v=osc&&!e.target.closest?.('#vue,#pos');arreter();if(v)o.rideau.ecrire(r0)},{capture:true,passive:true});
+ aide.querySelector('button').onclick=()=>arreter(true);for(const b of document.querySelectorAll('.revoir'))b.onclick=()=>lancer();
+ const debut=()=>{let vu=true;try{vu=!!localStorage.getItem(o.cle)}catch{}if(calme())return;const m=n;vu?o.balance!==false&&balancer(900):setTimeout(()=>{if(m===n&&!actif)lancer()},o.delai||1300)};
+ document.hidden?document.addEventListener('visibilitychange',debut,{once:true}):debut();
+ return{lancer,balancer,arreter}}
+const centreX=b=>{const r=b.getBoundingClientRect();return r.left+r.width/2};
+const Guide=creerGuide({cle:'angers-guide-rive',vue:$('vue'),balance:false,
+ rideau:{lire:()=>x,ecrire:v=>{x=v;draw()},bas:t=>t*.16},
+ etat:()=>({y:scrollY,n:$('dates').scrollLeft}),
+ rompre(){},
+ rendre(e){fin();if($('vis').open)$('vis').close();act=1;scrollTo(0,e.y);const y=ligne();let q=-1;document.querySelectorAll('.pas').forEach((b,k)=>{if(b.getBoundingClientRect().top<y)q=k});if(q>=0)etape(q,true);else{pas=-1;document.querySelectorAll('.pas.on').forEach(b=>b.classList.remove('on'));debut()}$('dates').scrollLeft=e.n},
+ etapes:[
+ {t:'Faites défiler le récit : la photo change de lieu et d’années à chaque étape.',async fait(h){const p=document.querySelector('.pas'),r=$('recit').getBoundingClientRect();await h.page(scrollY+p.getBoundingClientRect().top-ligne()+70,1500,r.left+r.width/2);await h.att(4300)}},
+ {t:'Le trait rouge compare les deux années. Faites-le glisser.',async fait(h){fin();await h.rideau();await h.att(300)}},
+ {t:T=>(T?'Touchez':'Cliquez sur')+' une date de la photo, puis une année : ce côté change.',vise:()=>[$('bas')],async fait(h){fin();const i=[...V.keys()].find(i=>V[i].an==='1984'&&!d.includes(i))??[...V.keys()].find(i=>!d.includes(i));await h.tape($('e1'));act=1;marque();await h.att(400);const b=$('dates').children[i];await h.amener(b);await h.tape(b);met(1,i);h.cacher();await h.att(1600)}},
+ {t:T=>T?'Écartez deux doigts pour zoomer, glissez pour vous déplacer.':'Molette ou double-clic pour zoomer, glissez pour vous déplacer.',async fait(h){fin();const p=P[Math.max(0,pas)];await h.zoome(2,zoom);await h.att(600);await h.traine(-W*.22,-H*.12,(a,b)=>{ox+=a;oy+=b;draw()});h.cacher();await h.att(400);vole(p.x,p.y,p.l);await h.att(1000)}},
+ {t:T=>(T?'Touchez':'Cliquez sur')+' une photo d’archives pour l’agrandir.',si:()=>!!document.querySelector('.vig button'),async fait(h){const b=document.querySelector('.vig button'),[i,j]=b.dataset.f.split(',').map(Number),v=getComputedStyle($('scene').parentElement).display==='block'?$('scene').getBoundingClientRect().bottom:0,r=b.getBoundingClientRect();
+  if(r.top<v+10||r.bottom>innerHeight-150)await h.page(Math.max(0,scrollY+r.top-v-Math.max(16,(innerHeight-v)*.12)),800,centreX(b));h.placer([b]);await h.tape(b);ouvre(i,j);document.activeElement?.blur();h.cacher();h.loger($('vis'));h.placer([$('leg')],true);await h.att(2300);await h.tape($('fe'));$('vis').close();h.loger();h.cacher();h.placer();await h.att(300)}},
+ {t:'Au début de la page, trois boutons mènent aux chapitres.',async fait(h){await h.page(0,1100);await h.att(200);h.placer([$('chap')]);for(const b of $('chap').children){await h.vers(b,420);await h.att(380)}await h.att(500)}}]});
+/*FIN GUIDE*/
 }
 </script>
 </body>

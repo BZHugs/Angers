@@ -62,11 +62,17 @@ header{position:sticky;top:0;z-index:5;background:var(--ardoise);box-shadow:0 1p
 #sols::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--rouge);border:2px solid var(--tuffeau);flex:none}
 @media(max-width:1100px){#photos{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){#photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#sol>p{font-size:16px}#boite .t{grid-template-columns:minmax(0,1fr);padding-block:12px}#boite h3{font-size:21px}#boite .g button{flex:1 1 auto;padding:0 10px}}
 @media(orientation:landscape) and (max-height:520px){#sol{grid-column:2;padding-block:12px 0}#photos{grid-template-columns:repeat(2,minmax(0,1fr))}#sol h2{font-size:20px}#sol>p{font-size:15px}#boite[open]{grid-template:minmax(0,1fr)/minmax(0,1fr) 270px}#boite .t{grid-template-columns:minmax(0,1fr);align-content:start;overflow:auto;padding:12px}#boite .g{flex-wrap:wrap}}
+/*GUIDE*/
+.revoir{min-height:0;padding:0;margin:0 0 0 2px;font:inherit;background:none!important;color:var(--tuffeau);display:inline;text-decoration:underline;text-decoration-color:var(--rouge);text-underline-offset:3px;position:relative}.revoir::after{content:"";position:absolute;inset:-12px -8px}
+.gd-doigt{position:fixed;z-index:20;left:0;top:0;width:46px;height:46px;margin:-23px;border-radius:50%;background:#f0e7d6a6;border:3px solid #fff;box-shadow:0 2px 14px #0009;opacity:0;pointer-events:none;transition:opacity .2s}.gd-doigt.tape::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #fff;animation:gd-onde .45s ease-out}@keyframes gd-onde{to{transform:scale(2);opacity:0}}
+.gd-aide{position:fixed;z-index:21;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 24px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 14px 14px 18px;border-radius:6px;background:var(--tuffeau);color:var(--nuit);box-shadow:0 8px 30px #000a}.gd-aide[hidden]{display:none}.gd-aide p.gd-mot{margin:0;font-weight:600;font-size:17px;line-height:1.3;min-height:2.6em;display:grid;align-items:center;max-width:none;color:inherit}.gd-aide button{grid-row:1/3;grid-column:2;background:var(--nuit)}.gd-pas{display:flex;gap:5px}.gd-pas i{width:26px;height:4px;border-radius:2px;background:#171d2633}.gd-pas .on{background:var(--rouge)}
+@media(orientation:landscape) and (max-height:520px){.gd-aide{padding:8px 8px 8px 14px;gap:6px 14px}.gd-aide p.gd-mot{font-size:15px;min-height:0}}
+/*FIN GUIDE*/
 </style>
 </head>
 <body>
 <main>
-<header><div class="in"><a class="retour" href="../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg><span>Accueil</span></a><h1>La crue de janvier 1995</h1><p>De l’île Saint-Aubin au lac de Maine, le 31 janvier 1995, au lendemain du pic</p></div></header><p class="in" id="sous">De l’île Saint-Aubin au lac de Maine, le 31 janvier 1995, au lendemain du pic</p>
+<header><div class="in"><a class="retour" href="../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg><span>Accueil</span></a><h1>La crue de janvier 1995</h1><p>De l’île Saint-Aubin au lac de Maine, le 31 janvier 1995, au lendemain du pic. <button class="revoir">Mode d’emploi</button></p></div></header><p class="in" id="sous">De l’île Saint-Aubin au lac de Maine, le 31 janvier 1995, au lendemain du pic. <button class="revoir">Mode d’emploi</button></p>
 <section id="scene" aria-label="La planche de la crue">
 <div id="vue"><canvas id="toile" role="img" aria-label="Photographies aériennes de la crue du 31 janvier 1995, comparées à aujourd’hui"></canvas><div id="barre"></div><div class="et" id="e0">1995<small>31 janvier</small></div><div class="et" id="e1">Aujourd’hui<small>Orthophoto IGN</small></div><div id="ech"></div></div>
 <nav class="in" id="lieux" aria-label="Aller à un lieu"></nav>
@@ -156,6 +162,64 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 $('surf').textContent=M.surf;const depart=()=>{const h=decodeURIComponent(location.hash.slice(1)),i=M.lieux.findIndex(l=>l[5]===h);return h==='ensemble'?-1:i>=0?i:0};
 new ResizeObserver(()=>{const w=$('vue').clientWidth,h=$('vue').clientHeight;if(!w||!h)return;const neuf=!W,a=(W/2-ox)/s,c=(H/2-oy)/s;W=w;H=h;D=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(W*D);cv.height=Math.round(H*D);if(neuf){const i=depart(),L=M.lieux[Math.max(i,0)];mot(i);x=i<0?100:L[7]||62;s=i<0?1e-9:Math.max(W,H)/L[3];ox=W/2-(i<0?TW/2:L[1])*s;oy=H/2-(i<0?TH/2:L[2])*s}else{ox=W/2-a*s;oy=H/2-c*s}draw()}).observe($('vue'));
 addEventListener('hashchange',()=>va(depart()));document.fonts?.ready.then(redraw);
+/*GUIDE*/
+// mode d'emploi animé, commun aux pages (source : analysis/guide). La page fournit ses étapes ; le moindre geste l'arrête.
+function creerGuide(o){
+ const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,cree=(t,c)=>{const e=document.createElement(t);e.className=c;return e},STOP={};
+ const doigts=[cree('div','gd-doigt'),cree('div','gd-doigt')],aide=cree('div','gd-aide');doigts.forEach(d=>d.setAttribute('aria-hidden','true'));aide.hidden=true;aide.setAttribute('role','status');
+ aide.innerHTML='<p class="gd-mot"></p><div class="gd-pas"></div><button type="button">Passer</button>';document.body.append(...doigts,aide);
+ let n=0,actif=false,souris=null,pos=null,etat=null,osc=0,r0=50;
+ for(const t of ['pointermove','pointerdown'])addEventListener(t,e=>{souris=e.pointerType==='mouse'},{capture:true,passive:true});
+ const auDoigt=()=>/Android|iPhone|iPad/.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches||souris===false;
+ const met=(i,p,on=1)=>{doigts[i].style.transform=`translate(${p[0]}px,${p[1]}px)`;doigts[i].style.opacity=on},cacher=()=>{for(const d of doigts)d.style.opacity=0;pos=null};
+ const centre=c=>{if(Array.isArray(c))return c;const r=c.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},adoucit=k=>k<.5?2*k*k:1-(2-2*k)**2/2;
+ const ecran=()=>o.vue.getBoundingClientRect();
+ // le message se met en bas, ou en haut de la photo s'il cachait ce qu'on montre
+ const placer=(L=[],dessus)=>{aide.style.top='';aide.style.bottom='';const a=aide.getBoundingClientRect(),gene=L.some(e=>{const r=e.getBoundingClientRect();return r.width&&r.bottom>a.top-8&&r.top<a.bottom+8});if(!gene)return;const v=ecran();aide.style.bottom='auto';aide.style.top=(dessus||v.bottom<220?12:Math.max(12,v.top+66))+'px'};
+ const loger=(e=document.body)=>e.append(...doigts,aide);
+ const h={get T(){return auDoigt()},cacher,placer,loger,centre,aide,
+  async att(ms){const m=n;await new Promise(r=>setTimeout(r,ms));if(m!==n)throw STOP},
+  async anime(ms,g){const m=n,t0=performance.now();for(;;){const t=await new Promise(requestAnimationFrame);if(m!==n)throw STOP;const k=Math.min(1,Math.max(0,(t-t0)/ms));g(adoucit(k));if(k===1)return}},
+  async vers(c,ms=550){const q=centre(c),p=pos||[q[0]+(innerWidth/2-q[0])*.35,Math.min(innerHeight-40,q[1]+110)];if(Math.hypot(q[0]-p[0],q[1]-p[1])>4)await h.anime(ms,k=>met(0,[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]));else met(0,q);pos=q},
+  async tape(c,fois=1){await h.vers(c);for(let i=0;i<fois;i++){if(i)await h.att(90);doigts[0].classList.add('tape');try{await h.att(fois>1?170:240)}finally{doigts[0].classList.remove('tape')}}},
+  // amener un bouton au milieu de sa bande, puis le toucher
+  async amener(b){const L=b.parentNode;if(L.scrollWidth<=L.clientWidth+4)return;const a=L.scrollLeft,r=b.getBoundingClientRect(),q=L.getBoundingClientRect(),z=Math.max(0,Math.min(L.scrollWidth-L.clientWidth,a+r.left-q.left-(q.width-r.width)/2));if(Math.abs(z-a)<8)return;const y=q.top+q.height/2,d=Math.max(-q.width*.6,Math.min(q.width*.6,a-z)),m=q.left+q.width/2;cacher();if(h.T)await h.vers([m-d/2,y],300);await h.anime(650,k=>{L.scrollLeft=a+(z-a)*k;if(h.T)met(0,[m-d/2+d*k,y])});if(h.T)pos=[m+d/2,y]},
+  async bande(L){if(L.scrollWidth<=L.clientWidth+20){const v=[...L.children].slice(1,4);for(const b of v){await h.vers(b,420);await h.att(320)}return}const s=L.scrollLeft,r=L.getBoundingClientRect(),y=r.top+r.height/2,d=r.width*.6,m=L.scrollWidth-L.clientWidth;cacher();await h.vers([r.left+r.width*.82,y],300);await h.anime(850,k=>{met(0,[r.left+r.width*.82-d*k,y]);L.scrollLeft=Math.min(m,s+d*k)});cacher();await h.att(700);const e=L.scrollLeft;await h.anime(600,k=>L.scrollLeft=e+(s-e)*k)},
+  haut:(e,part=.3)=>Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+e.getBoundingClientRect().top-innerHeight*part)),
+  async page(y,ms=1100,x=innerWidth/2){const a=scrollY;if(Math.abs(y-a)<5)return;const d=h.T?Math.sign(a-y)*innerHeight*.28:0,m=innerHeight*.62;cacher();await h.anime(ms,k=>{scrollTo(0,a+(y-a)*k);if(d)met(0,[x,m-d/2+d*k])});cacher()},
+  // deux doigts qui s'écartent (sens 1) ou se rapprochent (sens -1)
+  async pince(c,sens,g,ms=1100){const [a,b]=c;cacher();await h.anime(ms,k=>{const e=sens>0?30+70*k:100-70*k;met(0,[a-e,b+e*.5]);met(1,[a+e,b-e*.5]);g(k)});cacher()},
+  async zoome(f,g,part=[.5,.5]){const r=ecran(),p=[r.width*part[0],r.height*part[1]],c=[r.left+p[0],r.top+p[1]];if(h.T){let z=1;await h.pince(c,1,k=>{const q=f**k;g(q/z,...p);z=q})}else{await h.tape(c,2);g(f,...p)}},
+  async traine(dx,dy,g,part=[.6,.55]){const r=ecran(),c=[r.left+r.width*part[0],r.top+r.height*part[1]];await h.vers(c,350);let a=0,b=0;await h.anime(900,k=>{const u=dx*k,v=dy*k;met(0,[c[0]+u,c[1]+v]);g(u-a,v-b);a=u;b=v});pos=[c[0]+dx,c[1]+dy]},
+  async rideau(){const R=o.rideau,m=n;r0=R.lire();const A=Math.min(34,r0-8,92-r0),t0=performance.now();for(;;){const t=await new Promise(requestAnimationFrame);if(m!==n)throw STOP;const k=Math.min(1,Math.max(0,(t-t0)/2600)),v=k===1?r0:r0+A*Math.sin(k*Math.PI*5)*(1-k)**1.7;R.ecrire(v);if(actif){const r=ecran();met(0,[r.left+r.width*v/100,r.top+r.height-(R.bas?R.bas(r.height):r.height*.14)])}if(k===1)break}cacher()}};
+ function arreter(rendre){n++;osc=0;if(!actif)return;actif=false;aide.hidden=true;cacher();loger();rendre?o.rendre(etat):o.rompre?.()}
+ async function lancer(){
+  arreter(true);actif=true;const m=++n;try{localStorage.setItem(o.cle,'1')}catch{}etat=o.etat();const E=o.etapes.filter(e=>!e.si||e.si());aide.querySelector('.gd-pas').innerHTML=E.map(()=>'<i></i>').join('');
+  try{if(o.vue.getBoundingClientRect().top<-20)await h.page(0,500);
+   for(const [i,e] of E.entries()){aide.hidden=false;aide.querySelector('p').textContent=typeof e.t==='function'?e.t(h.T):e.t;[...aide.querySelectorAll('i')].forEach((p,k)=>p.classList.toggle('on',k<=i));placer(e.vise?.());await h.att(350);await e.fait(h);cacher()}
+  }catch(e){if(e!==STOP)console.error(e)}
+  if(m===n)arreter(true)}
+ async function balancer(ms=700){if(actif||calme())return;const m=++n;try{await h.att(ms);osc=1;await h.rideau()}catch(e){if(e!==STOP)console.error(e)}if(m===n)osc=0}
+ for(const t of ['pointerdown','keydown','wheel'])addEventListener(t,e=>{if(e.target.closest?.('.gd-aide,.revoir'))return;const v=osc&&!e.target.closest?.('#vue,#pos');arreter();if(v)o.rideau.ecrire(r0)},{capture:true,passive:true});
+ aide.querySelector('button').onclick=()=>arreter(true);for(const b of document.querySelectorAll('.revoir'))b.onclick=()=>lancer();
+ const debut=()=>{let vu=true;try{vu=!!localStorage.getItem(o.cle)}catch{}if(calme())return;const m=n;vu?o.balance!==false&&balancer(900):setTimeout(()=>{if(m===n&&!actif)lancer()},o.delai||1300)};
+ document.hidden?document.addEventListener('visibilitychange',debut,{once:true}):debut();
+ return{lancer,balancer,arreter}}
+const Guide=creerGuide({cle:'angers-guide-crue',vue:$('vue'),
+ rideau:{lire:()=>x,ecrire:v=>{x=v;draw()}},
+ etat:()=>({ox,oy,s,x,surl,sols,ici,vue,h:location.hash,y:scrollY,l:$('lieux').scrollLeft}),
+ rompre(){},
+ rendre(e){fin();if(boite.open)boite.close();({ox,oy,s,x,vue}=e);if(surl!==e.surl)$('surl').click();if(sols!==e.sols)$('sols').click();mot(e.ici);draw();$('lieux').scrollLeft=e.l;scrollTo(0,e.y);try{history.replaceState(null,'',e.h||location.pathname+location.search)}catch{}},
+ etapes:[
+ {t:'Faites glisser le trait rouge : la crue à gauche, aujourd’hui à droite.',vise:()=>[$('lieux'),$('outils')],async fait(h){fin();if(x>90){const a=x;await h.anime(500,k=>{x=a+(62-a)*k;draw()})}await h.rideau();await h.att(300)}},
+ {t:'Choisissez un quartier pour y aller directement.',vise:()=>[$('lieux'),$('outils')],async fait(h){const b=$('lieux').children[2];await h.amener(b);await h.tape(b);va(1);h.cacher();await h.att(2300)}},
+ {t:T=>T?'Écartez deux doigts pour zoomer, glissez pour vous déplacer.':'Molette ou double-clic pour zoomer, glissez pour vous déplacer.',vise:()=>[$('lieux'),$('outils')],async fait(h){fin();await h.zoome(2,zoom);await h.att(700);await h.traine(W*.22,-H*.12,(a,b)=>{ox+=a;oy+=b;draw()});h.cacher();await h.att(600)}},
+ {t:'« Zone inondée » colorie l’étendue estimée de l’eau.',vise:()=>[$('lieux'),$('outils')],async fait(h){va(0);await h.att(1100);if(!surl){await h.tape($('surl'));$('surl').click();h.cacher();await h.att(1700)}await h.tape($('surl'));$('surl').click();await h.att(300)}},
+ {t:T=>(T?'Touchez':'Cliquez sur')+' un point rouge : une photo a été prise là.',vise:()=>[$('lieux'),$('outils')],async fait(h){
+  if(!sols)$('sols').click();const r=$('vue').getBoundingClientRect(),q=h.aide.getBoundingClientRect(),bas=q.top<r.bottom-40?q.bottom-r.top+30:80,L=M.sol.map((p,i)=>[ox+p.x*s,oy+p.y*s,i]).filter(([a,b])=>a>30&&a<W-30&&b>bas&&b<H-30&&Math.abs(a-W*x/100)>30).sort((a,b)=>Math.hypot(a[0]-W*.45,a[1]-H*.7)-Math.hypot(b[0]-W*.45,b[1]-H*.7));
+  const [a,b,i]=L[0]||[W/2,H/2,7];await h.tape([r.left+a,r.top+b]);ouvrir(i);document.activeElement?.blur();h.cacher();h.loger(boite);h.placer([boite.querySelector('.t')],true);await h.att(2600);await h.tape($('bx'));boite.close();h.loger();h.cacher();h.placer([$('lieux'),$('outils')]);await h.att(300)}},
+ {t:'Plus bas : toutes les photos, puis le récit de la montée des eaux.',async fait(h){await h.page(h.haut($('sol'),.12),1200);await h.att(1500);await h.page(h.haut($('jours'),.3),1300);await h.att(1700);await h.page(0,1000)}}]});
+/*FIN GUIDE*/
 }
 </script>
 </body>

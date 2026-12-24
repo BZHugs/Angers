@@ -65,12 +65,18 @@ header .in{padding-block:10px 0}h1{font-size:22px}header p{font-size:14px}#fiche
 .retour{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px 0 11px;border-radius:4px;background:var(--clair);color:var(--tuffeau);font:600 15px/1 Barlow,system-ui,sans-serif;text-decoration:none;touch-action:manipulation}@media(hover:hover){.retour:hover{background:#435266}}
 @media(max-width:860px){.retour{padding:0}.retour span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 #tete{position:sticky;top:0;z-index:5;background:var(--ardoise);box-shadow:0 1px 0 #0e1218}#tete .in{display:flex;align-items:center;gap:6px;padding-block:9px}#tete .retour{background:none;box-shadow:inset 0 0 0 2px var(--clair)}#scene{scroll-margin-top:62px}@media(orientation:landscape) and (max-height:520px){#scene{scroll-margin-top:0}}
+/*GUIDE*/
+.revoir{min-height:0;padding:0;margin:0 0 0 2px;font:inherit;background:none!important;color:var(--tuffeau);display:inline;text-decoration:underline;text-decoration-color:var(--rouge);text-underline-offset:3px;position:relative}.revoir::after{content:"";position:absolute;inset:-12px -8px}
+.gd-doigt{position:fixed;z-index:20;left:0;top:0;width:46px;height:46px;margin:-23px;border-radius:50%;background:#f0e7d6a6;border:3px solid #fff;box-shadow:0 2px 14px #0009;opacity:0;pointer-events:none;transition:opacity .2s}.gd-doigt.tape::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #fff;animation:gd-onde .45s ease-out}@keyframes gd-onde{to{transform:scale(2);opacity:0}}
+.gd-aide{position:fixed;z-index:21;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,calc(100% - 24px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 14px 14px 18px;border-radius:6px;background:var(--tuffeau);color:var(--nuit);box-shadow:0 8px 30px #000a}.gd-aide[hidden]{display:none}.gd-aide p.gd-mot{margin:0;font-weight:600;font-size:17px;line-height:1.3;min-height:2.6em;display:grid;align-items:center;max-width:none;color:inherit}.gd-aide button{grid-row:1/3;grid-column:2;background:var(--nuit)}.gd-pas{display:flex;gap:5px}.gd-pas i{width:26px;height:4px;border-radius:2px;background:#171d2633}.gd-pas .on{background:var(--rouge)}
+@media(orientation:landscape) and (max-height:520px){.gd-aide{padding:8px 8px 8px 14px;gap:6px 14px}.gd-aide p.gd-mot{font-size:15px;min-height:0}}
+/*FIN GUIDE*/
 </style>
 </head>
 <body>
 <main>
 <div id="tete"><div class="in"><a class="retour" href="../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg><span>Accueil</span></a><nav id="sujets" aria-label="Choisir un lieu"></nav></div></div>
-<header><div class="in"><h1 id="titre"></h1><p id="sous"></p></div></header>
+<header><div class="in"><h1 id="titre"></h1><p><span id="sous"></span> <button class="revoir">Mode d’emploi</button></p></div></header>
 <section id="scene" aria-label="Comparaison">
 <div id="vue"><div class="c" id="c1"></div><div class="c" id="c0"></div><div id="barre"></div><div id="reperes" aria-hidden="true"></div><button class="et" id="e0"></button><button class="et" id="e1"></button><div id="ech"></div></div>
 <nav class="in" id="dates" aria-label="Années"></nav>
@@ -127,23 +133,79 @@ function show(i){sj=i;V=S[i];stop();$('titre').textContent=V.titre;$('sous').tex
  $('voir').innerHTML=V.voir.map(([n,,,g,b,t],k)=>`<li><button data-f="${k}" aria-pressed="false"><i>${k+1}</i><span><b>${n}</b><em>${V.dates[g][0]} et ${V.dates[b][0]}</em><span class="t">${t}</span></span></button></li>`).join('');
  {const n=$('sujets'),b=n.children[i];if(b)n.scrollTo({left:b.offsetLeft-n.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:calme?'auto':'smooth'})}$('dates').scrollLeft=0;$('c0').textContent=$('c1').textContent='';couche[0]=couche[1]=null;$('biais').hidden=!V.obl.length;met(0,V.dep);met(1,V.dates.length-1);if(W)cadrer()}
 const loc=e=>{const r=$('vue').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-const vise=p=>{if($('vue').classList.contains('sans')||lit)return -1;const [bw,bh]=base(),m=$('reperes').children;let q=-1,D=24;V.voir.forEach(([,a,b],k)=>{const l=Math.hypot(tx+a*bw*z-p[0],ty+b*bh*z-p[1]);if(k!==sel&&!m[k].classList.contains('pres')&&l<D){D=l;q=k}});return q};
+let saut=-1e4;const vise=p=>{if($('vue').classList.contains('sans')||lit)return -1;const [bw,bh]=base(),m=$('reperes').children;let q=-1,D=24;V.voir.forEach(([,a,b],k)=>{const l=Math.hypot(tx+a*bw*z-p[0],ty+b*bh*z-p[1]);if(k!==sel&&!m[k].classList.contains('pres')&&l<D){D=l;q=k}});return q};
 $('vue').onpointerdown=e=>{if(e.target.closest('button'))return;try{$('vue').setPointerCapture(e.pointerId)}catch{}const p=loc(e);pts.set(e.pointerId,p);if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};drag=null;return}
  drag={p,tx,ty,rideau:mode==='rideau'&&!lit&&Math.abs(p[0]-W*x/100)<30,k:vise(p),dx:x-p[0]/W*100}};
 $('vue').onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=loc(e);pts.set(e.pointerId,p);if(pinch&&pts.size===2){const [a,b]=[...pts.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];tx+=m[0]-pinch.m[0];ty+=m[1]-pinch.m[1];zoom(q/pinch.d,...m);pinch={d:q,m};return}
  if(!drag)return;if(drag.k>=0){if(Math.hypot(p[0]-drag.p[0],p[1]-drag.p[1])<6)return;drag.k=-1}if(drag.rideau)return glisser(p[0]/W*100+drag.dx);tx=drag.tx+p[0]-drag.p[0];ty=drag.ty+p[1]-drag.p[1];draw()};
-$('vue').onpointerup=$('vue').onpointercancel=e=>{const q=drag;pts.delete(e.pointerId);drag=null;if(pts.size<2)pinch=null;if(e.type==='pointerup'&&q&&q.k>=0)choisir(q.k)};
-$('vue').ondblclick=e=>{if(e.target.closest('button'))return;const p=loc(e);z>depart()*1.05?cadrer():zoom(2.5,...p)};
+$('vue').onpointerup=$('vue').onpointercancel=e=>{const q=drag;pts.delete(e.pointerId);drag=null;if(pts.size<2)pinch=null;if(e.type!=='pointerup'||!q)return;const p=loc(e);if(q.k>=0){choisir(q.k);saut=performance.now()}else if(sel>=0&&e.pointerType!=='mouse'&&!q.rideau&&Math.hypot(p[0]-q.p[0],p[1]-q.p[1])<6){cadrer();saut=performance.now()}};
+$('vue').ondblclick=e=>{if(e.target.closest('button')||performance.now()-saut<600)return;const p=loc(e);z>depart()*1.05?cadrer():zoom(2.5,...p)};
 $('vue').addEventListener('wheel',e=>{if(!e.ctrlKey&&z<=depart()*1.02&&!$('scene').classList.contains('plein'))return;e.preventDefault();zoom(Math.exp(-e.deltaY*.0018),...loc(e))},{passive:false});
 $('pos').oninput=e=>{stop();glisser(+e.target.value)};$('rideau').onclick=()=>{stop();setMode('rideau')};$('fondu').onclick=()=>{stop();setMode('fondu')};$('plus').onclick=()=>zoom(1.5);$('moins').onclick=()=>zoom(1/1.5);
 $('nums').onclick=()=>{const s=$('vue').classList.toggle('sans');$('nums').setAttribute('aria-pressed',!s)};for(const k of [0,1])$('e'+k).onclick=()=>{stop();act=k;marque()};
-$('dates').onclick=e=>{const b=e.target.closest('[data-i]');if(b){stop();met(act,+b.dataset.i)}};$('voir').onclick=e=>{const b=e.target.closest('[data-f]');if(b)choisir(+b.dataset.f)};$('sujets').onclick=e=>{const b=e.target.closest('[data-s]');if(b){show(+b.dataset.s);try{history.replaceState(null,'','#'+V.id)}catch{}}};
+$('dates').onclick=e=>{const b=e.target.closest('[data-i]');if(b){stop();met(act,+b.dataset.i)}};$('voir').onclick=e=>{const b=e.target.closest('[data-f]');if(b)choisir(+b.dataset.f)};$('sujets').onclick=e=>{const b=e.target.closest('[data-s]');if(b){show(+b.dataset.s);Guide.balancer(300);try{history.replaceState(null,'','#'+V.id)}catch{}}};
 function plein(on){$('scene').classList.toggle('plein',on);document.documentElement.style.overflow=on?'hidden':'';$('plein').textContent=on?'Quitter':'Plein écran'}
 $('plein').onclick=async()=>{const on=!$('scene').classList.contains('plein');plein(on);try{on?await $('scene').requestFullscreen():document.fullscreenElement&&await document.exitFullscreen()}catch{}};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('scene').classList.contains('plein'))plein(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('scene').classList.contains('plein'))return plein(false);if(e.target.matches('input'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){stop();const n=V.dates.length,i=(d[act]+(e.key==='ArrowRight'?1:n-1))%n;met(act,i);voirDate(i)}});
 new ResizeObserver(()=>{const w=$('vue').clientWidth,h=$('vue').clientHeight;if(!w||w===W&&h===H)return;W=w;H=h;cadrer()}).observe($('vue'));
 const route=()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);if(i<0?!V:S[i]!==V)show(Math.max(0,i))};addEventListener('hashchange',route);route();
+/*GUIDE*/
+// mode d'emploi animé, commun aux pages (source : analysis/guide). La page fournit ses étapes ; le moindre geste l'arrête.
+function creerGuide(o){
+ const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,cree=(t,c)=>{const e=document.createElement(t);e.className=c;return e},STOP={};
+ const doigts=[cree('div','gd-doigt'),cree('div','gd-doigt')],aide=cree('div','gd-aide');doigts.forEach(d=>d.setAttribute('aria-hidden','true'));aide.hidden=true;aide.setAttribute('role','status');
+ aide.innerHTML='<p class="gd-mot"></p><div class="gd-pas"></div><button type="button">Passer</button>';document.body.append(...doigts,aide);
+ let n=0,actif=false,souris=null,pos=null,etat=null,osc=0,r0=50;
+ for(const t of ['pointermove','pointerdown'])addEventListener(t,e=>{souris=e.pointerType==='mouse'},{capture:true,passive:true});
+ const auDoigt=()=>/Android|iPhone|iPad/.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches||souris===false;
+ const met=(i,p,on=1)=>{doigts[i].style.transform=`translate(${p[0]}px,${p[1]}px)`;doigts[i].style.opacity=on},cacher=()=>{for(const d of doigts)d.style.opacity=0;pos=null};
+ const centre=c=>{if(Array.isArray(c))return c;const r=c.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},adoucit=k=>k<.5?2*k*k:1-(2-2*k)**2/2;
+ const ecran=()=>o.vue.getBoundingClientRect();
+ // le message se met en bas, ou en haut de la photo s'il cachait ce qu'on montre
+ const placer=(L=[],dessus)=>{aide.style.top='';aide.style.bottom='';const a=aide.getBoundingClientRect(),gene=L.some(e=>{const r=e.getBoundingClientRect();return r.width&&r.bottom>a.top-8&&r.top<a.bottom+8});if(!gene)return;const v=ecran();aide.style.bottom='auto';aide.style.top=(dessus||v.bottom<220?12:Math.max(12,v.top+66))+'px'};
+ const loger=(e=document.body)=>e.append(...doigts,aide);
+ const h={get T(){return auDoigt()},cacher,placer,loger,centre,aide,
+  async att(ms){const m=n;await new Promise(r=>setTimeout(r,ms));if(m!==n)throw STOP},
+  async anime(ms,g){const m=n,t0=performance.now();for(;;){const t=await new Promise(requestAnimationFrame);if(m!==n)throw STOP;const k=Math.min(1,Math.max(0,(t-t0)/ms));g(adoucit(k));if(k===1)return}},
+  async vers(c,ms=550){const q=centre(c),p=pos||[q[0]+(innerWidth/2-q[0])*.35,Math.min(innerHeight-40,q[1]+110)];if(Math.hypot(q[0]-p[0],q[1]-p[1])>4)await h.anime(ms,k=>met(0,[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]));else met(0,q);pos=q},
+  async tape(c,fois=1){await h.vers(c);for(let i=0;i<fois;i++){if(i)await h.att(90);doigts[0].classList.add('tape');try{await h.att(fois>1?170:240)}finally{doigts[0].classList.remove('tape')}}},
+  // amener un bouton au milieu de sa bande, puis le toucher
+  async amener(b){const L=b.parentNode;if(L.scrollWidth<=L.clientWidth+4)return;const a=L.scrollLeft,r=b.getBoundingClientRect(),q=L.getBoundingClientRect(),z=Math.max(0,Math.min(L.scrollWidth-L.clientWidth,a+r.left-q.left-(q.width-r.width)/2));if(Math.abs(z-a)<8)return;const y=q.top+q.height/2,d=Math.max(-q.width*.6,Math.min(q.width*.6,a-z)),m=q.left+q.width/2;cacher();if(h.T)await h.vers([m-d/2,y],300);await h.anime(650,k=>{L.scrollLeft=a+(z-a)*k;if(h.T)met(0,[m-d/2+d*k,y])});if(h.T)pos=[m+d/2,y]},
+  async bande(L){if(L.scrollWidth<=L.clientWidth+20){const v=[...L.children].slice(1,4);for(const b of v){await h.vers(b,420);await h.att(320)}return}const s=L.scrollLeft,r=L.getBoundingClientRect(),y=r.top+r.height/2,d=r.width*.6,m=L.scrollWidth-L.clientWidth;cacher();await h.vers([r.left+r.width*.82,y],300);await h.anime(850,k=>{met(0,[r.left+r.width*.82-d*k,y]);L.scrollLeft=Math.min(m,s+d*k)});cacher();await h.att(700);const e=L.scrollLeft;await h.anime(600,k=>L.scrollLeft=e+(s-e)*k)},
+  haut:(e,part=.3)=>Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+e.getBoundingClientRect().top-innerHeight*part)),
+  async page(y,ms=1100,x=innerWidth/2){const a=scrollY;if(Math.abs(y-a)<5)return;const d=h.T?Math.sign(a-y)*innerHeight*.28:0,m=innerHeight*.62;cacher();await h.anime(ms,k=>{scrollTo(0,a+(y-a)*k);if(d)met(0,[x,m-d/2+d*k])});cacher()},
+  // deux doigts qui s'écartent (sens 1) ou se rapprochent (sens -1)
+  async pince(c,sens,g,ms=1100){const [a,b]=c;cacher();await h.anime(ms,k=>{const e=sens>0?30+70*k:100-70*k;met(0,[a-e,b+e*.5]);met(1,[a+e,b-e*.5]);g(k)});cacher()},
+  async zoome(f,g,part=[.5,.5]){const r=ecran(),p=[r.width*part[0],r.height*part[1]],c=[r.left+p[0],r.top+p[1]];if(h.T){let z=1;await h.pince(c,1,k=>{const q=f**k;g(q/z,...p);z=q})}else{await h.tape(c,2);g(f,...p)}},
+  async traine(dx,dy,g,part=[.6,.55]){const r=ecran(),c=[r.left+r.width*part[0],r.top+r.height*part[1]];await h.vers(c,350);let a=0,b=0;await h.anime(900,k=>{const u=dx*k,v=dy*k;met(0,[c[0]+u,c[1]+v]);g(u-a,v-b);a=u;b=v});pos=[c[0]+dx,c[1]+dy]},
+  async rideau(){const R=o.rideau,m=n;r0=R.lire();const A=Math.min(34,r0-8,92-r0),t0=performance.now();for(;;){const t=await new Promise(requestAnimationFrame);if(m!==n)throw STOP;const k=Math.min(1,Math.max(0,(t-t0)/2600)),v=k===1?r0:r0+A*Math.sin(k*Math.PI*5)*(1-k)**1.7;R.ecrire(v);if(actif){const r=ecran();met(0,[r.left+r.width*v/100,r.top+r.height-(R.bas?R.bas(r.height):r.height*.14)])}if(k===1)break}cacher()}};
+ function arreter(rendre){n++;osc=0;if(!actif)return;actif=false;aide.hidden=true;cacher();loger();rendre?o.rendre(etat):o.rompre?.()}
+ async function lancer(){
+  arreter(true);actif=true;const m=++n;try{localStorage.setItem(o.cle,'1')}catch{}etat=o.etat();const E=o.etapes.filter(e=>!e.si||e.si());aide.querySelector('.gd-pas').innerHTML=E.map(()=>'<i></i>').join('');
+  try{if(o.vue.getBoundingClientRect().top<-20)await h.page(0,500);
+   for(const [i,e] of E.entries()){aide.hidden=false;aide.querySelector('p').textContent=typeof e.t==='function'?e.t(h.T):e.t;[...aide.querySelectorAll('i')].forEach((p,k)=>p.classList.toggle('on',k<=i));placer(e.vise?.());await h.att(350);await e.fait(h);cacher()}
+  }catch(e){if(e!==STOP)console.error(e)}
+  if(m===n)arreter(true)}
+ async function balancer(ms=700){if(actif||calme())return;const m=++n;try{await h.att(ms);osc=1;await h.rideau()}catch(e){if(e!==STOP)console.error(e)}if(m===n)osc=0}
+ for(const t of ['pointerdown','keydown','wheel'])addEventListener(t,e=>{if(e.target.closest?.('.gd-aide,.revoir'))return;const v=osc&&!e.target.closest?.('#vue,#pos');arreter();if(v)o.rideau.ecrire(r0)},{capture:true,passive:true});
+ aide.querySelector('button').onclick=()=>arreter(true);for(const b of document.querySelectorAll('.revoir'))b.onclick=()=>lancer();
+ const debut=()=>{let vu=true;try{vu=!!localStorage.getItem(o.cle)}catch{}if(calme())return;const m=n;vu?o.balance!==false&&balancer(900):setTimeout(()=>{if(m===n&&!actif)lancer()},o.delai||1300)};
+ document.hidden?document.addEventListener('visibilitychange',debut,{once:true}):debut();
+ return{lancer,balancer,arreter}}
+const Guide=creerGuide({cle:'angers-guide-lieu',vue:$('vue'),
+ rideau:{lire:()=>x,ecrire:v=>{x=v;draw()}},
+ etat:()=>({d:[...d],x,act,mode,y:scrollY,n:$('dates').scrollLeft,l:$('sujets').scrollLeft}),
+ rompre:()=>stop(),
+ rendre(e){stop();if(mode!==e.mode)setMode(e.mode);act=e.act;for(const k of [0,1])if(d[k]!==e.d[k])met(k,e.d[k]);marque();cadrer();x=e.x;draw();$('dates').scrollLeft=e.n;$('sujets').scrollLeft=e.l;scrollTo(0,e.y)},
+ etapes:[
+ {t:'Faites glisser le trait rouge pour comparer les deux années.',async fait(h){stop();if(sel>=0)cadrer();if(mode!=='rideau')setMode('rideau');await h.rideau();await h.att(300)}},
+ {t:T=>(T?'Touchez':'Cliquez sur')+' un numéro : la vue s’approche et choisit les bonnes années.',async fait(h){if($('vue').classList.contains('sans'))$('nums').click();const [bw,bh]=base(),r=$('vue').getBoundingClientRect(),L=V.voir.map(([,a,b],i)=>[tx+a*bw*z,ty+b*bh*z,i]).filter(([a,b])=>a>20&&a<W-20&&b>70&&b<H-20).sort((a,b)=>Math.hypot(a[0]-W/2,a[1]-H/2)-Math.hypot(b[0]-W/2,b[1]-H/2)),[a,b,i]=L[0]||[W/2,H/2,0];await h.tape([r.left+a,r.top+b]);choisir(i);h.cacher();await h.att(1700)}},
+ {t:T=>T?'Pincez, ou touchez la photo, pour revenir à la vue entière.':'Double-cliquez sur la photo pour revenir à la vue entière, ou pour zoomer.',async fait(h){const r=$('vue').getBoundingClientRect(),c=[r.left+W*.62,r.top+H*.45];if(h.T){const [bw,bh]=base(),e={z,tx,ty},q=depart();await h.pince([r.left+W/2,r.top+H/2],-1,k=>{z=e.z+(q-e.z)*k;tx=e.tx+(W/2-.52*bw*q-e.tx)*k;ty=e.ty+(H/2-.56*bh*q-e.ty)*k;draw()});cadrer()}else{await h.tape(c,2);cadrer();await h.att(800);await h.tape(c,2);zoom(2.5,W*.62,H*.45);await h.att(800);await h.tape(c,2);cadrer()}h.cacher();await h.att(600)}},
+ {t:T=>(T?'Touchez':'Cliquez sur')+' une date de la photo, puis une année : ce côté change.',vise:()=>[$('dates')],async fait(h){const c=[...V.dates.keys()].filter(i=>!d.includes(i)),i=c.find(i=>V.dates[i][0]==='1960')??c[0];await h.tape($('e0'));act=0;marque();await h.att(400);const b=$('dates').children[i];await h.amener(b);await h.tape(b);await met(0,i);h.cacher();await h.att(1400)}},
+ {t:'Plus bas : la légende de chaque numéro, et les vues de biais.',async fait(h){await h.page(h.haut($('voir')),1200);await h.att(1900);if(!$('biais').hidden){await h.page(h.haut($('biais'),.15),900);await h.att(1300)}await h.page(0,900)}},
+ {t:'En haut : les autres lieux à découvrir.',si:()=>S.length>1,async fait(h){await h.bande($('sujets'));await h.att(500)}}]});
+/*FIN GUIDE*/
 }
 </script>
 </body>
