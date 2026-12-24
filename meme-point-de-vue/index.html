@@ -51,18 +51,24 @@ h1{font-size:clamp(28px,3.4vw,42px)}header p{margin:0;color:var(--doux)}
 <section id="scene" aria-label="Comparaison">
 <div id="vue"><div class="c"><img id="neuf" alt=""></div><div class="c" id="coupe"><img id="vieux" alt=""></div><div id="barre"></div><div id="reperes" aria-hidden="true"></div><i id="cible" hidden></i><span class="et" id="e1"></span><span class="et" id="e2"></span></div>
 <button class="cote" id="cg" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button><button class="cote" id="cd" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span></span></button>
-<div id="tour" role="group" aria-label="Tourner autour de la cathédrale" hidden><button id="tg" aria-label="Tourner vers la gauche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="cadran"></div><button id="td" aria-label="Tourner vers la droite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div id="tour" role="group" aria-label="Tour d’horizon depuis la cathédrale" hidden><p id="ici" aria-live="polite"></p><div id="cadran"></div></div>
 <div class="in" id="outils"><div class="g"><button id="rideau" aria-pressed="true">Rideau</button><button id="fondu" aria-pressed="false">Fondu</button></div><label for="pos"><span id="lpos">Position</span><input id="pos" type="range" min="0" max="100" step="0.5" value="50"></label><div class="g" id="fin"><button id="nums" aria-pressed="true">Repères</button><button id="moins" aria-label="Dézoomer">−</button><button id="plus" aria-label="Zoomer">+</button><button id="plein">Plein écran</button></div></div>
 </section>
 
 <style>
-#tour{display:grid;grid-template-columns:auto minmax(0,1fr) auto;background:#0e1218}#tour[hidden],.cote[hidden]{display:none}
-#tour>button{border-radius:0;width:52px;min-height:62px;padding:0;background:var(--rouge);color:var(--nuit)}@media(hover:hover){#tour>button:hover{background:#ff7a5f}}#tour>button svg,.cote svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#cadran{display:flex;overflow-x:auto;scrollbar-width:none;position:relative}#cadran::-webkit-scrollbar{display:none}
-#cadran button{flex:1 0 auto;max-width:210px;min-height:62px;padding:8px 14px 9px;border-radius:0;background:none;border-top:4px solid #0000;display:block;text-align:left;font-size:15px;line-height:1.25;color:var(--doux)}#cadran small{display:block;font-size:13px;font-weight:400;margin-bottom:1px}
-@media(hover:hover){#cadran button:hover{background:var(--clair);color:var(--tuffeau)}}#cadran [aria-pressed=true]{background:var(--ardoise);border-top-color:var(--rouge);color:var(--tuffeau)}
-#tour.large{grid-template-columns:minmax(0,1fr)}#tour.large>button{display:none}#tour.large #cadran{width:100%;max-width:1500px;margin:auto}@media(min-width:1150px){#cadran button{flex:1 1 0;max-width:none;padding-inline:12px;font-size:14px;text-wrap:balance}}
-#scene{position:relative}.cote{position:absolute;z-index:1;top:0;height:var(--vh,300px);width:var(--marge,0px);border-radius:0;background:none;padding:0 12px;flex-direction:column;gap:12px;color:var(--doux);font-size:16px;line-height:1.25;text-align:center}.cote span{max-width:150px;text-wrap:balance}.cote small{display:block;font-size:14px;font-weight:400}.cote svg{width:54px;height:54px;padding:12px;border-radius:50%;background:var(--rouge);color:var(--nuit);transition:transform .2s}#cg{left:0}#cd{right:0}@media(hover:hover){.cote:hover{background:#222a35;color:var(--tuffeau)}#cg:hover svg{transform:translateX(-6px)}#cd:hover svg{transform:translateX(6px)}}
+#tour{background:#0e1218}#tour[hidden],.cote[hidden]{display:none}
+#cadran{display:flex;width:100%;max-width:1500px;margin:auto}#cadran button{flex:1 1 0;min-height:62px;padding:8px 12px 9px;border-radius:0;background:none;border-top:4px solid #0000;display:block;text-align:left;font-size:14px;line-height:1.25;color:var(--doux);white-space:normal;text-wrap:balance}#cadran small{display:block;font-size:13px;font-weight:400;margin-bottom:1px}
+@media(hover:hover){#cadran button:hover{background:var(--clair);color:var(--tuffeau)}}#cadran [aria-pressed=true]{background:var(--ardoise);border-top-color:var(--rouge);color:var(--tuffeau)}#ici{display:none}
+#scene{position:relative}.cote{position:absolute;z-index:1;color:var(--doux);background:none}.cote svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none;border-radius:50%;transition:transform .2s}
+/* ordinateur : une marge de chaque côté de la photo, la flèche rouge au milieu */
+@media(min-width:900px) and (min-height:521px){#scene.pan:not(.plein) #vue{width:min(calc(100% - 300px),calc(74vh*var(--r,1.39)))}
+#scene:not(.plein) .cote{top:0;height:var(--vh,300px);width:var(--marge,150px);border-radius:0;padding:0 12px;flex-direction:column;gap:12px;font-size:16px;line-height:1.25;text-align:center;white-space:normal}#scene:not(.plein) .cote span{max-width:150px;text-wrap:balance}.cote small{display:block;font-size:14px;font-weight:400}#scene:not(.plein) .cote svg{width:64px;height:64px;padding:15px;background:var(--rouge);color:var(--nuit)}#scene:not(.plein) #cg{left:0}#scene:not(.plein) #cd{right:0}
+@media(hover:hover){#scene:not(.plein) .cote:hover{background:#222a35;color:var(--tuffeau)}#scene:not(.plein) #cg:hover svg{transform:translateX(-6px)}#scene:not(.plein) #cd:hover svg{transform:translateX(6px)}}}
+/* téléphone et plein écran : flèches rondes au bord de l'image, nom de la vue dessous */
+.flotte{top:calc(var(--vh,300px)/2 - 28px);width:56px;height:56px;min-height:0;padding:0}.flotte span{display:none}.flotte svg{width:46px;height:46px;padding:11px;background:#171d26d9;color:var(--tuffeau);box-shadow:0 0 0 2px #f0e7d6b3}.flotte:active svg{background:var(--rouge);color:var(--nuit)}#cg.flotte{left:4px}#cd.flotte{right:4px}@media(hover:hover){.cote.flotte:hover{background:none}.flotte:hover svg{background:var(--rouge);color:var(--nuit)}}
+@media(max-width:899px),(max-height:520px){#tour{padding:12px 16px 0;background:var(--nuit);text-align:center}#ici{display:block;margin:0;font:600 20px/1.2 "Barlow Semi Condensed","Arial Narrow",sans-serif}#ici small{display:block;font:400 14px/1.3 Barlow,system-ui,sans-serif;color:var(--doux)}
+#cadran{gap:4px;max-width:520px}#cadran button{min-height:36px;padding:0;border:0;background:none!important;font-size:0;display:flex;align-items:center}#cadran small{display:none}#cadran button::before{content:"";width:100%;height:5px;border-radius:3px;background:var(--clair)}#cadran [aria-pressed=true]::before{background:var(--rouge)}}
+@media(orientation:landscape) and (max-height:520px){#tour{padding:4px 12px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}#ici{font-size:15px;text-align:left}#ici small{display:inline;font-size:13px;margin-right:6px}#cadran button{min-height:30px}#tour[hidden]{display:none}}
 #vue .fantome{position:absolute;inset:0;z-index:0}#vue.tourne #reperes,#vue.tourne #barre{visibility:hidden}
 #serie{margin:0 0 12px;max-width:62ch}#serie:empty{display:none}
 #liste{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;padding-block:16px;scrollbar-color:var(--clair) transparent}
@@ -122,18 +128,18 @@ const droit=matchMedia('(max-width:700px) and (orientation:portrait)');
 let cur=0,mode='rideau',x=50,z=1,tx=0,ty=0,drag=null,sel=-1,touche=false,glisse=false,tNom=0,tFondu=0,W=0,H=0;const pts=new Map();let pinch=null;
 const T=V.map((v,i)=>i).filter(i=>V[i].tour);let vt=V.findIndex(v=>v.id==='1908-385');
 $('liste').innerHTML=V.map((v,i)=>v.tour&&i!==vt?'':`<button data-i="${i}"${v.tour?' data-tour':''}><img src="${v.vignette}" alt=""><span>${v.tour?'Tour d’horizon depuis la cathédrale':v.titre}<small>${v.date}${v.tour?' · '+T.length+' vues':v.num}</small></span></button>`).join('');
-const voisin=d=>T[(T.indexOf(cur)+d+T.length)%T.length];$('cadran').innerHTML=T.map(i=>`<button data-i="${i}"><small>${V[i].phare[0]}</small>${V[i].phare[1]}</button>`).join('');
+const voisin=d=>T[(T.indexOf(cur)+d+T.length)%T.length];$('cadran').innerHTML=T.map(i=>`<button data-i="${i}" aria-label="${V[i].phare.join(', ')}"><small>${V[i].phare[0]}</small>${V[i].phare[1]}</button>`).join('');
 // tourner la tête : l'ancienne vue sort d'un côté, la nouvelle entre de l'autre
 let vire=false;async function aller(i,d){
  if(vire||i===cur)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return show(i,true);
  vire=true;const u=$('vue'),f=document.createElement('div');f.className='fantome';for(const c of u.querySelectorAll(':scope>.c')){const k=c.cloneNode(true);k.removeAttribute('id');for(const m of k.querySelectorAll('img'))m.removeAttribute('id');f.append(k)}
  await Promise.race([Promise.all([V[i].vieux[0],V[i].neuf[0]].map(s=>{const m=new Image();m.src=s;return m.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,2500))]);
  u.prepend(f);u.classList.add('tourne');show(i,true);const o={duration:480,easing:'cubic-bezier(.35,0,.2,1)'},a=[...u.querySelectorAll(':scope>.c')].map(c=>c.animate([{transform:`translateX(${d*100}%)`},{transform:'none'}],o));f.animate([{transform:'none'},{transform:`translateX(${-d*100}%)`}],{...o,fill:'forwards'});
- await Promise.all(a.map(x=>x.finished.catch(()=>{})));f.remove();u.classList.remove('tourne');vire=false}
-const tourner=d=>aller(voisin(d),d);for(const [b,d] of [['tg',-1],['cg',-1],['td',1],['cd',1]])$(b).onclick=()=>tourner(d);
+ await Promise.all(a.map(x=>x.finished.catch(()=>{})));f.remove();u.classList.remove('tourne');vire=false;balancer(120)}
+const tourner=d=>aller(voisin(d),d);for(const [b,d] of [['cg',-1],['cd',1]])$(b).onclick=()=>tourner(d);
 $('cadran').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,n=T.length,k=(T.indexOf(i)-T.indexOf(cur)+n)%n;aller(i,k<=n/2?1:-1)};
 // les grandes flèches occupent les marges de la photo, quand elle en a
-function marges(){const v=$('vue'),m=(v.parentNode.clientWidth-v.clientWidth)/2,on=!!V[cur].tour&&m>=110&&!$('scene').classList.contains('plein');$('scene').style.setProperty('--marge',m+'px');$('scene').style.setProperty('--vh',v.clientHeight+'px');for(const [b,d] of [['cg',-1],['cd',1]]){$(b).hidden=!on;$('tour').classList.toggle('large',on);if(on){const p=V[voisin(d)].phare;$(b).querySelector('span').innerHTML=`<small>${p[0]}</small>${p[1]}`}}}
+function marges(){const v=$('vue'),S=$('scene'),on=!!V[cur].tour,large=matchMedia('(min-width:900px) and (min-height:521px)').matches&&!S.classList.contains('plein');S.style.setProperty('--marge',(v.parentNode.clientWidth-v.clientWidth)/2+'px');S.style.setProperty('--vh',v.clientHeight+'px');for(const [b,d] of [['cg',-1],['cd',1]]){$(b).hidden=!on;$(b).classList.toggle('flotte',!large);if(on){const p=V[voisin(d)].phare;$(b).setAttribute('aria-label',(d<0?'Tourner à gauche : ':'Tourner à droite : ')+p.join(', '));$(b).querySelector('span').innerHTML=`<small>${p[0]}</small>${p[1]}`}}}
 $('carte').innerHTML=`<image href="${FOND}" width="1000" height="750"/>`+V.map((v,i)=>`<g data-i="${i}"><polygon class="cone" points="${v.cone}"/><circle class="t" cx="${v.cam[0]}" cy="${v.cam[1]}" r="26"/><circle cx="${v.cam[0]}" cy="${v.cam[1]}" r="11"/><text x="${v.cam[0]+(v.cam[0]>700?-22:22)}" y="${v.cam[1]+(v.cap>90&&v.cap<270?-16:34)}" text-anchor="${v.cam[0]>700?'end':'start'}">${v.date}</text></g>`).join('');
 
 // taille de l'image à z = 1 : entière dans le cadre
@@ -173,7 +179,7 @@ function choisir(i){
 function show(i,push){
  lacher();cur=i;sel=-1;glisse=false;clearTimeout(tNom);clearTimeout(tFondu);const v=V[i];x=50;
  $('vue').style.setProperty('--r',v.ratio);$('neuf').src=v.neuf[0];$('neuf').alt='Angers aujourd’hui, '+v.titre;$('vieux').src=v.vieux[0];$('vieux').alt='Angers, '+v.date+', '+v.titre;
- $('e1').textContent=v.date;$('e2').textContent=v.source;$('titre').textContent=v.titre;$('serie').textContent=v.serie;$('tour').hidden=!v.tour;if(v.tour){vt=i;for(const b of $('cadran').children){const on=+b.dataset.i===i;b.setAttribute('aria-pressed',on);if(on)$('cadran').scrollTo({left:b.offsetLeft-($('cadran').clientWidth-b.offsetWidth)/2,behavior:push?'smooth':'auto'})}}$('date').textContent=`${v.date}, ${v.ref}`;
+ $('e1').textContent=v.date;$('e2').textContent=v.source;$('titre').textContent=v.titre;$('serie').textContent=v.serie;$('tour').hidden=!v.tour;$('scene').classList.toggle('pan',!!v.tour);if(v.tour){vt=i;for(const b of $('cadran').children){const on=+b.dataset.i===i;b.setAttribute('aria-pressed',on)}$('ici').innerHTML=`<small>${v.phare[0]}</small>${v.phare[1]}`}$('date').textContent=`${v.date}, ${v.ref}`;
  $('reperes').innerHTML=v.voir.map(([n],k)=>`<i data-n="${n}">${k+1}</i>`).join('');
  $('voir').innerHTML=v.voir.map(([n,,,t,l],k)=>`<li><button data-f="${k}" aria-pressed="false"><i>${k+1}</i><span><b>${n}</b>${t}</span></button>${l?`<a class="l" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`:''}</li>`).join('');
  $('cam').innerHTML=[['Altitude',fr(v.alt)+' m'],['Regard vers',v.vers+' ('+fr(v.cap)+'°)'],['Plongée',fr(v.plongee,1)+'°'],['Champ',fr(v.fov[0],1)+'° × '+fr(v.fov[1],1)+'°'],...(v.focale?[['Focale',fr(v.focale/10,1)+' cm']]:[])].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
@@ -182,8 +188,15 @@ function show(i,push){
  for(const e of document.querySelectorAll('#carte g'))e.classList.toggle('on',+e.dataset.i===i);
  const g=document.querySelector('#carte g.on');g.parentNode.append(g);
  if(push)try{history.replaceState(null,'','#'+v.id)}catch{}
- cadrer();
+ cadrer();if(!vire)balancer(push?250:700);
 }
+// démonstration : le rideau se balance puis se pose au milieu ; le moindre geste l'arrête
+let demo=0,jeu=0;function cesser(c){jeu++;if(!demo)return;cancelAnimationFrame(demo);demo=0;if(!c){x=50;draw()}}
+async function balancer(att){
+ cesser(1);const n=jeu;if(cible||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ await Promise.all([$('vieux').decode().catch(()=>{}),$('neuf').decode().catch(()=>{}),new Promise(r=>setTimeout(r,att))]);if(n!==jeu||cible||sel>=0)return;
+ const t0=performance.now(),T=2600,pas=t=>{const k=Math.min(1,Math.max(0,(t-t0)/T));x=50+34*Math.sin(k*Math.PI*5)*(1-k)**1.7;if(k===1)x=50;draw();demo=k<1?requestAnimationFrame(pas):0};demo=requestAnimationFrame(pas)}
+for(const t of ['pointerdown','keydown','wheel'])addEventListener(t,e=>cesser(e.target.closest?.('#vue,#pos')),{capture:true,passive:true});
 const loc=e=>{const r=$('vue').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 const vise=p=>{if($('vue').classList.contains('sans'))return -1;const [bw,bh]=base(),m=$('reperes').children;return V[cur].voir.findIndex(([,a,b],k)=>k!==sel&&!m[k].classList.contains('pres')&&Math.hypot(tx+a*bw*z-p[0],ty+b*bh*z-p[1])<22)};
 const large=()=>{const [bw,bh]=base();return bw*z>W+1||bh*z>H+1};
