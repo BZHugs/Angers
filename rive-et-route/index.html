@@ -60,12 +60,16 @@ header h1{font-size:38px}header p{font-size:16px}body{font-size:16px}.pas{margin
 main{grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr)}#bas{padding:4px 8px 6px;gap:0}#dates button{min-height:34px;font-size:14px;min-width:46px;padding:0 7px}#pos{height:22px}header h1{font-size:30px}body{font-size:15px}.pas h3{font-size:20px}.pas{margin-top:24px}section.ch{padding-top:36px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* retour à l'accueil */
+.retour{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px 0 11px;border-radius:4px;background:var(--clair);color:var(--tuffeau);font:600 15px/1 Barlow,system-ui,sans-serif;text-decoration:none;touch-action:manipulation}@media(hover:hover){.retour:hover{background:#435266}}
+@media(max-width:860px){.retour{padding:0}.retour span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+#vue .retour{position:absolute;z-index:9;top:10px;left:50%;transform:translateX(-50%);background:#171d26e6}
 </style>
 </head>
 <body>
 <main>
 <div id="scene">
-<div id="vue"><canvas id="toile" role="img" aria-label="Deux photos aériennes du même endroit"></canvas><div id="barre"></div><button class="et" id="e0"></button><button class="et" id="e1"></button><div id="ech"></div><div id="plein"></div><div id="zoom"><button id="tout" aria-label="Voir toute la rive" title="Toute la rive"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="plus" aria-label="Zoomer">+</button><button id="moins" aria-label="Dézoomer">−</button></div></div>
+<div id="vue"><canvas id="toile" role="img" aria-label="Deux photos aériennes du même endroit"></canvas><div id="barre"></div><button class="et" id="e0"></button><button class="et" id="e1"></button><div id="ech"></div><div id="plein"></div><a class="retour" href="../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg><span>Accueil</span></a><div id="zoom"><button id="tout" aria-label="Voir toute la rive" title="Toute la rive"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="plus" aria-label="Zoomer">+</button><button id="moins" aria-label="Dézoomer">−</button></div></div>
 <div id="bas"><nav id="dates" aria-label="Années"></nav><input id="pos" type="range" min="0" max="100" step="0.5" value="50" aria-label="Position du rideau"></div>
 </div>
 <div id="recit">
@@ -126,7 +130,7 @@ addEventListener('scroll',()=>{if(!att)att=requestAnimationFrame(suit)},{passive
 function debut(){clearTimeout(gliss);plein(-1);d=[V.findIndex(v=>v.an===M.debut[0]),V.findIndex(v=>v.an===M.debut[1])];marque();vole(...M.debut.slice(2))}
 $('dates').innerHTML=V.map((v,i)=>`<button data-i="${i}">${v.an}</button>`).join('');$('dates').onclick=e=>{const b=e.target.closest('[data-i]');if(b)met(act,+b.dataset.i)};for(const k of [0,1])$('e'+k).onclick=()=>{act=k;marque()};
 const loc=e=>{const r=$('vue').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},fin=()=>{clearTimeout(gliss);cancelAnimationFrame(vol)};
-$('vue').onpointerdown=e=>{if(e.target.closest('button,#plein'))return;fin();try{$('vue').setPointerCapture(e.pointerId)}catch{}const p=loc(e);pts.set(e.pointerId,p);if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};drag=null;return}drag={p,ox,oy,r:Math.abs(p[0]-W*x/100)<28,dx:x-p[0]/W*100}};
+$('vue').onpointerdown=e=>{if(e.target.closest('button,a,#plein'))return;fin();try{$('vue').setPointerCapture(e.pointerId)}catch{}const p=loc(e);pts.set(e.pointerId,p);if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};drag=null;return}drag={p,ox,oy,r:Math.abs(p[0]-W*x/100)<28,dx:x-p[0]/W*100}};
 $('vue').onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=loc(e);pts.set(e.pointerId,p);if(pinch&&pts.size===2){const [a,b]=[...pts.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];ox+=m[0]-pinch.m[0];oy+=m[1]-pinch.m[1];zoom(q/pinch.d,...m);pinch={d:q,m};return}if(!drag)return;if(drag.r)x=Math.max(0,Math.min(100,p[0]/W*100+drag.dx));else{ox=drag.ox+p[0]-drag.p[0];oy=drag.oy+p[1]-drag.p[1]}redraw()};
 $('vue').onpointerup=$('vue').onpointercancel=e=>{pts.delete(e.pointerId);drag=null;if(pts.size<2)pinch=null};
 $('vue').ondblclick=e=>{if(!e.target.closest('button'))zoom(2.2,...loc(e))};$('vue').addEventListener('wheel',e=>{if($('scene').classList.contains('photo'))return;e.preventDefault();fin();zoom(Math.exp(-e.deltaY*.0018),...loc(e))},{passive:false});

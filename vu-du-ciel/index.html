@@ -38,11 +38,17 @@ dialog{max-width:560px;width:calc(100% - 32px);max-height:80dvh;background:var(-
 @media(min-width:900px){#bas{grid-template-columns:minmax(0,1fr) 420px;align-items:center}#dates{grid-column:1/3;flex-wrap:wrap}#lieux{flex-wrap:wrap}}
 @media(orientation:landscape) and (max-height:520px){header{display:none}#lieux{display:none}#dates button,#out button,#pos{min-height:36px;height:36px}#bas{padding:4px 0 6px;gap:4px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* retour à l'accueil */
+.retour{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px 0 11px;border-radius:4px;background:var(--clair);color:var(--tuffeau);font:600 15px/1 Barlow,system-ui,sans-serif;text-decoration:none;touch-action:manipulation}@media(hover:hover){.retour:hover{background:#435266}}
+@media(max-width:860px){.retour{padding:0}.retour span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+header .retour,header h1{align-self:center}header h1{margin-right:auto;max-width:calc(100% - 135px)}@media(max-width:860px){header .in.in{column-gap:12px}header h1{max-width:calc(100% - 56px)}}
+@media(max-width:860px){header{column-gap:12px}}
+@media(orientation:landscape) and (max-height:520px){header{display:block;padding:0}header>:not(.retour){display:none}header .retour{position:fixed;z-index:9;top:8px;left:50%;transform:translateX(-50%);background:#171d26e6}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Angers vu du ciel</h1><a style="margin-left:auto;color:inherit;font-weight:600;text-underline-offset:3px;text-decoration-color:var(--rouge)" href="../index.html">Accueil</a><button id="info">À propos</button></header>
+<header><a class="retour" href="../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg><span>Accueil</span></a><h1>Angers vu du ciel</h1><button id="info">À propos</button></header>
 <section id="vue" aria-label="Comparaison"><div class="c" id="c1"></div><div class="c" id="c0"></div><div id="barre" aria-hidden="true"></div><button class="et" id="e0"></button><button class="et" id="e1"></button><div id="vide" hidden></div><div id="ech"></div><div id="zoom"><button id="film" aria-label="Bords de pellicule" title="Bords de pellicule" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7.5 4v16M16.5 4v16M3 9.300h4.500M3 14.700h4.500M16.500 9.300H21M16.500 14.700H21"/></svg></button><button id="plus" aria-label="Zoomer">+</button><button id="moins" aria-label="Dézoomer">−</button></div></section>
 <div id="bas">
 <nav class="f" id="dates" aria-label="Années"></nav>
