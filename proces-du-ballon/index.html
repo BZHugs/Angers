@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le procès du ballon, Angers vers 1908</title>
+<meta name="description" content="Enquête interactive : neuf cartes postales d’Angers, vers 1908, se disent prises en ballon. Pièces à examiner (flèche au premier plan, ligne d’horizon, neuf directions, calcul de position dans le navigateur, vraies photos en ballon de Louis de Farcy), puis verdict : très probablement la flèche nord de la cathédrale. Fond ardoise, adapté au téléphone.">
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23222a35'/%3E%3Cpath d='M4 16h24' stroke='%23f0e7d6' stroke-width='0'/%3E%3Crect x='6' y='6' width='9' height='20' fill='%23bfc3c4'/%3E%3Crect x='17' y='6' width='9' height='20' fill='%23ff5c3d'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--ardoise:#222a35;--nuit:#171d26;--clair:#34404f;--tuffeau:#f0e7d6;--doux:#bfc3c4;--rouge:#ff5c3d;--titre:"Barlow Semi Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ardoise);color:var(--tuffeau);font:18px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
+a{color:inherit;text-decoration-color:var(--rouge);text-decoration-thickness:2px;text-underline-offset:3px}:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}[hidden]{display:none!important}
+.in{width:100%;max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
+.barre{background:var(--nuit)}.barre .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
+.b{font:600 16px/1.1 Barlow,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border-radius:4px;background:var(--clair);color:inherit;text-decoration:none;border:0;cursor:pointer}.b[aria-pressed=true]{background:var(--tuffeau);color:var(--nuit)}
+@media(hover:hover){.b:hover{background:#435266}.b[aria-pressed=true]:hover{background:#fff8ea}}
+.g{display:flex;flex-wrap:wrap;gap:8px}
+#ouv{padding-block:clamp(18px,3vw,40px) clamp(36px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:22px 52px;align-items:center}h1{font-size:clamp(46px,6.4vw,96px)}#ouv p{margin:18px 0 0;max-width:44ch;font-size:clamp(18px,1.5vw,21px)}#ouv .g{margin-top:12px}
+img{display:block;width:100%;height:auto;border-radius:3px}
+section{padding-block:clamp(38px,5.4vw,80px)}section:nth-of-type(even){background:var(--nuit)}
+section h2{font-size:clamp(32px,4vw,58px);max-width:20ch}.pc{font:600 18px/1 Barlow,sans-serif;color:var(--doux);margin:0 0 10px}
+.duo{display:grid;grid-template-columns:minmax(0,26rem) minmax(0,1fr);gap:20px clamp(28px,4vw,64px);align-items:start}.duo p:not(.pc){margin:16px 0 0;max-width:46ch}.duo .g{margin-top:18px}
+.q{font-weight:600}.dit{border-top:2px solid var(--tuffeau);padding-top:14px;min-height:2em}.duo .dit:empty{display:none}.duo .dit{max-width:62ch}.duo .scene+.dit{margin-top:14px}
+.scene{position:relative;user-select:none;-webkit-user-select:none}.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#s1{cursor:crosshair;border:0;padding:0;background:none;display:block;width:100%;touch-action:manipulation}
+.trait{fill:none;stroke:var(--rouge);stroke-width:6;stroke-linejoin:round}
+#s2{overflow:hidden;border-radius:3px;touch-action:pan-x;cursor:ns-resize}#hor{position:absolute;left:-4%;width:108%;top:70%;height:3px;margin-top:-1.5px;background:var(--rouge);transform:rotate(-1.19deg);transform-origin:46% 50%;pointer-events:none}#hor::after{content:"";position:absolute;right:9%;top:-20px;width:42px;height:42px;border-radius:50%;background:var(--rouge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171d26' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9l4-4 4 4M8 15l4 4 4-4'/%3E%3C/svg%3E") center/26px no-repeat}
+input[type=range]{width:100%;accent-color:var(--rouge);height:44px;margin:0;touch-action:pan-y}label{display:block;font-size:16px;margin-top:10px}
+.plan{position:relative;border-radius:3px;overflow:hidden}.plan svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.plan text{font:600 21px Barlow,sans-serif;fill:var(--tuffeau);paint-order:stroke;stroke:#171d26;stroke-width:6px;stroke-linejoin:round}#p4{cursor:crosshair;border:0;padding:0;background:none;width:100%;display:block;touch-action:manipulation;color:inherit}
+.cone{fill:#f0e7d6;fill-opacity:.2;stroke:#f0e7d6;stroke-width:1.5}.cone.on{fill:#ff5c3d;fill-opacity:.42;stroke:#ff5c3d}
+#neuf{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:8px}#neuf button{border:0;padding:0;background:none;cursor:pointer;color:inherit;font:600 15px/1.2 Barlow,sans-serif;text-align:left}#neuf img{aspect-ratio:3/2;object-fit:cover;opacity:.62}#neuf button[aria-pressed=true] img{opacity:1;box-shadow:0 0 0 3px var(--rouge)}#neuf span{display:block;padding-top:6px}
+.large{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:8px;align-items:start;margin-top:26px}.large figure,figure{margin:0}figcaption{font-size:16px;line-height:1.45;color:var(--doux);margin-top:8px}
+.tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 52px;align-items:end}.tete p{margin:0;max-width:56ch}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}.deux img{aspect-ratio:3/2;object-fit:cover}
+#profil{display:block;margin-top:30px;width:100%;height:auto}#profil text{font:600 15px Barlow,sans-serif;fill:var(--tuffeau)}
+.tem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 52px;margin-top:26px}.tem h3{font-size:26px}.tem p{margin:8px 0 0;max-width:52ch}
+#verdict .g .b{min-height:56px;font-size:18px;padding-inline:20px}#jug{margin-top:34px;border-top:3px solid var(--rouge);padding-top:26px}#jug h3{font-size:clamp(34px,4.6vw,66px);max-width:20ch}#jug p{max-width:62ch;margin:16px 0 0}#vous{color:var(--doux)}#jug #vous{margin:0 0 12px}
+footer{background:var(--nuit);color:var(--doux);font-size:14px;border-top:1px solid var(--clair)}footer .in{padding-block:22px}footer .b{color:var(--tuffeau)}footer p{margin:16px 0 0;max-width:110ch}
+@media(max-width:820px){body{font-size:17px}#ouv,.duo,.tete,.large,.tem{grid-template-columns:minmax(0,1fr)}#ouv figure{order:-1;margin-inline:-16px}#ouv figure img{border-radius:0}.duo{gap:20px}.scene,.plan{margin-inline:-16px;border-radius:0!important}.scene img,.plan img{border-radius:0}#neuf{grid-template-columns:repeat(3,minmax(0,1fr))}.b.f{flex:1 1 auto}.plan text{font-size:30px;stroke-width:8px}.deux{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){#hor.cale{transition:top .3s}.scene svg .trait{stroke-dasharray:1;animation:tr .8s ease-out}@keyframes tr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<div class="barre"><div class="in"><b>Angers vu d’avion</b><a class="b" href="../index.html">Accueil</a></div></div>
+<main>
+<div class="in" id="ouv"><div><h1>Le procès du ballon</h1>
+<p>Vers 1908, neuf cartes postales d’Angers annoncent un « panorama pris en ballon ». À cette hauteur, il fallait bien ça. À moins que la carte ne dise pas la vérité.</p>
+<p class="q" id="q0">Votre première impression ?</p><div class="g" id="v0" role="group" aria-labelledby="q0"><button class="b f" data-v="b">Un ballon</button><button class="b f" data-v="a">Autre chose</button><button class="b f" data-v="d">Je ne sais pas</button></div></div>
+<figure><img src="i/388.webp" width="1600" height="1044" alt="Carte postale : « 388. Angers, panorama pris en Ballon vers le Pont du Centre et la Doutre »"></figure></div>
+
+<section><div class="in duo"><div><p class="pc">Pièce 1</p><h2>L’intruse</h2>
+<p>Voici la carte n° 383, tournée vers l’église Saint-Laud. Un ballon flotte dans le vide. Rien ne devrait se trouver juste devant l’objectif.</p>
+<p class="q">Touchez ce qui n’a rien à faire là.</p><div class="g"><button class="b" id="m1">Montrer la réponse</button></div></div>
+<div><div class="scene"><button id="s1" aria-label="Carte n° 383, touchez l’objet le plus proche"><img src="i/383.webp" width="1600" height="1030" alt="Carte n° 383 : la ville vers Saint-Laud et le château, une pointe d’ardoise au premier plan"></button><svg viewBox="0 0 1400 902" preserveAspectRatio="none" aria-hidden="true" id="c1" hidden><path class="trait" pathLength="1" d="M632 -4V385Q604 398 604 426Q606 452 620 466L624 520L592 886H734L690 520L690 466Q700 450 698 424Q694 396 662 385V-4"/></svg></div><p class="dit" id="d1" role="status"></p></div></div></section>
+
+<section><div class="in duo"><div><p class="pc">Pièce 2</p><h2>À hauteur d’horizon</h2>
+<p>Un vieux truc de dessinateur : l’horizon est toujours à la hauteur de vos yeux. Un objet qui le dépasse est plus haut que vous. Un objet qui reste dessous est plus bas.</p>
+<p class="q">Montez la ligne rouge jusqu’à l’horizon.</p>
+<label for="r2">Position de la ligne</label><input type="range" id="r2" min="0" max="100" step="0.5" value="30" aria-valuetext="sous l’horizon"></div>
+<div><div class="scene" id="s2"><img src="i/383.webp" width="1600" height="1030" alt="" loading="lazy"><div id="hor"></div></div><p class="dit" id="d2" role="status"></p></div></div></section>
+
+<section><div class="in"><p class="pc">Pièce 3</p><div class="tete"><h2>Neuf cartes, un seul point</h2><p>Chaque carte regarde un autre morceau de la ville. Touchez-les : le plan montre d’où elles partent et ce qu’elles voient.</p></div>
+<div class="large"><div class="plan"><img src="i/plan.webp" width="1290" height="975" alt="Le centre d’Angers en 1923, vu du ciel" loading="lazy"><svg viewBox="0 0 860 650" id="p3" aria-hidden="true"></svg></div><figure><img id="i3" width="1600" height="1034" alt="" loading="lazy"><figcaption id="d3" role="status"></figcaption></figure></div>
+<div id="neuf" role="group" aria-label="Les neuf cartes"></div><div class="g" style="margin-top:14px"><button class="b" id="t3" aria-pressed="false">Les neuf à la fois</button></div>
+<p style="max-width:70ch"><b>Ce dessin place les neuf cartes au même point. Est-ce bien vrai ?</b> Pour le vérifier, l’appareil a été déplacé d’une quarantaine de mètres sur le côté et d’autant vers le haut, puis le calcul a cherché tout seul, deux fois par carte. Quatre cartes reviennent les deux fois à moins de 20 mètres de la flèche : Saint-Laud, le château, la tour Saint-Aubin et la République. Saint-Serge et Saint-Joseph y reviennent une fois sur deux. Les trois dernières n’ont pas assez de repères proches, et le calcul s’y égare d’une trentaine de mètres ou davantage.</p></div></section>
+
+<section><div class="in duo"><div><p class="pc">Pièce 4</p><h2>Le calcul, sans lui souffler la réponse</h2>
+<p>Sur la carte n° 385, neuf tours du château sont bien visibles. Leur place et leur hauteur sont connues. Un seul endroit du ciel permet de les voir dans cette disposition exacte.</p>
+<p class="q">Touchez le plan pour poser l’appareil où vous voulez. Votre navigateur corrige ensuite l’erreur, pas à pas.</p>
+<label for="r4">Hauteur de départ : <b id="h4">250 mètres</b></label><input type="range" id="r4" min="20" max="450" step="10" value="250"></div>
+<div><div class="plan"><button id="p4" aria-label="Plan : touchez le point de départ du calcul"><img src="i/plan.webp" width="1290" height="975" alt="" loading="lazy"></button><svg viewBox="0 0 860 650" id="g4" aria-hidden="true"></svg></div><figcaption>Points clairs : les neuf tours relevées sur la carte. Fond : Angers en 1923.</figcaption><p class="dit" id="d4" role="status"></p></div></div></section>
+
+<section><div class="in"><p class="pc">Pièce 5</p><div class="tete"><h2>À quoi ressemble une vraie photo en ballon</h2><p>Vers 1910, Louis de Farcy photographie Angers depuis un ballon, et ses images le montrent. On voit les toits par-dessus, l’ombre des tours, l’intérieur de la cour. Pas d’horizon. La carte postale, elle, regarde le château presque de côté.</p></div>
+<div class="deux"><figure><img src="i/385.webp" width="1600" height="1052" alt="Carte n° 385 : le château vu de biais, avec l’horizon" loading="lazy" style="object-position:50% 70%"><figcaption>La carte n° 385, à 78 mètres au-dessus du parvis de la cathédrale</figcaption></figure><figure><img src="i/farcy-chateau.webp" width="1500" height="1116" alt="Le château photographié en ballon par Louis de Farcy" loading="lazy"><figcaption>Louis de Farcy, vers 1910, à environ 370 mètres</figcaption></figure></div>
+<svg id="profil" viewBox="0 0 860 330" role="img" aria-label="Hauteurs comparées : cartes postales 78 mètres, photos de Louis de Farcy 270, 370 et 430 mètres"></svg></div></section>
+
+<section><div class="in"><p class="pc">Pièce 6</p><h2>Les témoins</h2><div class="tem">
+<div><h3>L’ancien propriétaire</h3><p>Au dos de la carte n° 389, quelqu’un a écrit à la main : « Encore une carte d’Angers prise en ballon ? » Son point d’interrogation montre peut-être un doute. Il ne l’aimait guère, en tout cas : trop peu de monuments.</p></div>
+<div><h3>Les archivistes</h3><p>Pour la carte n° 388, la notice des Archives d’Angers la dit prise des tours de la cathédrale. Le ballon était donc déjà mis en doute pour cette vue.</p></div>
+<div><h3>La défense</h3><p>Un ballon captif, retenu par un câble à côté des flèches, pourrait donner la même vue. Il aurait fallu qu’il reste presque immobile, à quelques mètres des pointes, le temps de plusieurs photos. C’est possible sur le papier, mais bien peu crédible.</p></div>
+<div><h3>L’accusation</h3><p>Comment installer un appareil tout en haut d’une flèche ? En 1910, Louis de Farcy photographie la flèche nord prise dans un échafaudage. S’il était déjà monté au moment des cartes, tout s’explique. C’est une piste, pas une preuve.</p></div></div>
+<figure style="margin-top:26px;max-width:900px"><img src="i/farcy-fleches.webp" width="1200" height="720" alt="La cathédrale vue d’un ballon en 1910 : une des deux flèches est entourée d’un échafaudage" loading="lazy"><figcaption>La cathédrale en 1910, vue par Louis de Farcy depuis un vrai ballon. La flèche nord est à gauche, dans son échafaudage.</figcaption></figure></div></section>
+
+<section id="verdict"><div class="in"><h2>À vous de juger</h2><p style="max-width:52ch" id="q9">D’où ont été prises les neuf cartes ?</p><div class="g" id="v9" role="group" aria-labelledby="q9"><button class="b f" data-v="b">D’un ballon</button><button class="b f" data-v="a">De la flèche nord</button><button class="b f" data-v="d">Impossible à dire</button></div>
+<div id="jug" hidden tabindex="-1"><p id="vous"></p><h3>Très probablement la flèche nord de la cathédrale</h3>
+<p><b>Ce qui est solide.</b> La flèche sud est à une vingtaine de mètres de l’objectif et presque à la même hauteur. Pour quatre cartes, le calcul ramène l’appareil près d’elle, même quand on le fait partir d’un mauvais endroit. La notice des Archives le disait déjà pour l’une des cartes.</p>
+<p><b>Ce qui reste ouvert.</b> Pour les cinq autres cartes, un même point convient bien, mais le calcul seul ne suffit pas à le prouver. Et il ne dit pas sur quoi l’appareil était posé. L’échafaudage n’est attesté qu’en 1910. La date « vers 1908 » vient d’une seule carte, la n° 391, où l’institution Saint-Julien est en pleine démolition. On ne sait pas non plus pourquoi l’éditeur a imprimé « ballon ».</p>
+<div class="g" style="margin-top:24px"><a class="b" href="../meme-point-de-vue/index.html#1908-383">Les neuf vues face à aujourd’hui</a><a class="b" href="../technique/index.html">Les techniques</a><a class="b" href="../index.html">Accueil</a></div></div></div></section>
+</main>
+<footer><div class="in"><p style="margin:0">Cartes postales L. V., Valentin Laroute éditeur, et photographies de Louis de Farcy : Archives patrimoniales d’Angers, 4 Fi 75, 226, 234, 241, 244, 1082, 1085, 1543, 2728, 3266 et 3776. Plan : photographie aérienne de 1923 © IGN, Remonter le temps. Hauteurs : LiDAR HD © IGN.</p></div></footer>
+<script>
+const $=i=>document.getElementById(i),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,fr=v=>Math.round(v).toLocaleString('fr-FR');
+const CARTES=[{"n": "383", "t": "Saint-Laud", "v": "le sud-ouest", "x": 467.2, "y": 93.1, "cap": 228.14, "fov": 35.69}, {"n": "385", "t": "Le château", "v": "l’ouest", "x": 466.6, "y": 94.9, "cap": 253.74, "fov": 35.38}, {"n": "388", "t": "La Doutre", "v": "le nord-ouest", "x": 467.1, "y": 96.6, "cap": 316.31, "fov": 35.96}, {"n": "389", "t": "La République", "v": "le nord", "x": 466.2, "y": 96.3, "cap": 342.37, "fov": 35.64}, {"n": "386", "t": "Saint-Serge", "v": "le nord", "x": 470.0, "y": 94.3, "cap": 12.74, "fov": 35.2}, {"n": "390", "t": "Le Ralliement", "v": "l’est", "x": 468.6, "y": 96.7, "cap": 92.48, "fov": 35.78}, {"n": "391", "t": "Saint-Joseph", "v": "le sud-est", "x": 470.0, "y": 93.2, "cap": 126.52, "fov": 36.33}, {"n": "387", "t": "La tour Saint-Aubin", "v": "le sud-est", "x": 469.6, "y": 92.5, "cap": 144.32, "fov": 35.91}, {"n": "393", "t": "Le logis Barrault", "v": "le sud", "x": 468.3, "y": 95.0, "cap": 165.11, "fov": 35.47}],FL=[467.6,95],PARVIS=43.7,px=(x,y)=>[x-40,420-y];
+// vote d'ouverture et verdict
+let avis=null;const groupe=(b,f)=>{b.onclick=e=>{const t=e.target.closest('[data-v]');if(!t)return;for(const o of b.children)o.setAttribute('aria-pressed',o===t);f(t.dataset.v)}};
+groupe($('v0'),v=>{avis=v});
+groupe($('v9'),v=>{const un=!$('jug').hidden;$('jug').hidden=false;$('vous').textContent=(v==='a'?'Vous suivez les indices.':v==='b'?'Vous gardez le ballon. Voici ce que disent les indices.':'La prudence se défend. Voici ce que disent les indices.')+(avis==='b'&&v==='a'?' Au départ, vous aviez dit ballon.':'');if(!un)$('jug').scrollIntoView({block:'nearest',behavior:calme?'auto':'smooth'})});
+// pièce 1
+function trouve(){$('c1').removeAttribute('hidden');$('m1').hidden=true;$('d1').textContent='C’est la pointe de la flèche sud de la cathédrale. Le photographe la regarde presque à bout portant, exactement comme on la verrait depuis sa jumelle, la flèche nord, dix-huit mètres plus loin.'}
+$('s1').onclick=e=>{if(!e.detail)return trouve();const r=$('s1').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1400,y=(e.clientY-r.top)/r.height*902,l=y<385?46:y<470?66:50+(y-470)*.075;Math.abs(x-(645+(y>470?(y-470)*.04:0)))<l?trouve():$('d1').textContent=y<120?'Là, c’est le ciel et la plaine, à des kilomètres.':'Non, cela est posé au sol, à plus de cent mètres. Cherchez plus près de vous.'};$('m1').onclick=trouve;
+// pièce 2 : l'horizon de la carte passe à 9,3 % de la hauteur, là où il croise la flèche
+const HZ=90.7;let d2=0;function ligne(v,fin){v=Math.max(0,Math.min(100,v));const ok=Math.abs(v-HZ)<2.6;if(fin&&ok)v=HZ;$('hor').classList.toggle('cale',!!fin);$('hor').style.top=100-v+'%';$('r2').value=v;$('r2').setAttribute('aria-valuetext',ok?'sur l’horizon':v<HZ?'sous l’horizon':'dans le ciel');
+ if(fin)$('d2').textContent=ok?'La ligne coupe la tige de fer de la flèche sud, au-dessus de sa grosse boule. Le photographe est donc à la hauteur de cette tige : tout en haut de la cathédrale, à environ 78 mètres au-dessus du parvis.':v<HZ?'Plus haut : l’horizon est la limite entre la campagne et le ciel.':'Trop haut, vous êtes dans le ciel.'}
+$('r2').oninput=()=>ligne(+$('r2').value);$('r2').onchange=()=>ligne(+$('r2').value,1);const y2=e=>{const r=$('s2').getBoundingClientRect();return 100-(e.clientY-r.top)/r.height*100};
+$('s2').onpointerdown=e=>{if(e.button)return;d2=1;$('s2').setPointerCapture(e.pointerId);ligne(y2(e))};$('s2').onpointermove=e=>{if(d2)ligne(y2(e))};$('s2').onpointerup=e=>{if(d2){d2=0;ligne(y2(e),1)}};$('s2').onpointercancel=()=>{d2=0};ligne(30);
+// pièce 3
+let choix=0,tout=false;const cone=(c,on)=>{const [x,y]=px(c.x,c.y),q=[];for(let i=-8;i<=8;i++){const a=(c.cap+c.fov/2*i/8)*Math.PI/180;q.push((x+290*Math.sin(a)).toFixed(1)+','+(y-290*Math.cos(a)).toFixed(1))}return `<polygon class="cone${on?' on':''}" points="${x.toFixed(1)},${y.toFixed(1)} ${q.join(' ')}"/>`};
+function trois(){const c=CARTES[choix],[fx,fy]=px(...FL);$('p3').innerHTML=(tout?CARTES.map((k,i)=>i===choix?'':cone(k)).join(''):'')+cone(c,1)+(tout?CARTES.map(k=>{const [x,y]=px(k.x,k.y);return `<circle cx="${x}" cy="${y}" r="4" fill="#f0e7d6" stroke="#171d26" stroke-width="1.5"/>`}).join(''):'')+`<text x="${fx+16}" y="${fy+(tout?-14:6)}">cathédrale</text><text x="70" y="452">château</text>`;
+ [...$('neuf').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===choix));$('t3').setAttribute('aria-pressed',tout);$('i3').src=`i/${c.n}.webp`;$('i3').alt=`Carte n° ${c.n} : ${c.t}`;$('d3').textContent=`N° ${c.n}, ${c.t}, vers ${c.v}.`}
+$('neuf').innerHTML=CARTES.map(c=>`<button aria-label="Carte n° ${c.n}, ${c.t}"><img src="i/v${c.n}.webp" alt="" width="420" height="270" loading="lazy"><span>${c.t}</span></button>`).join('');$('neuf').onclick=e=>{const b=e.target.closest('button');if(b){choix=[...$('neuf').children].indexOf(b);trois()}};$('t3').onclick=()=>{tout=!tout;trois()};trois();
+// pièce 4 : la position est cherchée ici, dans le navigateur
+// caméra : p = [x, y, z, cap, inclinaison, roulis, focale/1000]
+const rad=Math.PI/180,K=2500/1800,PP=[1250,822];
+const TOURS=[[194.29,-79.12,63.95,100,663],[214.13,-47.56,57.08,267,762],[228.78,-22.77,57.63,425,805],[211.43,-3.61,58.15,680,784],[193.84,16.68,57.68,912,752],[175.81,35.84,57.86,1130,708],[167.25,46.66,57.79,1250,700],[148.31,65.59,56.95,1428,690],[131.18,85.43,65.38,1607,600]],HOR=[[10,175],[900,160],[1790,145]];
+function axes(p){const [h,t,r]=[p[3]*rad,p[4]*rad,p[5]*rad],f=[Math.sin(h)*Math.sin(t),Math.cos(h)*Math.sin(t),-Math.cos(t)],R=[Math.cos(h),-Math.sin(h),0],D=[f[1]*R[2]-f[2]*R[1],f[2]*R[0]-f[0]*R[2],f[0]*R[1]-f[1]*R[0]],c=Math.cos(r),s=Math.sin(r);return [R.map((v,i)=>v*c+D[i]*s),R.map((v,i)=>-v*s+D[i]*c),f]}
+function image(p,X){const m=axes(p),d=[X[0]-p[0],X[1]-p[1],X[2]-p[2]],c=m.map(a=>a[0]*d[0]+a[1]*d[1]+a[2]*d[2]),z=Math.max(c[2],5);return [PP[0]+p[6]*1000*c[0]/z,PP[1]+p[6]*1000*c[1]/z]}
+function ecarts(p){const r=[],m=axes(p);for(const T of TOURS){const q=image(p,T);r.push(q[0]-T[3]*K,q[1]-T[4]*K)}
+ for(const [x,y] of HOR){const u=(x*K-PP[0])/(p[6]*1000),v=(y*K-PP[1])/(p[6]*1000),d=[0,1,2].map(i=>u*m[0][i]+v*m[1][i]+m[2][i]);r.push((Math.atan2(d[2],Math.hypot(d[0],d[1]))+.28*rad)*p[6]*500)}
+ r.push((p[6]-3.82)/.3*4);return r}
+const cout=r=>r.reduce((s,v)=>s+144*(Math.sqrt(1+v*v/144)-1),0),ECH=[10,10,10,5,5,3,.5];
+function resous(a,b){const n=b.length,M=a.map((l,i)=>[...l,b[i]]);for(let i=0;i<n;i++){let k=i;for(let j=i+1;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[k][i]))k=j;[M[i],M[k]]=[M[k],M[i]];for(let j=i+1;j<n;j++){const f=M[j][i]/M[i][i];for(let c=i;c<=n;c++)M[j][c]-=f*M[i][c]}}const x=[];for(let i=n-1;i>=0;i--){let s=M[i][n];for(let j=i+1;j<n;j++)s-=M[i][j]*x[j];x[i]=s/M[i][i]}return x}
+// moindres carrés amortis (Levenberg-Marquardt), poids qui limitent l'effet d'un point douteux ; renvoie toutes les positions essayées
+function cherche(x,y,z){const cx=180,cy=0,L=Math.hypot(cx-x,cy-y);let p=[x,y,z,Math.atan2(cx-x,cy-y)/rad,Math.min(85,Math.max(20,Math.atan2(L,z-57)/rad)),0,3.82],l=1e-2,r=ecarts(p),c=cout(r);const T=[p];
+ for(let it=0;it<300;it++){const J=ECH.map((e,k)=>{const q=[...p];q[k]+=e*1e-5;return ecarts(q).map((v,i)=>(v-r[i])/1e-5)}),w=r.map(v=>1/Math.sqrt(1+v*v/144)),A=ECH.map((_,i)=>ECH.map((_,j)=>J[i].reduce((s,v,k)=>s+v*J[j][k]*w[k],0))),g=ECH.map((_,i)=>-J[i].reduce((s,v,k)=>s+v*r[k]*w[k],0));
+  let ok=false;for(let e=0;e<12;e++){const d=resous(A.map((L,i)=>L.map((v,j)=>i===j?v*(1+l)+1e-9:v)),g),q=p.map((v,i)=>v+d[i]*ECH[i]);const r2=ecarts(q),c2=cout(r2);if(c2<c&&q[6]>.5){ok=true;const fin=c-c2<c*1e-7;p=q;r=r2;c=c2;l=Math.max(l/4,1e-9);T.push(p);if(fin)return {p,c,T};break}l*=4}if(!ok)break}return {p,c,T}}
+
+let an=0;const tours=TOURS.map(t=>{const [x,y]=px(t[0],t[1]);return `<circle cx="${x}" cy="${y}" r="6" fill="#f0e7d6" stroke="#171d26" stroke-width="2"/>`}).join('');
+function quatre(T,k){const P=T.map(p=>px(p[0],p[1])),i=Math.floor(k),u=k-i,a=P[i],b=P[Math.min(i+1,P.length-1)],c=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];$('g4').innerHTML=tours+`<polyline points="${[...P.slice(0,i+1),c].map(q=>q.map(v=>v.toFixed(1)).join()).join(' ')}" fill="none" stroke="#ff5c3d" stroke-width="4" stroke-linejoin="round"/><circle cx="${P[0][0]}" cy="${P[0][1]}" r="9" fill="#171d26" stroke="#ff5c3d" stroke-width="4"/><circle cx="${c[0]}" cy="${c[1]}" r="11" fill="#ff5c3d" stroke="#171d26" stroke-width="3"/>`+(k>=P.length-1?`<text x="${c[0]+18}" y="${c[1]+8}">arrivée</text>`:'')}
+let dep=[720,-90];function lance(x,y){dep=[x,y];const z=PARVIS+ +$('r4').value,s=cherche(x,y,z),n=s.T.length-1,m=++an,d=Math.hypot(s.p[0]-FL[0],s.p[1]-FL[1]);$('d4').textContent='Calcul en cours…';
+ const fin=()=>{quatre(s.T,n);$('d4').textContent=s.c>2000?'Aucune position ne convient en partant d’ici : vu de ce côté, les tours défilent dans l’autre sens. Essayez à droite du château.':`Parti à ${fr(Math.hypot(x-FL[0],y-FL[1]))} mètres de la flèche et à ${fr(z-PARVIS)} mètres de haut, le calcul s’arrête à ${fr(d)} mètres de son axe, à ${fr(s.p[2]-PARVIS)} mètres au-dessus du parvis, en ${n} étapes. La marge est d’environ 15 mètres d’est en ouest, 5 du nord au sud et 1 en hauteur.`};if(calme)return fin();
+ const t0=performance.now(),D=Math.min(2600,n*170);(function f(t){if(m!==an)return;const u=Math.max(0,Math.min(1,(t-t0)/D));if(u<1){quatre(s.T,u*n);requestAnimationFrame(f)}else fin()})(t0)}
+$('p4').onclick=e=>{const r=$('p4').getBoundingClientRect();e.detail?lance(40+(e.clientX-r.left)/r.width*860,420-(e.clientY-r.top)/r.height*650):lance(...dep)};$('r4').oninput=()=>$('h4').textContent=$('r4').value+' mètres';$('r4').onchange=()=>lance(...dep);
+{const [x,y]=px(...dep);$('g4').innerHTML=tours+`<circle cx="${x}" cy="${y}" r="9" fill="#171d26" stroke="#ff5c3d" stroke-width="4"/><text x="${x-40}" y="${y+40}">départ</text>`}
+// pièce 5 : hauteurs à l'échelle
+function profil(){const m=innerWidth<=820,W=m?360:860,H=m?430:330,S=H-34,k=(S-26)/446,Y=h=>S-h*k,B=m?[[270,150,'caserne'],[370,222,'château'],[430,302,'cathédrale']]:[[270,420,'caserne'],[370,560,'château'],[430,700,'cathédrale']],c=m?60:150,f=x=>`<path d="M${x-3.2} ${S}V${Y(48)}L${x} ${Y(76)}L${x+3.2} ${Y(48)}V${S}Z" fill="#f0e7d6"/>`,fs=m?14.5:16;
+ $('profil').setAttribute('viewBox',`0 0 ${W} ${H}`);$('profil').innerHTML=`<path d="M0 ${S}H${W}" stroke="#bfc3c4" stroke-width="2"/>`+f(c-6.5)+f(c+6.5)+`<rect x="${c+8}" y="${Y(34)}" width="${m?26:34}" height="${S-Y(34)}" fill="#f0e7d6"/><circle cx="${c-6.5}" cy="${Y(78)}" r="6" fill="#ff5c3d"/><text x="${c-(m?52:70)}" y="${Y(78)-32}" style="font-size:${fs}px">Les neuf cartes</text><text x="${c-(m?52:70)}" y="${Y(78)-14}" style="font-size:${fs}px">78 m</text>`+B.map(([h,x,n])=>`<path d="M${x} ${Y(h)+4}V${S}" stroke="#bfc3c4" stroke-width="1.5" stroke-dasharray="2 6"/><path d="M${x-5} ${Y(h)-7}L${x-10} ${Y(h)-16}A12 12 0 1 1 ${x+10} ${Y(h)-16}L${x+5} ${Y(h)-7}Z" fill="#bfc3c4"/><rect x="${x-4}" y="${Y(h)-4}" width="8" height="6" fill="#bfc3c4"/><text x="${x+(m?0:20)}" y="${m?S+22:Y(h)-12}" text-anchor="${m?'middle':'start'}" style="font-size:${m?13:16}px">${n}</text><text x="${x+(m?9:20)}" y="${m?Y(h)+20:Y(h)+7}" style="font-size:${fs}px">${h} m</text>`).join('')+(m?'':`<text x="420" y="${S+24}" style="fill:#bfc3c4">Les ballons de Louis de Farcy, vers 1910</text>`)}
+profil();addEventListener('resize',profil);
+</script>
+</body>
+</html>

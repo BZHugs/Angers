@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Angers vu d’avion</title>
-<meta name="description" content="Angers vu d'avion : l'atlas « Angers vu du ciel, 1923-2025 », « Angers, même point de vue » (photos obliques et vue actuelle), « Angers, lieu par lieu » (dix quartiers et monuments) la planche de la crue de janvier 1995 et le récit « La rive et la route » (voies sur berge, Saint-Serge, ponts). Bandeau interactif du centre-ville à six époques. Fond ardoise, adapté au téléphone.">
+<meta name="description" content="Angers vu d'avion : l'atlas « Angers vu du ciel, 1923-2025 », « Angers, même point de vue » (photos obliques et vue actuelle), « Angers, lieu par lieu » (dix quartiers et monuments) la planche de la crue de janvier 1995 et le récit « La rive et la route » (voies sur berge, Saint-Serge, ponts), l’histoire de la mairie, « Angers, été 1944 », l’enquête « Le procès du ballon » et l’article sur les techniques. Bandeau interactif du centre-ville à six époques. Fond ardoise, adapté au téléphone.">
 <link rel="stylesheet" href="polices/polices.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23222a35'/%3E%3Cpath d='M4 16h24' stroke='%23f0e7d6' stroke-width='0'/%3E%3Crect x='6' y='6' width='9' height='20' fill='%23bfc3c4'/%3E%3Crect x='17' y='6' width='9' height='20' fill='%23ff5c3d'/%3E%3C/svg%3E">
 <style>
@@ -24,7 +24,9 @@ a{color:inherit}:focus-visible{outline:3px solid var(--rouge);outline-offset:3px
 #frise button[aria-pressed=true] b{background:var(--tuffeau);color:var(--nuit)}#frise button:focus-visible{outline:none}#frise button:focus-visible b{outline:3px solid var(--rouge)}
 #tete{padding-block:clamp(22px,4vw,44px) clamp(26px,4.4vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px 56px;align-items:end}
 h1{font-size:clamp(40px,6.6vw,92px)}#tete p{margin:0;max-width:52ch;font-size:clamp(17px,1.4vw,20px)}
+.tq{font-weight:600;text-decoration-color:var(--rouge);text-decoration-thickness:2px;text-underline-offset:4px;display:inline-block;padding-block:9px;white-space:nowrap}
 #projets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.6vw,64px) clamp(20px,2.6vw,36px);padding-bottom:clamp(44px,6vw,80px)}
+.fam{grid-column:1/-1;border-top:2px solid var(--clair);padding-top:20px;margin-bottom:calc(-1*clamp(10px,1.6vw,24px))}.fam h2{font-size:clamp(22px,2vw,28px);color:var(--doux)}
 .p h2{font-size:clamp(28px,2.9vw,42px)}.p p{margin:8px 0 0;max-width:56ch}
 .p .v{display:block;position:relative;aspect-ratio:8/5;overflow:hidden;border-radius:4px;background:var(--nuit);margin-bottom:16px}
 .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v img+img{clip-path:inset(0 0 0 var(--c,50%));transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}
@@ -45,26 +47,37 @@ footer{background:var(--nuit);color:var(--doux);font-size:14px}footer p{margin:0
 <body>
 <main>
 <section id="frise" aria-label="Le centre d’Angers à six époques"></section>
-<div class="in" id="tete"><h1>Angers vu d’avion</h1><p>Un siècle de photos aériennes, remises exactement à leur place : la même ville au même endroit, de 1908 à 2025.</p></div>
+<div class="in" id="tete"><h1>Angers vu d’avion</h1><p>Un siècle de photos anciennes, remises à leur place : la même ville au même endroit, de 1908 à 2025. <a href="technique/index.html" class="tq">Comment c’est fait</a></p></div>
 <div class="in" id="projets">
-<article class="p"><a class="v" href="vu-du-ciel/index.html" tabindex="-1" aria-hidden="true"><img src="img/atlas-1.webp" alt=""><img src="img/atlas-2.webp" alt=""><i></i><em>1949</em><em>2025</em></a>
-<h2><a href="vu-du-ciel/index.html">Angers vu du ciel</a></h2><p>L’atlas de la ville entière : vingt-trois dates, de 1923 à 2025, à comparer deux à deux et à zoomer jusqu’aux toits.</p>
-<div class="liens"><a class="o" href="vu-du-ciel/index.html">Ouvrir l’atlas</a></div></article>
+<div class="fam"><h2>Comparer</h2></div>
+<article class="p large"><a class="v" href="vu-du-ciel/index.html" tabindex="-1" aria-hidden="true"><img src="img/atlas-1.webp" alt=""><img src="img/atlas-2.webp" alt=""><i></i><em>1949</em><em>2025</em></a>
+<h2><a href="vu-du-ciel/index.html">Angers vu du ciel</a></h2><p>L’atlas du centre-ville : vingt-trois dates, de 1923 à 2025, à comparer deux à deux et à zoomer jusqu’aux toits. Touchez une rue ou une école : toutes ses photos s’affichent. Si vous découvrez le site, commencez ici.</p>
+<div class="liens"><a class="o" href="vu-du-ciel/index.html">Ouvrir l’atlas</a><a href="vu-du-ciel/index.html#d=1949,2025&amp;c=2359,1672&amp;z=1.2&amp;x=45">Place du Ralliement, 1949 et 2025</a></div></article>
 <article class="p"><a class="v haut" href="meme-point-de-vue/index.html" tabindex="-1" aria-hidden="true"><img src="img/biais-1.webp" alt=""><img src="img/biais-2.webp" alt=""><i></i><em>1929</em><em>Aujourd’hui</em></a>
 <h2><a href="meme-point-de-vue/index.html">Angers, même point de vue</a></h2><p>Trente et une photos prises d’un avion, d’un ballon ou du haut de la cathédrale, face à la vue d’aujourd’hui recalculée du même endroit.</p>
 <div class="liens"><a class="o" href="meme-point-de-vue/index.html">Ouvrir les vues</a><a href="meme-point-de-vue/index.html#1908-385">1908</a><a href="meme-point-de-vue/index.html#1910-chateau">1910</a><a href="meme-point-de-vue/index.html#1919-0019">1919</a><a href="meme-point-de-vue/index.html#1926-1386">1926</a><a href="meme-point-de-vue/index.html#1929-0005">1929</a><a href="meme-point-de-vue/index.html#1949-centre">1949</a><a href="meme-point-de-vue/index.html#1956-0022">1956</a></div></article>
 <article class="p"><a class="v" href="lieu-par-lieu/index.html" tabindex="-1" aria-hidden="true"><img src="img/lieu-1.webp" alt=""><img src="img/lieu-2.webp" alt=""><i></i><em>1923</em><em>2025</em></a>
 <h2><a href="lieu-par-lieu/index.html">Angers, lieu par lieu</a></h2><p>Dix quartiers et monuments racontés de près, année après année, avec ce qui a disparu et ce qui l’a remplacé.</p>
 <div class="liens" id="lieux"></div></article>
-<article class="p"><a class="v" href="crue-1995/index.html" tabindex="-1" aria-hidden="true"><img src="img/crue-1.webp" alt=""><img src="img/crue-2.webp" alt=""><i></i><em>31 janvier 1995</em><em>Aujourd’hui</em></a>
-<h2><a href="crue-1995/index.html">La crue de janvier 1995</a></h2><p>La Maine à 6,66 mètres, de l’île Saint-Aubin au lac de Maine : soixante clichés pris au lendemain du pic, assemblés en une seule planche, et dix-huit photos au ras de l’eau.</p>
-<div class="liens"><a class="o" href="crue-1995/index.html">Ouvrir la planche</a><a href="crue-1995/index.html#sol">Les photos au sol</a><a href="crue-1995/index.html#centre">Le centre</a><a href="crue-1995/index.html#saint-serge">Saint-Serge</a><a href="crue-1995/index.html#lac-de-maine">Lac de Maine</a><a href="crue-1995/index.html#ile-saint-aubin">Île Saint-Aubin</a></div></article>
-<article class="p large"><a class="v" href="rive-et-route/index.html" tabindex="-1" aria-hidden="true"><img src="img/rive-1.webp" alt=""><img src="img/rive-2.webp" alt=""><i></i><em>1960</em><em>2025</em></a>
+<div class="fam"><h2>Lire</h2></div>
+<article class="p large"><a class="v" href="1944/index.html" tabindex="-1" aria-hidden="true"><img src="img/guerre-1.webp" alt=""><img src="img/guerre-2.webp" alt=""><i></i><em>14 août 1944</em><em>1949</em></a>
+<h2><a href="1944/index.html">Angers, été 1944</a></h2><p>Les bombardements, les ponts dynamités et la Libération, sur les photos prises en juillet et en août 1944 par des avions de reconnaissance alliés. Puis la reconstruction.</p>
+<div class="liens"><a class="o" href="1944/index.html">Lire le récit</a><a href="1944/index.html#gare">La gare</a><a href="1944/index.html#juin">Avrillé</a><a href="1944/index.html#liberation">La Libération</a><a href="1944/index.html#apres">Reconstruire</a></div></article>
+<article class="p"><a class="v" href="rive-et-route/index.html" tabindex="-1" aria-hidden="true"><img src="img/rive-1.webp" alt=""><img src="img/rive-2.webp" alt=""><i></i><em>1960</em><em>2025</em></a>
 <h2><a href="rive-et-route/index.html">La rive et la route</a></h2><p>Comment Angers a changé son port en voie rapide, ses prés inondables en quartier, et ajouté quatre ponts à la Maine. Le récit défile, la photo suit.</p>
 <div class="liens"><a class="o" href="rive-et-route/index.html">Lire le récit</a><a href="rive-et-route/index.html#berges">Les voies sur berge</a><a href="rive-et-route/index.html#saint-serge">Saint-Serge</a><a href="rive-et-route/index.html#ponts">Les ponts</a></div></article>
+<article class="p"><a class="v" href="mairie/index.html" tabindex="-1" aria-hidden="true"><img src="img/mairie-1.webp" alt=""><img src="img/mairie-2.webp" alt=""><i></i><em>1964</em><em>2025</em></a>
+<h2><a href="mairie/index.html">La mairie d’Angers</a></h2><p>Cinq siècles et deux adresses : la maison des Halles, place Imbach, puis l’ancien collège du boulevard. Avec le chantier de 1979 et le Grand-Cercle, le palais disparu du boulevard Foch.</p>
+<div class="liens"><a class="o" href="mairie/index.html">Lire le récit</a><a href="mairie/index.html#halles">Place des Halles</a><a href="mairie/index.html#chantier">Le grand chantier</a><a href="mairie/index.html#cercle">Le Grand-Cercle</a></div></article>
+<article class="p"><a class="v" href="crue-1995/index.html" tabindex="-1" aria-hidden="true"><img src="img/crue-1.webp" alt=""><img src="img/crue-2.webp" alt=""><i></i><em>31 janvier 1995</em><em>Aujourd’hui</em></a>
+<h2><a href="crue-1995/index.html">La crue de janvier 1995</a></h2><p>La Maine à 6,66 mètres, de l’île Saint-Aubin au lac de Maine : soixante clichés pris après le pic, assemblés en une seule planche, et dix-huit photos au ras de l’eau.</p>
+<div class="liens"><a class="o" href="crue-1995/index.html">Ouvrir la planche</a><a href="crue-1995/index.html#sol">Les photos au sol</a><a href="crue-1995/index.html#centre">Le centre</a><a href="crue-1995/index.html#saint-serge">Saint-Serge</a><a href="crue-1995/index.html#lac-de-maine">Lac de Maine</a><a href="crue-1995/index.html#ile-saint-aubin">Île Saint-Aubin</a></div></article>
+<article class="p"><a class="v haut" href="proces-du-ballon/index.html" tabindex="-1" aria-hidden="true"><img src="img/proces-1.webp" alt=""><img src="img/proces-2.webp" alt=""><i></i><em>Vers 1908</em><em>Aujourd’hui</em></a>
+<h2><a href="proces-du-ballon/index.html">Le procès du ballon</a></h2><p>Neuf cartes postales se disent « prises en ballon ». Six pièces à examiner, un calcul à lancer, et votre verdict.</p>
+<div class="liens"><a class="o" href="proces-du-ballon/index.html">Ouvrir l’enquête</a></div></article>
 </div>
 </main>
-<footer><div class="in"><p>Photographies aériennes et orthophotographies © IGN, Remonter le temps et BD ORTHO. Vue actuelle de biais : Google.</p></div></footer>
+<footer><div class="in"><p>Photographies aériennes et orthophotographies © IGN, Remonter le temps et BD ORTHO. Carte postale vers 1908 : Archives patrimoniales d’Angers. Vue actuelle de biais : Google.</p></div></footer>
 <script>
 {
 const A=[1923,1949,1964,1978,2002,2025],F=document.getElementById('frise'),n=A.length;let sel=-1;
