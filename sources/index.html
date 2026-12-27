@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D’où viennent les photos ? Angers, vu d’en haut</title>
+<meta name="description" content="D’où viennent les photos aériennes anciennes d’Angers : carte interactive des 3 224 clichés du catalogue de l’IGN, année par année, avec le nombre de photos en un point ; lecture des bords de films de 1923, 1944 et 1984 ; cartes postales, ballon, avions militaires et fonds d’archives ; ce qui manque. Fond ardoise, adapté au téléphone.">
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23222a35'/%3E%3Cpath d='M4 16h24' stroke='%23f0e7d6' stroke-width='0'/%3E%3Crect x='6' y='6' width='9' height='20' fill='%23bfc3c4'/%3E%3Crect x='17' y='6' width='9' height='20' fill='%23ff5c3d'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--ardoise:#222a35;--nuit:#171d26;--clair:#34404f;--tuffeau:#f0e7d6;--doux:#bfc3c4;--rouge:#ff5c3d;--titre:"Barlow Semi Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ardoise);color:var(--tuffeau);font:18px/1.6 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit;text-decoration-color:var(--rouge);text-decoration-thickness:2px;text-underline-offset:3px}:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+.in{width:100%;max-width:1200px;margin:auto;padding-inline:max(16px,3vw)}
+.barre{background:var(--nuit)}.barre .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
+.b,.choix button{font:600 16px/1.1 Barlow,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:4px;background:var(--clair);color:inherit;text-decoration:none;border:0;cursor:pointer;touch-action:manipulation}
+.choix{display:flex;flex-wrap:wrap;gap:6px}.choix button[aria-pressed=true],.b.o{background:var(--tuffeau);color:var(--nuit)}
+header{padding-block:clamp(24px,4vw,52px) clamp(18px,2.6vw,30px)}h1{font-size:clamp(38px,6vw,78px)}
+header p{font-size:clamp(18px,1.6vw,21px);max-width:60ch;margin:14px 0 0}
+main section{padding-block:clamp(30px,4.4vw,56px)}main section h2{font-size:clamp(29px,3.4vw,44px);max-width:24ch;margin-bottom:16px}
+section p{max-width:66ch;margin:0 0 1em}h3{font-size:23px;margin:0 0 6px}
+figure{margin:26px 0}figcaption{font-size:16px;line-height:1.5;color:var(--doux);max-width:74ch;margin-top:12px}figcaption b{color:var(--tuffeau);font-weight:600}
+img,canvas,svg{display:block;max-width:100%}[hidden]{display:none!important}
+input[type=range]{width:100%;accent-color:var(--rouge);height:44px;margin:0;touch-action:pan-y}
+.zoomable{display:block;width:100%;padding:0;border:0;background:var(--nuit);border-radius:4px;overflow:hidden;cursor:zoom-in;position:relative}.zoomable img{width:100%;height:auto}
+.zoomable::after{content:"Agrandir";position:absolute;right:8px;bottom:8px;background:#171d26e6;color:var(--tuffeau);border-radius:4px;font:600 15px/1 Barlow,sans-serif;padding:8px 10px}
+dialog{border:0;padding:0;background:#0e1218;color:var(--tuffeau);width:100vw;height:100dvh;max-width:none;max-height:none}dialog::backdrop{background:#000c}
+#gd{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}#gd img{max-width:none;width:max(100vw,1250px);height:auto}#gx{position:fixed;right:12px;top:12px;z-index:2;background:var(--tuffeau);color:var(--nuit)}
+.suite{display:flex;flex-wrap:wrap;gap:8px}
+footer{background:var(--nuit);color:var(--doux);font-size:15px;line-height:1.55}footer p{margin:0;padding-block:20px;max-width:100ch}
+@media(max-width:700px){body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="barre"><div class="in"><b>Angers, vu d’en haut</b><a class="b" href="../index.html">Accueil</a></div></div>
+<style>
+#carte{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 34px}
+#toile{position:relative;aspect-ratio:2000/2300;max-height:82svh;margin-inline:auto;width:min(100%,calc(82svh*2000/2300));cursor:crosshair;background:var(--nuit);border-radius:4px;overflow:hidden;touch-action:manipulation}
+#toile img,#toile canvas{position:absolute;inset:0;width:100%;height:100%}#toile img{filter:grayscale(1) brightness(.62)}
+#an{font:600 clamp(54px,9vw,104px)/.95 var(--titre);font-variant-numeric:tabular-nums}
+#dit{font-size:19px;margin:6px 0 10px;min-height:3.2em}#ici{background:var(--nuit);border-radius:4px;padding:12px 14px;margin:14px 0 0;font-size:17px;line-height:1.45}
+#frise{display:flex;align-items:flex-end;gap:1px;height:74px;margin-top:4px}#frise i{flex:1;background:var(--clair);min-height:3px;border-radius:1px 1px 0 0}#frise i.o{background:var(--rouge)}#frise i.z{background:var(--doux)}
+@media(min-width:900px){#carte{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+</style>
+<main>
+<header class="in"><h1>D’où viennent les photos ?</h1><p>D’avions militaires, de l’IGN, de cartes postales et de vieux négatifs. Pour Angers, le seul catalogue de l’IGN compte 3 224 clichés, pris au cours de 115 missions, de 1919 à 2019. Les voici.</p></header>
+<div class="in" id="carte">
+<div id="toile" role="img" aria-label="Carte d’Angers et contours des clichés de l’année choisie"><img src="i/ville.webp" alt=""><canvas id="c" width="1000" height="1150"></canvas></div>
+<div><div id="an">1919</div><p id="dit"></p><div id="frise" aria-hidden="true"></div><input id="r" type="range" min="0" max="48" value="0" aria-label="Année"><div class="choix"><button id="joue">Faire défiler</button><button id="tout" aria-pressed="false">Toutes les années</button></div><p id="ici">Touchez la carte : combien de fois un endroit a-t-il été photographié ?</p></div>
+</div>
+<style>
+.film{margin:30px 0 38px}.film .bande{overflow-x:auto;border-radius:4px;background:#000}.film .bande img{width:100%;height:auto;min-width:900px;max-width:none}
+.lu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 22px;margin:12px 0 14px;padding:0}.lu div{border-top:2px solid var(--clair);padding:9px 0 8px}.lu dt{color:var(--doux);font-size:16px;line-height:1.3}.lu dd{margin:2px 0 0;font-weight:600;font-size:20px;line-height:1.25}
+.film .deux{display:grid;gap:14px 30px}@media(min-width:800px){.film .deux{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}}
+</style>
+<section class="in"><h2>Tout est écrit au bord du film</h2>
+<p>Une photo aérienne ne s’arrête pas à l’image. Dans la marge, l’équipage ou l’appareil note ce qu’il faut pour s’en servir plus tard. Le catalogue ne le recopie pas toujours : pour certaines photos de 1923, il ne donne que le mois.</p>
+<div class="film"><h3>1923, à la main</h3><div class="bande"><img src="i/film-1923-bord.webp" alt="31RA, Angers, 74, 30-8-23, 2600, 8 h 30, 1/10000, F 26" width="1500" height="88"></div>
+<dl class="lu"><div><dt>31 RA</dt><dd>31e régiment d’aviation</dd></div><div><dt>74</dt><dd>Numéro du cliché</dd></div><div><dt>30-8-23, 8 H 30</dt><dd>30 août 1923, au matin</dd></div><div><dt>2600</dt><dd>Mètres d’altitude</dd></div><div><dt>1/10000, F 26</dt><dd>Échelle et focale de 26 cm</dd></div></dl>
+<div class="deux"><button class="zoomable"><img src="i/film-1923.webp" alt="Le cliché 74 du 30 août 1923, à l’envers par rapport au texte" width="1400" height="1042"></button><div><p>Ces lignes ont été déchiffrées une fois tous les calculs finis. Elles sont donc un vrai contrôle.</p><p><b>L’altitude.</b> Pour 25 clichés de ce vol, la position de l’avion avait été retrouvée par le calcul. Résultat : 2 520 mètres au milieu, contre 2 600 écrits.</p><p><b>L’objectif.</b> D’autres photos du même mois portent « F 50 ». Le rapport écrit entre les deux focales est de 1,92. Le calcul avait trouvé 1,95.</p><p>Le 31e régiment était <a href="https://www.parcay-meslay.fr/files/parcay-meslay/documents/la-commune/publications-municipales/livres/histoire_de_la_ba_705.pdf" target="_blank" rel="noopener">basé à Tours</a>. Les bords donnent quatre jours de vol sur les photos utilisées ici : les 21, 25, 26 et 30 août.</p></div></div></div>
+<div class="film"><h3>1944, à la machine</h3><div class="bande"><img src="i/film-1944-bord.webp" alt="US 7GP/2926, 14 AUG 44, F 36 pouces, 30.000, 14 SQ., Avrillé" width="1500" height="176"></div>
+<dl class="lu"><div><dt>US 7GP, 14 SQ.</dt><dd>7e groupe de reconnaissance américain, 14e escadrille</dd></div><div><dt>14 AUG 44</dt><dd>Quatre jours après la Libération</dd></div><div><dt>F 36″</dt><dd>Téléobjectif de 91 cm</dd></div><div><dt>30.000</dt><dd>Pieds, soit 9 144 mètres</dd></div></dl>
+<div class="deux"><button class="zoomable"><img src="i/film-1944.webp" alt="Le terrain d’Avrillé criblé d’impacts, 14 août 1944" width="1400" height="1046"></button><p>Les taches blanches sont les impacts de bombes sur le terrain d’Avrillé. Les sept clichés de ce vol, calés un par un, placent l’avion entre 8 770 et 9 180 mètres. Leur histoire est dans <a href="../1944/index.html">Angers, été 1944</a>.</p></div></div>
+<div class="film"><h3>1984, une montre dans la marge</h3><div class="bande"><img src="i/film-1984-bord.webp" alt="Trois cadrans éclairés : une montre, un altimètre et le sigle de l’IGN" width="1500" height="160"></div>
+<p style="margin-top:14px">L’appareil photographie aussi ses propres cadrans, à chaque déclenchement : une montre, un altimètre et le sigle de l’IGN. Le 19 juillet 1984, la montre marque environ 3 h 20. Les encoches noires au milieu des bords servent à retrouver le centre exact de l’image.</p></div>
+</section>
+<style>
+#fonds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:30px 22px}#fonds img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--nuit)}#fonds article>b{display:block;font:600 30px/1 var(--titre);margin:12px 0 5px}#fonds h3{font-size:20px;line-height:1.2}#fonds p{font-size:17px;line-height:1.45;margin:0 0 6px}#fonds small{color:var(--doux);font-size:14px;line-height:1.35;display:block}
+</style>
+<section class="in"><h2>Avant l’avion, à côté de l’avion</h2><p>Les photos verticales montrent le plan de la ville. Pour ses façades, ses toits et ses crues, il faut chercher ailleurs.</p>
+<div id="fonds"></div></section>
+<style>
+#chute{display:grid;gap:10px;margin:22px 0 14px}#chute div{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}#chute i{display:block;height:26px;background:var(--clair);border-radius:3px;min-width:4px}#chute div:last-child i{background:var(--rouge)}#chute b{font:600 27px/1.1 var(--titre);font-variant-numeric:tabular-nums;margin-right:8px}
+.manque{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 34px;margin-top:22px}.manque p{margin:0}
+</style>
+<section class="in"><h2>De 3 224 clichés à 29 dates</h2><p>Tout prendre aurait fait 119 Go, et beaucoup de photos presque identiques. Pour <a href="../et-chez-moi/index.html">Et chez moi ?</a>, le tri a gardé le plus petit nombre de clichés couvrant la ville à chaque date.</p>
+<div id="chute"><div><span><b>3 224</b>au catalogue</span><i style="width:100%"></i></div><div><span><b>448</b>choisis et téléchargés</span><i style="width:13.9%"></i></div><div><span><b>440</b>calés, huit écartés faute de repères sûrs</span><i style="width:13.6%"></i></div></div>
+<p>Ils donnent dix-huit dates. Les onze autres sont des assemblages déjà faits par l’IGN, de 1949 à 2025.</p></section>
+<section class="in"><h2>Ce qui manque</h2>
+<div class="manque"><div><h3>Quatorze ans sans photo</h3><p>Entre 1930 et 1944, le catalogue n’a rien sur Angers. La ville des années 1930 reste à trouver ailleurs.</p></div><div><h3>Un trou au milieu de la carte</h3><p>Sur presque tous les vols, les clichés autour de la maison d’arrêt n’apparaissent pas. La zone est sans doute protégée, mais le catalogue ne le dit pas. D’où ce rectangle noir à certaines dates.</p></div><div><h3>Une photo sans auteur</h3><p>La vue du centre en 1949, dans <a href="../meme-point-de-vue/index.html#1949-centre">Même point de vue</a>, a été trouvée en ligne sans nom ni source. Vous la reconnaissez ? <a href="https://github.com/BZHugs/Angers/issues" target="_blank" rel="noopener">Dites-le ici</a>.</p></div></div></section>
+<section class="in"><h2>Et la ville d’aujourd’hui ?</h2><p>Chaque photo ancienne a besoin d’une référence. L’orthophotographie de l’IGN donne la ville vue d’aplomb, et le relevé LiDAR HD l’altitude du sol, des toits et des arbres. Pour les vues de biais, Google Earth Studio recalcule le paysage depuis la position de l’ancien avion. Les adresses viennent de la Base Adresse Nationale.</p>
+<p>Presque tout peut se consulter librement : les photos de l’IGN sur <a href="https://remonterletemps.ign.fr/" target="_blank" rel="noopener">Remonter le temps</a>, les cartes postales et les fonds photographiques sur le site des <a href="https://archives.angers.fr/" target="_blank" rel="noopener">Archives patrimoniales d’Angers</a>.</p>
+<div class="suite"><a class="b o" href="../outils/index.html">La suite : les outils faits main</a><a class="b" href="../technique/index.html">Comment c’est fait</a></div></section>
+</main>
+<footer><div class="in"><p>Photographies aériennes, bords de films, catalogue et orthophotographie © IGN, Remonter le temps et BD ORTHO. Archives patrimoniales d’Angers : Valentin Laroute, 4 Fi 234 ; Louis de Farcy, 4 Fi 2728 ; Entreprises Photo-Aériennes, 5 Fi 1384 ; © Fonds Heurtier, 18 Fi 437 ; crue de 1995, 5 Fi 5287. Les contours des clichés sont ceux du catalogue : ils se trompent d’une cinquantaine de mètres.</p></div></footer>
+<dialog id="grand" aria-label="Image agrandie"><button class="b" id="gx">Fermer</button><div id="gd"><img alt=""></div></dialog>
+<script>
+{const g=document.getElementById('grand'),im=g.querySelector('img');for(const b of document.querySelectorAll('.zoomable'))b.onclick=()=>{const s=b.querySelector('img');im.src=s.src;im.alt=s.alt;g.showModal();document.getElementById('gd').scrollTo(0,0)};document.getElementById('gx').onclick=()=>g.close()}
+</script>
+<script src="catalogue.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),S=.5,N=K.an.length,nb=K.an.map(a=>a.q.length/8),mx=Math.max(...nb),reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,tout=false,pt=null,tic=0;
+const fr=n=>n.toLocaleString('fr-FR'),pl=(n,s)=>fr(n)+' '+s+(n>1?'s':'');
+$('frise').innerHTML=nb.map(n=>`<i style="height:${Math.max(4,Math.sqrt(n/mx)*100)}%"></i>`).join('');$('r').max=N-1;
+function trace(q,i){g.beginPath();g.moveTo(q[i]*S,q[i+1]*S);for(let j=2;j<8;j+=2)g.lineTo(q[i+j]*S,q[i+j+1]*S);g.closePath()}
+const dans=(q,i,x,y)=>{let s=0;for(let j=0;j<8;j+=2){const a=q[i+j],b=q[i+j+1],c=q[i+(j+2)%8],d=q[i+(j+3)%8],v=(c-a)*(y-b)-(d-b)*(x-a);if(v){if(s&&s*v<0)return false;s=v}}return true};
+function compte(){return K.an.map(a=>{let n=0;for(let i=0;i<a.q.length;i+=8)if(dans(a.q,i,...pt))n++;return n})}
+function dessine(){g.clearRect(0,0,1000,1150);const L=tout?K.an:[K.an[k]],n=L.reduce((s,a)=>s+a.q.length/8,0),f=tout?.006:Math.max(.05,Math.min(.3,3/n));
+  for(const a of L)for(let i=0;i<a.q.length;i+=8){trace(a.q,i);g.fillStyle=`rgba(240,231,214,${f})`;g.fill();if(!tout){g.strokeStyle=`rgba(240,231,214,${n>150?.3:.75})`;g.lineWidth=1.4;g.stroke()}}
+  g.strokeStyle='#ff5c3d';g.lineWidth=3;for(const c of K.commune){g.beginPath();for(let i=0;i<c.length;i+=2)g[i?'lineTo':'moveTo'](c[i]*S,c[i+1]*S);g.closePath();g.stroke()}
+  if(pt){g.beginPath();g.arc(pt[0]*S,pt[1]*S,13,0,7);g.lineWidth=9;g.strokeStyle='#171d26';g.stroke();g.lineWidth=5;g.strokeStyle='#ff5c3d';g.stroke()}
+  $('an').textContent=tout?'1919-2019':K.an[k].a;$('dit').textContent=tout?'3 224 clichés empilés. Plus c’est clair, plus l’endroit a été photographié.':pl(n,'cliché')+' en '+pl(K.an[k].v,'mission')+'. Contour rouge : la commune.';$('r').value=k;$('r').setAttribute('aria-valuetext',K.an[k].a);
+  const z=pt?compte():[];[...$('frise').children].forEach((b,i)=>b.className=!tout&&i===k?'o':z[i]?'z':'');
+  if(pt){const t=z.reduce((a,b)=>a+b,0),an=K.an.filter((a,i)=>z[i]).map(a=>a.a);$('ici').textContent=t?`Cet endroit figure sur ${pl(t,'cliché')}, pris en ${pl(an.length,'année').replace('années','années différentes')}. Le premier date de ${an[0]}, le dernier de ${an.at(-1)}.`:'Aucun cliché du catalogue ne montre cet endroit.'}}
+function stop(){clearInterval(tic);tic=0;$('joue').textContent='Faire défiler'}
+function joue(){if(tic)return stop();if(tout)$('tout').click();if(k===N-1)k=0;$('joue').textContent='Arrêter';tic=setInterval(()=>{if(k<N-1){k++;dessine()}else stop()},420)}
+$('r').oninput=e=>{stop();k=+e.target.value;if(tout){tout=false;$('tout').setAttribute('aria-pressed',false)}dessine()};$('joue').onclick=joue;$('tout').onclick=()=>{stop();tout=!tout;$('tout').setAttribute('aria-pressed',tout);dessine()};
+$('toile').onclick=e=>{const r=$('toile').getBoundingClientRect();stop();pt=[(e.clientX-r.left)/r.width*K.w,(e.clientY-r.top)/r.height*K.h];dessine()};
+dessine();if(!reduit)joue();
+const F=[['Vers 1908','Des cartes postales de Valentin Laroute','laroute','Neuf panoramas annoncés « pris en ballon ». Ils viennent très probablement de la cathédrale.','Archives patrimoniales d’Angers, 4 Fi 234'],['Vers 1910','Louis de Farcy, en ballon','farcy','Celui-là est vraiment monté. Le château, la cathédrale et la caserne, presque à la verticale.','Archives patrimoniales d’Angers, 4 Fi 2728'],['1919','Les premiers avions du catalogue','1919','Cinq vues de biais du 17 octobre 1919, abîmées par le temps.','IGN, Remonter le temps'],['1929','Le château et ses tours','1929','Dix ans plus tard, les photos sont assez nettes pour suivre chaque rue.','IGN, Remonter le temps'],['Vers 1926','Les Entreprises Photo-Aériennes','epa','Huit vues de biais, sans doute du même vol. Sur l’une d’elles, on voit l’aile de l’avion.','Archives patrimoniales d’Angers, 5 Fi 1384'],['1962 à 1975','Le fonds Heurtier','heurtier','Plus de mille vues de biais. Elles montrent le grand chantier des berges, du début à la fin.','© Fonds Heurtier, Archives patrimoniales d’Angers, 18 Fi 437'],['Janvier 1995','La crue, au ras de l’eau','crue','Dix-huit photos prises au sol, au plus fort de l’eau, complètent les vues d’avion.','Archives patrimoniales d’Angers, 5 Fi 5287']];
+F.sort((a,b)=>parseInt(a[0].match(/\d{4}/))-parseInt(b[0].match(/\d{4}/)));
+$('fonds').innerHTML=F.map(([d,t,i,p,c])=>`<article><img src="i/g-${i}.webp" alt="" loading="lazy"><b>${d}</b><h3>${t}</h3><p>${p}</p><small>${c}</small></article>`).join('');
+}
+</script>
+</body>
+</html>

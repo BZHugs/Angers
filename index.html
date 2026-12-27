@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Angers vu d’avion</title>
-<meta name="description" content="Angers vu d'avion : l'atlas « Angers vu du ciel, 1923-2025 », « Angers, même point de vue » (photos obliques et vue actuelle), « Angers, lieu par lieu » (dix quartiers et monuments) la planche de la crue de janvier 1995 et le récit « La rive et la route » (voies sur berge, Saint-Serge, ponts), l’histoire de la mairie, « Angers, été 1944 », l’enquête « Le procès du ballon » et l’article sur les techniques. Bandeau interactif du centre-ville à six époques. Fond ardoise, adapté au téléphone.">
+<title>Angers, vu d’en haut</title>
+<meta name="description" content="Accueil du site « Angers, vu d’en haut ». Comparer : « Angers, même point de vue », « Angers, lieu par lieu », « Et chez moi ? » (recherche d’adresse) et l’atlas « Angers vu du ciel ». Lire : « La rive et la route », « Angers, été 1944 », la mairie, la crue de janvier 1995 et l’enquête « Vraiment pris en ballon ? ». Comprendre : la méthode, l’origine des photos et les outils. Bandeau animé du centre-ville à six époques. Fond ardoise, adapté au téléphone.">
 <link rel="stylesheet" href="polices/polices.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23222a35'/%3E%3Cpath d='M4 16h24' stroke='%23f0e7d6' stroke-width='0'/%3E%3Crect x='6' y='6' width='9' height='20' fill='%23bfc3c4'/%3E%3Crect x='17' y='6' width='9' height='20' fill='%23ff5c3d'/%3E%3C/svg%3E">
 <style>
@@ -16,7 +16,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--rouge);outline-offset:3px
 .in{width:100%;max-width:1400px;margin:auto;padding-inline:max(16px,3vw)}
 /* une seule vue du centre, six époques bord à bord */
 #frise{position:relative;height:clamp(300px,64svh,760px);background:#0e1218;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#frise button{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;color:inherit;font:inherit;cursor:pointer;clip-path:inset(0 calc(100% - var(--b)) 0 var(--a));transition:clip-path .55s cubic-bezier(.2,.7,.2,1)}
+#frise button{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;color:inherit;font:inherit;cursor:default;clip-path:inset(0 calc(100% - var(--b)) 0 var(--a));transition:clip-path .55s cubic-bezier(.2,.7,.2,1)}
 #frise img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 #frise span{position:absolute;top:14px;left:var(--a);width:calc(var(--b) - var(--a));text-align:center;font:600 clamp(16px,1.9vw,26px)/1 "Barlow Semi Condensed","Arial Narrow",sans-serif;transition:left .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1)}
 #frise span b{display:inline-block;font-weight:600;background:#171d26e6;padding:6px 9px;border-radius:4px}
@@ -24,9 +24,8 @@ a{color:inherit}:focus-visible{outline:3px solid var(--rouge);outline-offset:3px
 #frise button[aria-pressed=true] b{background:var(--tuffeau);color:var(--nuit)}#frise button:focus-visible{outline:none}#frise button:focus-visible b{outline:3px solid var(--rouge)}
 #tete{padding-block:clamp(22px,4vw,44px) clamp(26px,4.4vw,52px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px 56px;align-items:end}
 h1{font-size:clamp(40px,6.6vw,92px)}#tete p{margin:0;max-width:52ch;font-size:clamp(17px,1.4vw,20px)}
-.tq{font-weight:600;text-decoration-color:var(--rouge);text-decoration-thickness:2px;text-underline-offset:4px;display:inline-block;padding-block:9px;white-space:nowrap}
 #projets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.6vw,64px) clamp(20px,2.6vw,36px);padding-bottom:clamp(44px,6vw,80px)}
-.fam{grid-column:1/-1;border-top:2px solid var(--clair);padding-top:20px;margin-bottom:calc(-1*clamp(10px,1.6vw,24px))}.fam h2{font-size:clamp(22px,2vw,28px);color:var(--doux)}
+.fam{grid-column:1/-1;border-top:2px solid var(--clair);padding-top:20px;margin-bottom:calc(-1*clamp(10px,1.6vw,24px))}.fam p{margin:6px 0 0;max-width:62ch}.fam h2{font-size:clamp(22px,2vw,28px);color:var(--doux)}
 .p h2{font-size:clamp(28px,2.9vw,42px)}.p p{margin:8px 0 0;max-width:56ch}
 .p .v{display:block;position:relative;aspect-ratio:8/5;overflow:hidden;border-radius:4px;background:var(--nuit);margin-bottom:16px}
 .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v img+img{clip-path:inset(0 0 0 var(--c,50%));transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}
@@ -47,28 +46,28 @@ footer{background:var(--nuit);color:var(--doux);font-size:14px}footer p{margin:0
 <body>
 <main>
 <section id="frise" aria-label="Le centre d’Angers à six époques"></section>
-<div class="in" id="tete"><h1>Angers vu d’avion</h1><p>Un siècle de photos anciennes, remises à leur place : la même ville au même endroit, de 1908 à 2025. <a href="technique/index.html" class="tq">Comment c’est fait</a></p></div>
+<div class="in" id="tete"><h1>Angers, vu&nbsp;d’en&nbsp;haut</h1><p>Un siècle de photos anciennes, remises à leur place : la même ville au même endroit, de 1908 à 2025.</p></div>
 <div class="in" id="projets">
 <div class="fam"><h2>Comparer</h2></div>
-<article class="p large"><a class="v" href="vu-du-ciel/index.html" tabindex="-1" aria-hidden="true"><img src="img/atlas-1.webp" alt=""><img src="img/atlas-2.webp" alt=""><i></i><em>1949</em><em>2025</em></a>
-<h2><a href="vu-du-ciel/index.html">Angers vu du ciel</a></h2><p>L’atlas du centre-ville : vingt-trois dates, de 1923 à 2025, à comparer deux à deux et à zoomer jusqu’aux toits. Touchez une rue ou une école : toutes ses photos s’affichent. Si vous découvrez le site, commencez ici.</p>
-<div class="liens"><a class="o" href="vu-du-ciel/index.html">Ouvrir l’atlas</a><a href="vu-du-ciel/index.html#d=1949,2025&amp;c=2359,1672&amp;z=1.2&amp;x=45">Place du Ralliement, 1949 et 2025</a></div></article>
-<article class="p large"><a class="v" href="et-chez-moi/index.html" tabindex="-1" aria-hidden="true"><img src="img/chezmoi-1.webp" alt=""><img src="img/chezmoi-2.webp" alt=""><i></i><em>1949</em><em>2025</em></a>
-<h2><a href="et-chez-moi/index.html">Et chez moi ?</a></h2><p>Toute la ville, à votre porte : tapez une adresse d’Angers et voyez le même carré de 300 mètres sur vingt-neuf photos, de 1923 à 2025.</p>
-<div class="liens"><a class="o" href="et-chez-moi/index.html">Chercher une adresse</a><a href="et-chez-moi/index.html#p-9802-21565">La Roseraie</a><a href="et-chez-moi/index.html#p-16960-10732">Monplaisir</a></div></article>
 <article class="p"><a class="v haut" href="meme-point-de-vue/index.html" tabindex="-1" aria-hidden="true"><img src="img/biais-1.webp" alt=""><img src="img/biais-2.webp" alt=""><i></i><em>1929</em><em>Aujourd’hui</em></a>
 <h2><a href="meme-point-de-vue/index.html">Angers, même point de vue</a></h2><p>Trente et une photos prises d’un avion, d’un ballon ou du haut de la cathédrale, face à la vue d’aujourd’hui recalculée du même endroit.</p>
 <div class="liens"><a class="o" href="meme-point-de-vue/index.html">Ouvrir les vues</a><a href="meme-point-de-vue/index.html#1908-385">1908</a><a href="meme-point-de-vue/index.html#1910-chateau">1910</a><a href="meme-point-de-vue/index.html#1919-0019">1919</a><a href="meme-point-de-vue/index.html#1926-1386">1926</a><a href="meme-point-de-vue/index.html#1929-0005">1929</a><a href="meme-point-de-vue/index.html#1949-centre">1949</a><a href="meme-point-de-vue/index.html#1956-0022">1956</a></div></article>
 <article class="p"><a class="v" href="lieu-par-lieu/index.html" tabindex="-1" aria-hidden="true"><img src="img/lieu-1.webp" alt=""><img src="img/lieu-2.webp" alt=""><i></i><em>1923</em><em>2025</em></a>
 <h2><a href="lieu-par-lieu/index.html">Angers, lieu par lieu</a></h2><p>Dix quartiers et monuments racontés de près, année après année, avec ce qui a disparu et ce qui l’a remplacé.</p>
 <div class="liens" id="lieux"></div></article>
+<article class="p"><a class="v" href="et-chez-moi/index.html" tabindex="-1" aria-hidden="true"><img src="img/chezmoi-1.webp" alt=""><img src="img/chezmoi-2.webp" alt=""><i></i><em>1949</em><em>2025</em></a>
+<h2><a href="et-chez-moi/index.html">Et chez moi ?</a></h2><p>Toute la ville, à votre porte : tapez une adresse d’Angers et voyez le même carré de 300 mètres sur vingt-neuf photos, de 1923 à 2025.</p>
+<div class="liens"><a class="o" href="et-chez-moi/index.html">Chercher une adresse</a><a href="et-chez-moi/index.html#p-9802-21565">La Roseraie</a><a href="et-chez-moi/index.html#p-16960-10732">Monplaisir</a></div></article>
+<article class="p"><a class="v" href="vu-du-ciel/index.html" tabindex="-1" aria-hidden="true"><img src="img/atlas-1.webp" alt=""><img src="img/atlas-2.webp" alt=""><i></i><em>1949</em><em>2025</em></a>
+<h2><a href="vu-du-ciel/index.html">Angers vu du ciel</a></h2><p>L’atlas du centre-ville : vingt-trois dates, de 1923 à 2025, à comparer deux à deux et à zoomer jusqu’aux toits. Touchez une rue ou une école : toutes ses photos s’affichent.</p>
+<div class="liens"><a class="o" href="vu-du-ciel/index.html">Ouvrir l’atlas</a><a href="vu-du-ciel/index.html#d=1949,2025&amp;c=2359,1672&amp;z=1.2&amp;x=45">Place du Ralliement, 1949 et 2025</a></div></article>
 <div class="fam"><h2>Lire</h2></div>
-<article class="p large"><a class="v" href="1944/index.html" tabindex="-1" aria-hidden="true"><img src="img/guerre-1.webp" alt=""><img src="img/guerre-2.webp" alt=""><i></i><em>14 août 1944</em><em>1949</em></a>
-<h2><a href="1944/index.html">Angers, été 1944</a></h2><p>Les bombardements, les ponts dynamités et la Libération, sur les photos prises en juillet et en août 1944 par des avions de reconnaissance alliés. Puis la reconstruction.</p>
-<div class="liens"><a class="o" href="1944/index.html">Lire le récit</a><a href="1944/index.html#gare">La gare</a><a href="1944/index.html#juin">Avrillé</a><a href="1944/index.html#liberation">La Libération</a><a href="1944/index.html#apres">Reconstruire</a></div></article>
-<article class="p"><a class="v" href="rive-et-route/index.html" tabindex="-1" aria-hidden="true"><img src="img/rive-1.webp" alt=""><img src="img/rive-2.webp" alt=""><i></i><em>1960</em><em>2025</em></a>
+<article class="p large"><a class="v" href="rive-et-route/index.html" tabindex="-1" aria-hidden="true"><img src="img/rive-1.webp" alt=""><img src="img/rive-2.webp" alt=""><i></i><em>1960</em><em>2025</em></a>
 <h2><a href="rive-et-route/index.html">La rive et la route</a></h2><p>Comment Angers a changé son port en voie rapide, ses prés inondables en quartier, et ajouté quatre ponts à la Maine. Le récit défile, la photo suit.</p>
 <div class="liens"><a class="o" href="rive-et-route/index.html">Lire le récit</a><a href="rive-et-route/index.html#berges">Les voies sur berge</a><a href="rive-et-route/index.html#saint-serge">Saint-Serge</a><a href="rive-et-route/index.html#ponts">Les ponts</a></div></article>
+<article class="p"><a class="v" href="1944/index.html" tabindex="-1" aria-hidden="true"><img src="img/guerre-1.webp" alt=""><img src="img/guerre-2.webp" alt=""><i></i><em>14 août 1944</em><em>1949</em></a>
+<h2><a href="1944/index.html">Angers, été 1944</a></h2><p>Les bombardements, les ponts dynamités et la Libération, sur les photos prises en juillet et en août 1944 par des avions de reconnaissance alliés. Puis la reconstruction.</p>
+<div class="liens"><a class="o" href="1944/index.html">Lire le récit</a><a href="1944/index.html#gare">La gare</a><a href="1944/index.html#juin">Avrillé</a><a href="1944/index.html#liberation">La Libération</a><a href="1944/index.html#apres">Reconstruire</a></div></article>
 <article class="p"><a class="v" href="mairie/index.html" tabindex="-1" aria-hidden="true"><img src="img/mairie-1.webp" alt=""><img src="img/mairie-2.webp" alt=""><i></i><em>1964</em><em>2025</em></a>
 <h2><a href="mairie/index.html">La mairie d’Angers</a></h2><p>Cinq siècles et deux adresses : la maison des Halles, place Imbach, puis l’ancien collège du boulevard. Avec le chantier de 1979 et le Grand-Cercle, le palais disparu du boulevard Foch.</p>
 <div class="liens"><a class="o" href="mairie/index.html">Lire le récit</a><a href="mairie/index.html#halles">Place des Halles</a><a href="mairie/index.html#chantier">Le grand chantier</a><a href="mairie/index.html#cercle">Le Grand-Cercle</a></div></article>
@@ -76,8 +75,18 @@ footer{background:var(--nuit);color:var(--doux);font-size:14px}footer p{margin:0
 <h2><a href="crue-1995/index.html">La crue de janvier 1995</a></h2><p>La Maine à 6,66 mètres, de l’île Saint-Aubin au lac de Maine : soixante clichés pris après le pic, assemblés en une seule planche, et dix-huit photos au ras de l’eau.</p>
 <div class="liens"><a class="o" href="crue-1995/index.html">Ouvrir la planche</a><a href="crue-1995/index.html#sol">Les photos au sol</a><a href="crue-1995/index.html#centre">Le centre</a><a href="crue-1995/index.html#saint-serge">Saint-Serge</a><a href="crue-1995/index.html#lac-de-maine">Lac de Maine</a><a href="crue-1995/index.html#ile-saint-aubin">Île Saint-Aubin</a></div></article>
 <article class="p"><a class="v haut" href="proces-du-ballon/index.html" tabindex="-1" aria-hidden="true"><img src="img/proces-1.webp" alt=""><img src="img/proces-2.webp" alt=""><i></i><em>Vers 1908</em><em>Aujourd’hui</em></a>
-<h2><a href="proces-du-ballon/index.html">Le procès du ballon</a></h2><p>Neuf cartes postales se disent « prises en ballon ». Six pièces à examiner, un calcul à lancer, et votre verdict.</p>
+<h2><a href="proces-du-ballon/index.html">Vraiment pris en ballon ?</a></h2><p>Neuf cartes postales se disent « prises en ballon ». Six pièces à examiner, un calcul à lancer, et votre verdict.</p>
 <div class="liens"><a class="o" href="proces-du-ballon/index.html">Ouvrir l’enquête</a></div></article>
+<div class="fam"><h2>Comprendre</h2><p>Pour les plus curieux : comment une photo prise en 1923 par un avion militaire arrive pile au-dessus de votre rue.</p></div>
+<article class="p large"><a class="v" href="technique/index.html" tabindex="-1" aria-hidden="true"><img src="img/tech-1.webp" alt=""><img src="img/tech-2.webp" alt=""><i></i><em>Photo de 1929</em><em>Relief mesuré au laser</em></a>
+<h2><a href="technique/index.html">Comment c’est fait</a></h2><p>Retrouver l’avion, le relief et l’objectif, puis remettre chaque photo à sa place, à un mètre près environ. Avec les essais ratés et les mesures.</p>
+<div class="liens"><a class="o" href="technique/index.html">Lire l’article</a></div></article>
+<article class="p"><a class="v" href="sources/index.html" tabindex="-1" aria-hidden="true"><img src="img/sources-1.webp" alt=""></a>
+<h2><a href="sources/index.html">D’où viennent les photos ?</a></h2><p>Les 3 224 clichés de l’IGN sur une carte, année par année, et ce que racontent les bords des films. Touchez votre quartier : combien de fois a-t-il été photographié ?</p>
+<div class="liens"><a class="o" href="sources/index.html">Ouvrir la carte</a></div></article>
+<article class="p"><a class="v" href="outils/index.html" tabindex="-1" aria-hidden="true"><img src="img/atelier-1.webp" alt=""></a>
+<h2><a href="outils/index.html">Les outils faits main</a></h2><p>739 repères posés un par un, et les outils fabriqués pour y arriver. Essayez d’en poser trois : l’écart s’affiche en mètres.</p>
+<div class="liens"><a class="o" href="outils/index.html">Essayer</a></div></article>
 </div>
 </main>
 <footer><div class="in"><p>Photographies aériennes et orthophotographies © IGN, Remonter le temps et BD ORTHO. Carte postale vers 1908 : Archives patrimoniales d’Angers. Vue actuelle de biais : Google.</p></div></footer>
@@ -88,8 +97,15 @@ F.innerHTML=A.map((a,i)=>`<button data-i="${i}" aria-pressed="false" aria-label=
 const B=[...F.children];
 // la bande choisie s'élargit, les autres gardent de quoi lire leur année
 function pose(k){sel=k;const g=k<0?1/n:innerWidth<760?.4:.5,p=k<0?1/n:(1-g)/(n-1);let x=0;B.forEach((b,i)=>{const l=i===k?g:p;b.style.setProperty('--a',x*100+'%');x+=l;b.style.setProperty('--b',Math.min(100,x*100)+'%');b.setAttribute('aria-pressed',i===k)})}
-pose(-1);F.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;pose(e.pointerType==='mouse'?i:sel===i?-1:i)};
-F.onpointermove=e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('button');if(b&&+b.dataset.i!==sel)pose(+b.dataset.i)};F.onpointerleave=e=>{if(e.pointerType==='mouse')pose(-1)};
+pose(-1);
+// démonstration : les bandes s'ouvrent l'une après l'autre dès l'arrivée, jusqu'à la première interaction
+let demo=0,vu=true;const stop=()=>{clearInterval(demo);demo=0};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){demo=setInterval(()=>{if(vu&&!document.hidden)pose((sel+1)%n)},1700);setTimeout(()=>{if(demo)pose(0)},500);new IntersectionObserver(e=>vu=e[e.length-1].isIntersecting).observe(F)}
+F.addEventListener('pointerdown',stop);F.addEventListener('focusin',stop);
+F.onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();const i=+b.dataset.i;pose(e.pointerType==='mouse'?i:sel===i?-1:i)};
+let souris='';F.onpointermove=e=>{if(e.pointerType!=='mouse')return;
+// à l'ouverture, le navigateur signale une souris immobile : seul un vrai déplacement compte
+const ici=e.screenX+' '+e.screenY,bouge=souris&&souris!==ici;souris=ici;if(!bouge)return;stop();const b=e.target.closest('button');if(b&&+b.dataset.i!==sel)pose(+b.dataset.i)};F.onpointerleave=e=>{if(e.pointerType==='mouse'&&!demo)pose(-1)};
 document.getElementById('lieux').innerHTML='<a class="o" href="lieu-par-lieu/index.html">Ouvrir les lieux</a>'+[['port-ligny','Port-Ligny'],['chateau','Château'],['cathedrale','Cathédrale'],['ralliement','Ralliement'],['moliere','Molière'],['halles','Les Halles'],['gare','Gare'],['saint-serge','Saint-Serge'],['saint-nicolas','Saint-Nicolas'],['desjardins','Caserne Desjardins']].map(([k,t])=>`<a href="lieu-par-lieu/index.html#${k}">${t}</a>`).join('');
 }
 </script>
