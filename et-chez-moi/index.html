@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angers, et chez moi ?</title>
+<meta name="description" content="Recherche d’adresse dans Angers : tapez une rue et un numéro, la page montre le même carré de 300 mètres sur vingt-neuf photos aériennes, de 1923 à 2025. Curseur des années, animation, rideau pour comparer deux dates, planche de toutes les photos, carte de la ville à toucher. Fond ardoise, adapté au téléphone.">
+<link rel="stylesheet" href="../polices/polices.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23222a35'/%3E%3Cpath d='M4 16h24' stroke='%23f0e7d6' stroke-width='0'/%3E%3Crect x='6' y='6' width='9' height='20' fill='%23bfc3c4'/%3E%3Crect x='17' y='6' width='9' height='20' fill='%23ff5c3d'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--ardoise:#222a35;--nuit:#171d26;--clair:#34404f;--tuffeau:#f0e7d6;--doux:#bfc3c4;--rouge:#ff5c3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ardoise);color:var(--tuffeau);font:17px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+button,a.b{font:600 15px/1 Barlow,system-ui,sans-serif;color:var(--tuffeau);background:var(--clair);border:0;border-radius:4px;min-height:44px;padding:0 13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;touch-action:manipulation;white-space:nowrap}
+@media(hover:hover){button:hover,a.b:hover{background:#435266}}
+button[aria-pressed=true]{background:var(--tuffeau);color:var(--nuit)}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1360px;margin:0 auto;padding:0}@media(min-width:900px){main{padding:0 28px}}
+#tete{padding:14px 14px 12px;display:grid;gap:10px}
+#tete>a{justify-self:start}
+h1{font-size:clamp(38px,5vw,64px)}
+#tete p{margin:0;max-width:60ch}
+#rech{position:relative;max-width:620px}
+#rech label{display:block;font-weight:600;margin:0 0 5px}
+#q{width:100%;height:54px;border:0;border-radius:4px;padding:0 14px;font:400 19px Barlow,system-ui,sans-serif;background:var(--tuffeau);color:var(--nuit)}
+#q::placeholder{color:#5d6469;opacity:1}
+#liste{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--tuffeau);color:var(--nuit);border-radius:4px;box-shadow:0 8px 24px #0008;max-height:min(330px,46vh);overflow-y:auto}
+#liste li{padding:11px 10px;border-radius:3px;cursor:pointer;line-height:1.25}#liste li[aria-selected=true]{background:#d9cdb6}#liste .rien{cursor:default}
+#tete small{color:var(--doux);font-size:14px}
+</style>
+<main>
+<div id="tete">
+<a class="b" href="../index.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg>Accueil</a>
+<h1>Et chez moi ?</h1>
+<p>Une adresse d’Angers, le même carré de 300 mètres, vingt-neuf photos aériennes de 1923 à 2025.</p>
+<div id="rech"><label for="q">Votre adresse</label><input id="q" type="text" placeholder="12 rue Bressigny" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="liste" aria-autocomplete="list"><ul id="liste" role="listbox" aria-label="Adresses" hidden></ul></div>
+<small>L’adresse reste sur votre appareil : la recherche se fait dans la page.</small>
+</div>
+<style>
+#corps{display:grid;gap:22px 26px;grid-template-columns:minmax(0,1fr)}
+#cadre{background:var(--nuit)}
+#ou{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;min-height:60px}
+#ou b{font-size:18px;line-height:1.2;text-wrap:balance}
+#vue{position:relative;aspect-ratio:1;overflow:hidden;background:#0e1218;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+#vue canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#rep{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;pointer-events:none;filter:drop-shadow(0 0 1.5px #000)}
+.et{position:absolute;top:10px;padding:5px 12px 6px;background:#171d26e6;border-radius:4px;line-height:1.15;pointer-events:none}.et b{display:block;font-size:27px;font-variant-numeric:tabular-nums}.et span{font-size:14px;color:var(--doux)}
+#e0{left:10px}#e1{right:10px;text-align:right}
+#barre{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--rouge);pointer-events:none}
+#barre::after{content:"";position:absolute;top:84%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--rouge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23171d26' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 14l-8 8 8 8M27 14l8 8-8 8'/%3E%3C/svg%3E")}
+#ech{position:absolute;left:12px;bottom:14px;font-size:13px;line-height:1;padding:4px 0 5px;background:#171d26b3;border:solid var(--tuffeau);border-width:0 2px 2px;text-align:center;pointer-events:none}
+#zoom{position:absolute;right:10px;bottom:12px;display:grid;gap:6px}#zoom button{background:#171d26e6;min-width:44px;font-size:20px;padding:0}#zoom button:disabled{opacity:.45}
+#att{position:absolute;left:0;bottom:0;height:4px;background:var(--rouge);transition:width .3s}
+#bas{padding:10px 14px 14px;display:grid;gap:9px}
+#ans{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}#ans button{width:44px;padding:0;font-size:20px}
+#an{width:100%;height:44px;margin:0;accent-color:var(--rouge)}
+#outils{display:flex;flex-wrap:wrap;gap:6px}#outils button{flex:1 1 auto}
+#note{margin:0;font-size:15px;color:var(--doux)}
+#cote{display:grid;gap:26px}#carte{padding:0 14px;order:1}#carte h2,#pl h2{font-size:28px;margin:0 0 8px}
+#plan{position:relative;display:block;width:100%;max-width:440px;padding:0;border-radius:0;background:none;cursor:crosshair;height:auto}#plan img{display:block;width:100%;height:auto}#plan i{position:absolute;width:18px;height:18px;margin:-9px;border:3px solid var(--rouge);border-radius:50%;box-shadow:0 0 0 1.5px #000a,inset 0 0 0 1.5px #000a;pointer-events:none}
+#pl{padding:0 14px}
+#pl>p{margin:0 0 12px;color:var(--doux);max-width:60ch}
+#planche{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 8px}
+#planche button{display:block;padding:0;background:none;text-align:left;white-space:normal;min-height:0}#planche canvas{display:block;width:100%;height:auto;aspect-ratio:1;background:var(--nuit)}
+#planche b{display:block;font-size:19px;margin:6px 0 2px;font-variant-numeric:tabular-nums}#planche span{font-weight:400;font-size:14px;line-height:1.2;color:var(--doux)}
+#planche [aria-pressed=true]{background:none;color:inherit}#planche [aria-pressed=true] canvas{outline:3px solid var(--rouge)}
+@media(min-width:900px){#tete{padding:20px 0 18px}#corps{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);align-items:start}#cadre{position:sticky;top:0;max-width:calc(100svh - 196px);width:100%}#carte,#pl{padding:0}#plan{max-width:360px}#carte{order:0}}
+</style>
+<div id="corps">
+<section id="cadre" aria-label="Photo choisie">
+<div id="ou"><b id="nom" aria-live="polite"></b><button id="lien">Copier le lien</button></div>
+<div id="vue"><canvas id="toile" width="1536" height="1536" role="img" aria-label="Photo aérienne"></canvas><div id="barre" hidden></div><svg id="rep" viewBox="0 0 46 46" fill="none" stroke="#ff5c3d" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 12V3h9M34 3h9v9M43 34v9h-9M12 43H3v-9"/></svg><div class="et" id="e0"><b></b><span></span></div><div class="et" id="e1" hidden><b></b><span></span></div><div id="ech"></div><div id="zoom"><button id="plus" aria-label="Zoomer">+</button><button id="moins" aria-label="Dézoomer">−</button></div><div id="att"></div></div>
+<div id="bas">
+<div id="ans"><button id="av" aria-label="Date précédente">←</button><input id="an" type="range" min="0" max="1" step="1" value="0" aria-label="Date de la photo"><button id="ap" aria-label="Date suivante">→</button></div>
+<div id="outils"><button id="jouer">Faire défiler</button><button id="comp" aria-pressed="false">Comparer à 2025</button><button id="repb" aria-pressed="true">Repère</button></div>
+<p id="note"></p>
+</div>
+</section>
+<div id="cote">
+<section id="carte"><h2>Ailleurs en ville</h2><button id="plan" aria-label="Carte d’Angers : touchez un endroit pour y aller"><img src="ville.webp" alt="" width="864" height="1024"><i></i></button></section>
+<section id="pl"><h2>Toutes les dates</h2><p id="abs"></p><div id="planche"></div></section>
+</div>
+</div>
+<style>
+#fin{padding:44px 14px 0}#fin h2{font-size:28px;margin:0 0 10px}.liens{display:flex;flex-wrap:wrap;gap:6px}
+#fin p{max-width:66ch;margin:0 0 18px}
+footer{padding:26px 14px 34px;color:var(--doux);font-size:14px;max-width:80ch}
+@media(min-width:900px){#fin,footer{padding-inline:0}}
+</style>
+<div id="fin"><h2>Ce que montrent ces photos</h2>
+<p>Chaque photo est posée sur la carte par ses points au sol : rues, cours, champs. Comptez environ un mètre d’écart d’une date à l’autre, deux à quatre mètres dans quelques secteurs, surtout en 1923. Les toits penchent selon la place de l’avion : un immeuble peut sembler glisser alors que sa rue ne bouge pas. Une zone noire indique qu’aucune photo de cette date ne couvre l’endroit.</p>
+<div class="liens"><a class="b" href="../vu-du-ciel/index.html">Le centre, plus net : l’atlas</a><a class="b" href="../lieu-par-lieu/index.html">Lieu par lieu</a><a class="b" href="../technique/index.html">Comment c’est fait</a></div></div>
+<footer>Photographies aériennes et orthophotographies © IGN, Remonter le temps et BD ORTHO. Adresses : Base Adresse Nationale.</footer>
+</main>
+<script src="meta.js"></script>
+<script src="adresses.js"></script>
+<script src="blobs.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),T=M.v,B=M.t,D=M.dates,N=D.length,E=M.m,reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LIEN=/claude/.test(location.host)||!/^(http|file)/.test(location.protocol)?'../et-chez-moi/index.html':location.href.split('#')[0];
+let cx=0,cy=0,sel=N-1,z=1,comp=false,rid=.5,L=[],jeu=0,charge=0,tick=0;
+const toile=$('toile'),g=toile.getContext('2d'),C=D.map(()=>{const c=document.createElement('canvas');c.width=c.height=T;return c});
+D.forEach(d=>{if(d.c){const b=atob(d.c);d.vu=(x,y)=>{const i=Math.floor(y/192)*M.nc+Math.floor(x/192);return b.charCodeAt(i>>3)>>(7-(i&7))&1}}else d.vu=()=>1});
+// planche
+$('planche').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="false"><b>${d.an}</b><span>${d.nom}</span></button>`).join('');
+const V=[...$('planche').children];V.forEach((b,i)=>b.prepend(C[i]));
+$('planche').onclick=e=>{const b=e.target.closest('button');if(b){stop();va(+b.dataset.i);const r=$('vue').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight+80)$('cadre').scrollIntoView({behavior:reduit?'auto':'smooth',block:'start'})}};
+function dessine(){
+  const s=toile.width,t=T/z,o=(T-t)/2;g.imageSmoothingQuality='high';g.fillStyle='#0e1218';g.fillRect(0,0,s,s);
+  g.drawImage(C[sel],o,o,t,t,0,0,s,s);
+  if(comp){const x=rid*s;g.save();g.beginPath();g.rect(x,0,s-x,s);g.clip();g.fillRect(0,0,s,s);g.drawImage(C[N-1],o,o,t,t,0,0,s,s);g.restore();$('barre').style.left=rid*100+'%'}
+}
+function etiq(el,d){el.children[0].textContent=d.an;el.children[1].textContent=d.nom}
+function va(i){sel=i;etiq($('e0'),D[i]);$('an').value=Math.max(0,L.indexOf(i));$('an').setAttribute('aria-valuetext',D[i].an+', '+D[i].nom);V.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('note').textContent=D[i].note;dessine()}
+function pas(k){const i=L.indexOf(sel)+k;if(i>=0&&i<L.length)va(L[i])}
+function stop(){clearInterval(tick);tick=0;$('jouer').textContent='Faire défiler'}
+function joue(){if(tick)return stop();if(comp)$('comp').click();if(sel===L[L.length-1])va(L[0]);$('jouer').textContent='Arrêter';tick=setInterval(()=>{const i=L.indexOf(sel);if(i<L.length-1)va(L[i+1]);else stop()},650)}
+function echelle(){const m=z>2?20:50;$('ech').textContent=m+' m';$('ech').style.width=m/E/(T/z)*100+'%';$('plus').disabled=z>=4;$('moins').disabled=z<=1}
+// un fichier par case : un WebP animé, une image par date ; on en tire chaque image fixe
+const garde=new Map();
+// BL (blobs.js) : cases rangées ailleurs que dans c/, seules ou par bandes dont on ne demande que l'intervalle utile
+async function octets(u,a,n){const r=await fetch(u,a==null?{}:{headers:{Range:`bytes=${a}-${a+n-1}`}});if(!r.ok)throw 0;const b=await r.arrayBuffer();return a==null||r.status===206&&b.byteLength===n?b:b.slice(a,a+n)}
+function lit(k){if(!garde.has(k)){const l=BL[k],p=l?octets('/_blob/'+l[0],l[1],l[2]).catch(()=>octets('/_blob/'+l[0]).then(b=>l[1]==null?b:b.slice(l[1],l[1]+l[2]))):octets(`c/${k}.webp`);p.catch(()=>garde.delete(k));garde.set(k,p);if(garde.size>8)garde.delete(garde.keys().next().value)}return garde.get(k)}
+function dates(b){const v=new DataView(b),o=[],txt=p=>String.fromCharCode(...new Uint8Array(b,p,4));for(let p=txt(0)==='RIFF'?12:0;p+8<=b.byteLength;){const n=v.getUint32(p+4,true);if(txt(p)==='ANMF'){const w=(v.getUint16(p+14,true)|v.getUint8(p+16)<<16)+1,d=new Uint8Array(b,p+24,n-16),t=new Uint8Array(12);t.set([82,73,70,70]);new DataView(t.buffer).setUint32(4,d.length+4,true);t.set([87,69,66,80],8);o.push(w<B?null:new Blob([t,d],{type:'image/webp'}))}p+=8+n+(n&1)}return o}
+// un endroit : jusqu'à quatre cases
+async function pose(x,y,nom,anime){
+  stop();const moi=++charge;cx=Math.round(Math.min(M.w-1,Math.max(0,x)));cy=Math.round(Math.min(M.h-1,Math.max(0,y)));$('nom').textContent=nom;
+  $('plan').children[1].style.cssText=`left:${cx/M.w*100}%;top:${cy/M.h*100}%`;
+  L=D.map((d,i)=>i).filter(i=>D[i].vu(cx,cy));const abs=D.filter((d,i)=>!L.includes(i));V.forEach((b,i)=>b.hidden=!L.includes(i));$('an').max=L.length-1;
+  $('abs').textContent=L.length+' photos de cet endroit.'+(abs.length?' Aucune en '+abs.map(d=>d.an).join(', ').replace(/, ([^,]*)$/,' ni en $1')+'.':'')+' Touchez-en une pour l’agrandir.';
+  C.forEach(c=>c.getContext('2d').clearRect(0,0,T,T));va(L.includes(sel)?sel:L[L.length-1]);
+  const x0=cx-T/2,y0=cy-T/2,q=[];for(let j=Math.floor((y0+M.oy)/B);j<=Math.floor((y0+T-1+M.oy)/B);j++)for(let i=Math.floor((x0+M.ox)/B);i<=Math.floor((x0+T-1+M.ox)/B);i++)if(M.cases[j]?.[i]==='#')q.push([i,j]);
+  let n=0,rate=0,k=0;const nq=q.length;$('att').style.width='3%';
+  const un=async([i,j])=>{const X=i*B-M.ox-x0,Y=j*B-M.oy-y0;try{const L=dates(await lit(i+'-'+j));
+      for(let d=0;d<L.length;d++){if(moi!==charge)return;if(L[d]){const im=await createImageBitmap(L[d]);if(moi===charge)C[d].getContext('2d').drawImage(im,X,Y);im.close()}}dessine()}catch{rate++}
+    if(moi===charge)$('att').style.width=++n/nq*100+'%'},file=async()=>{while(k<nq&&moi===charge)await un(q[k++])};
+  await Promise.all([file(),file()]);
+  if(moi!==charge)return;$('att').style.width='0';if(rate)$('note').textContent='Une partie des photos n’a pas pu être chargée. '+(location.protocol==='file:'?'Cette page a besoin d’un serveur : lancez « python3 -m http.server » dans le dossier.':'Vérifiez la connexion, puis relancez la recherche.');
+  if(anime&&!reduit){va(L[0]);joue()}
+}
+function endroit(x,y,nom,anime){pose(x,y,nom,anime);const h='#p-'+cx+'-'+cy;try{if(location.hash!==h)history.replaceState(null,'',h)}catch{}}
+// adresses
+const net=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’\-,.]/g,' ').replace(/\s+/g,' ').trim(),AB={bd:'boulevard',bld:'boulevard',boul:'boulevard',av:'avenue',ave:'avenue',r:'rue',pl:'place',st:'saint',ste:'sainte',all:'allee',ch:'chemin',imp:'impasse',sq:'square',rte:'route',qu:'quai',gal:'general',mal:'marechal',dr:'docteur'},R_=A.map(([n])=>net(n).split(' '));
+function cherche(t){
+  t=net(t).replace(/\b(angers|49000|49100)\b/g,'').trim();const m=t.match(/^(\d+)\s*(bis|ter|quater|[a-h](?=\s))?\s*(.*)$/),num=m&&m[1],rep=m&&m[2]||'',w=(m?m[3]:t).split(' ').filter(Boolean);if(!w.length)return[];
+  const o=[];A.forEach(([n,p],k)=>{const r=R_[k];let sc=0;for(const v of w){const a=AB[v],i=r.findIndex(u=>u.startsWith(v)||a&&u===a);if(i<0)return;sc+=(r[i]===v||r[i]===a?0:1)+i*.1}sc+=r.length*.15;
+    if(num){const c=[];for(let i=0;i<p.length;i+=3)if(p[i]===num+(rep?' '+rep:''))c.unshift([p[i],p[i+1],p[i+2]]);else if(!rep&&p[i].startsWith(num+' '))c.push([p[i],p[i+1],p[i+2]]);if(c.length){c.slice(0,3).forEach(([a,x,y],i)=>o.push([sc+i*.01,a+' '+n[0].toLowerCase()+n.slice(1),x,y]));return}
+      let b=null,e=1e9;for(let i=0;i<p.length;i+=3){const d=Math.abs(parseInt(p[i]||0)-num);if(d<e){e=d;b=i}}if(b!=null)o.push([sc+5,(p[b]?p[b]+' ':'')+(p[b]?n[0].toLowerCase()+n.slice(1):n)+' (numéro le plus proche)',p[b+1],p[b+2]])}
+    else{const i=Math.floor(p.length/6)*3;o.push([sc,n,p[i+1],p[i+2]])}});
+  const ex=o.filter(s=>!s[1].includes('(numéro'));return(ex.length?ex:o).sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1],'fr',{numeric:true})).slice(0,8)}
+const q=$('q'),ls=$('liste');let S=[],ici=0;
+function montre(){S=cherche(q.value);ici=0;const v=net(q.value).length>1;ls.hidden=!v;q.setAttribute('aria-expanded',v);ls.replaceChildren(...S.map((s,i)=>{const l=document.createElement('li');l.id='o'+i;l.setAttribute('role','option');l.setAttribute('aria-selected',i===0);l.textContent=s[1];return l}));
+  if(v&&!S.length){const l=document.createElement('li');l.className='rien';l.textContent='Aucune rue d’Angers à ce nom. Essayez un seul mot, sans le numéro.';ls.append(l)}S.length?q.setAttribute('aria-activedescendant','o0'):q.removeAttribute('aria-activedescendant')}
+function ferme(){ls.hidden=true;q.setAttribute('aria-expanded',false)}
+function prend(i){const s=S[i];if(!s)return;q.value=s[1].replace(' (numéro le plus proche)','');ferme();q.blur();endroit(s[2],s[3],q.value,true);$('cadre').scrollIntoView({behavior:reduit?'auto':'smooth',block:'start'})}
+q.oninput=montre;q.onfocus=()=>{q.select();if(q.value)montre()};q.onblur=()=>setTimeout(ferme,150);
+q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(ls.hidden)montre();prend(ici)}else if(e.key==='Escape')ferme();else if(/^Arrow(Up|Down)$/.test(e.key)&&S.length){e.preventDefault();ici=(ici+(e.key==='ArrowDown'?1:-1)+S.length)%S.length;[...ls.children].forEach((l,i)=>l.setAttribute('aria-selected',i===ici));ls.children[ici].scrollIntoView({block:'nearest'});q.setAttribute('aria-activedescendant','o'+ici)}};
+ls.onpointerdown=e=>e.preventDefault();ls.onclick=e=>{const l=e.target.closest('[role=option]');if(l)prend([...ls.children].indexOf(l))};
+// nom d'un point touché : l'adresse la plus proche
+function proche(x,y){let b='',e=1e12;for(const[n,p]of A)for(let i=0;i<p.length;i+=3){const d=(p[i+1]-x)**2+(p[i+2]-y)**2;if(d<e){e=d;b=(p[i]?p[i]+' '+n[0].toLowerCase()+n.slice(1):n)}}const m=Math.round(Math.sqrt(e)*E/10)*10,de=/^\d/.test(b)?'du ':'de : ';return(m<30?'Près ':`À ${m} m `)+de+b}
+$('plan').onclick=e=>{const r=$('plan').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*M.w,y=(e.clientY-r.top)/r.height*M.h;if(!e.clientX&&!e.clientY)return;if(M.cases[Math.floor((y+M.oy)/B)]?.[Math.floor((x+M.ox)/B)]!=='#')return;endroit(x,y,proche(x,y),false);const c=$('cadre').getBoundingClientRect();if(c.top<-40)$('cadre').scrollIntoView({behavior:reduit?'auto':'smooth'})};
+// la photo : toucher recentre ; en comparaison, glisser déplace le rideau
+let bas=null;const vue=$('vue');
+vue.onpointerdown=e=>{if(e.target.closest('button'))return;stop();bas=[e.clientX,e.clientY,false];if(comp)try{vue.setPointerCapture(e.pointerId)}catch{}};
+vue.onpointermove=e=>{if(!bas)return;if(Math.hypot(e.clientX-bas[0],e.clientY-bas[1])>8)bas[2]=true;if(comp&&bas[2]){const r=vue.getBoundingClientRect();rid=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));dessine()}};
+vue.onpointercancel=()=>bas=null;
+vue.onpointerup=e=>{if(!bas)return;const glisse=bas[2];bas=null;if(glisse||e.button)return;const r=vue.getBoundingClientRect(),x=cx+((e.clientX-r.left)/r.width-.5)*T/z,y=cy+((e.clientY-r.top)/r.height-.5)*T/z;endroit(x,y,proche(x,y),false)};
+$('an').oninput=e=>{stop();va(L[+e.target.value])};$('av').onclick=()=>{stop();pas(-1)};$('ap').onclick=()=>{stop();pas(1)};$('jouer').onclick=joue;
+$('comp').onclick=()=>{const v=!comp;if(v)stop();comp=v;if(comp&&sel===N-1)va(L[0]);$('comp').setAttribute('aria-pressed',comp);$('barre').hidden=$('e1').hidden=!comp;etiq($('e1'),D[N-1]);dessine()};
+$('repb').onclick=()=>{const v=$('rep').style.display==='none';$('rep').style.display=v?'':'none';$('repb').setAttribute('aria-pressed',v)};
+$('plus').onclick=()=>{z=Math.min(4,z*1.5>3.9?4:z*1.5);echelle();dessine()};$('moins').onclick=()=>{z=z/1.5<1.05?1:z/1.5;echelle();dessine()};
+$('lien').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(LIEN+'#p-'+cx+'-'+cy)}catch{ok=false}$('lien').textContent=ok?'Lien copié':'Copie refusée';setTimeout(()=>$('lien').textContent='Copier le lien',1800)};
+document.onkeydown=e=>{if(e.target.closest('input')||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft'){stop();pas(-1)}if(e.key==='ArrowRight'){stop();pas(1)}};
+echelle();
+function ancre(){const h=location.hash.match(/^#p-(\d+)-(\d+)$/);if(!h)return false;if(+h[1]!==cx||+h[2]!==cy)pose(+h[1],+h[2],proche(+h[1],+h[2]),true);return true}
+addEventListener('hashchange',ancre);if(!ancre()){const s=cherche('1 place du ralliement')[0];pose(s[2],s[3],'Exemple : place du Ralliement',true)}
+}
+</script>
+</body>
+</html>
