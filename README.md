@@ -14,9 +14,9 @@ Un siècle de photos aériennes d'Angers, de 1908 à 2025, à comparer date par 
 | `mairie/` | Histoire de la mairie et du Grand-Cercle |
 | `1944/` | Les bombardements, la Libération et la reconstruction |
 | `proces-du-ballon/` | Enquête sur neuf cartes postales dites « prises en ballon », vers 1908 |
-| `technique/` | Comment les photos sont calées, mesures et limites |
+| `technique/` | Comment les photos sont calées, et ce qui reste faux |
 | `sources/` | D'où viennent les photos : carte des 3 224 clichés de l'IGN et bords de films |
-| `outils/` | Les outils faits pour poser les repères et choisir les clichés |
+| `outils/` | Les outils bricolés pour caler les vieilles photos à la main |
 
 Le site est statique. Pour l'ouvrir en local : `python3 -m http.server`, puis <http://localhost:8000>.
 

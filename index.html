@@ -31,9 +31,17 @@ h1{font-size:clamp(40px,6.6vw,92px)}#tete p{margin:0;max-width:52ch;font-size:cl
 .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v img+img{clip-path:inset(0 0 0 var(--c,50%));transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}
 .v i{position:absolute;top:0;bottom:0;left:var(--c,50%);width:3px;margin-left:-1.5px;background:var(--rouge);transition:left .5s cubic-bezier(.2,.7,.2,1)}
 .v em{position:absolute;bottom:10px;font-style:normal;font-weight:600;font-size:16px;line-height:1;background:#171d26e6;border-radius:4px;padding:7px 9px}.v em:first-of-type{left:10px}.v em:last-of-type{right:10px}.v.haut em{bottom:auto;top:10px}
-@media(min-width:761px){.p.large{grid-column:1/-1}.p.large .v{aspect-ratio:21/9}}.p h2 a{text-decoration:none}.liens{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.liens a{font-weight:600;font-size:15px;line-height:1;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:4px;background:var(--clair);text-decoration:none;white-space:nowrap}.liens .o{background:var(--tuffeau);color:var(--nuit)}
-@media(hover:hover){.p:hover .v{--c:26%}.liens a:hover{background:#435266}.liens .o:hover{background:#fff8ea}.p h2 a:hover{text-decoration:underline;text-decoration-color:var(--rouge);text-decoration-thickness:3px;text-underline-offset:6px}}
+@media(min-width:761px){.p.large{grid-column:1/-1}.p.large .v{aspect-ratio:21/9}}.p h2 a{text-decoration:none}
+@media(hover:hover){.p:hover .v{--c:26%}.p h2 a:hover{text-decoration:underline;text-decoration-color:var(--rouge);text-decoration-thickness:3px;text-underline-offset:6px}}
+/* invitation à descendre, posée en bas du bandeau */
+#haut{position:relative}
+#suite{position:absolute;z-index:5;left:50%;bottom:clamp(14px,2.4vw,28px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:30px;background:var(--tuffeau);color:var(--nuit);font-weight:600;font-size:17px;line-height:1.15;text-decoration:none;white-space:nowrap;box-shadow:0 6px 28px #0009;animation:arrive .6s .9s cubic-bezier(.2,.7,.2,1) backwards}
+#suite i{width:44px;height:44px;border-radius:50%;background:var(--rouge);display:grid;place-items:center;overflow:hidden}#suite svg{width:24px;height:24px;fill:none;stroke:var(--nuit);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:tombe 1.5s 1.5s ease-in-out infinite}
+#projets{scroll-margin-top:4px}
+@keyframes arrive{from{opacity:0;transform:translate(-50%,40px)}}@keyframes tombe{0%{transform:translateY(-30px)}35%,65%{transform:none}100%{transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){#suite,#suite svg{animation:none}}
+/* carte sans boutons : toute la carte ouvre la page */
+.seul{position:relative}.seul h2 a::after{content:"";position:absolute;inset:0}
 footer{background:var(--nuit);color:var(--doux);font-size:14px}footer p{margin:0;padding-block:18px;max-width:100ch}
 @media(max-width:760px){
 #tete{grid-template-columns:minmax(0,1fr)}#projets{grid-template-columns:minmax(0,1fr)}body{font-size:16px}
@@ -45,48 +53,36 @@ footer{background:var(--nuit);color:var(--doux);font-size:14px}footer p{margin:0
 </head>
 <body>
 <main>
-<section id="frise" aria-label="Le centre d’Angers à six époques"></section>
-<div class="in" id="tete"><h1>Angers, vu&nbsp;d’en&nbsp;haut</h1><p>Un siècle de photos anciennes, remises à leur place : la même ville au même endroit, de 1908 à 2025.</p></div>
+<div id="haut"><section id="frise" aria-label="Le centre d’Angers à six époques"></section><a id="suite" href="#projets">Découvrir<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.500 12.500 12 19l6.500-6.500"/></svg></i></a></div>
+<div class="in" id="tete"><h1>Angers, vu&nbsp;d’en&nbsp;haut</h1><p>Des photos d’Angers prises entre 1908 et 2025, recalées les unes sur les autres pour voir ce qui a changé.</p></div>
 <div class="in" id="projets">
 <div class="fam"><h2>Comparer</h2></div>
-<article class="p"><a class="v haut" href="meme-point-de-vue/index.html" tabindex="-1" aria-hidden="true"><img src="img/biais-1.webp" alt=""><img src="img/biais-2.webp" alt=""><i></i><em>1929</em><em>Aujourd’hui</em></a>
-<h2><a href="meme-point-de-vue/index.html">Angers, même point de vue</a></h2><p>Trente et une photos prises d’un avion, d’un ballon ou du haut de la cathédrale, face à la vue d’aujourd’hui recalculée du même endroit.</p>
-<div class="liens"><a class="o" href="meme-point-de-vue/index.html">Ouvrir les vues</a><a href="meme-point-de-vue/index.html#1908-385">1908</a><a href="meme-point-de-vue/index.html#1910-chateau">1910</a><a href="meme-point-de-vue/index.html#1919-0019">1919</a><a href="meme-point-de-vue/index.html#1926-1386">1926</a><a href="meme-point-de-vue/index.html#1929-0005">1929</a><a href="meme-point-de-vue/index.html#1949-centre">1949</a><a href="meme-point-de-vue/index.html#1956-0022">1956</a></div></article>
-<article class="p"><a class="v" href="lieu-par-lieu/index.html" tabindex="-1" aria-hidden="true"><img src="img/lieu-1.webp" alt=""><img src="img/lieu-2.webp" alt=""><i></i><em>1923</em><em>2025</em></a>
-<h2><a href="lieu-par-lieu/index.html">Angers, lieu par lieu</a></h2><p>Dix quartiers et monuments racontés de près, année après année, avec ce qui a disparu et ce qui l’a remplacé.</p>
-<div class="liens" id="lieux"></div></article>
-<article class="p"><a class="v" href="et-chez-moi/index.html" tabindex="-1" aria-hidden="true"><img src="img/chezmoi-1.webp" alt=""><img src="img/chezmoi-2.webp" alt=""><i></i><em>1949</em><em>2025</em></a>
-<h2><a href="et-chez-moi/index.html">Et chez moi ?</a></h2><p>Toute la ville, à votre porte : tapez une adresse d’Angers et voyez le même carré de 300 mètres sur vingt-neuf photos, de 1923 à 2025.</p>
-<div class="liens"><a class="o" href="et-chez-moi/index.html">Chercher une adresse</a><a href="et-chez-moi/index.html#p-9802-21565">La Roseraie</a><a href="et-chez-moi/index.html#p-16960-10732">Monplaisir</a></div></article>
-<article class="p"><a class="v" href="vu-du-ciel/index.html" tabindex="-1" aria-hidden="true"><img src="img/atlas-1.webp" alt=""><img src="img/atlas-2.webp" alt=""><i></i><em>1949</em><em>2025</em></a>
-<h2><a href="vu-du-ciel/index.html">Angers vu du ciel</a></h2><p>L’atlas du centre-ville : vingt-trois dates, de 1923 à 2025, à comparer deux à deux et à zoomer jusqu’aux toits. Touchez une rue ou une école : toutes ses photos s’affichent.</p>
-<div class="liens"><a class="o" href="vu-du-ciel/index.html">Ouvrir l’atlas</a><a href="vu-du-ciel/index.html#d=1949,2025&amp;c=2359,1672&amp;z=1.2&amp;x=45">Place du Ralliement, 1949 et 2025</a></div></article>
+<article class="p seul"><a class="v haut" href="meme-point-de-vue/index.html" tabindex="-1" aria-hidden="true"><img src="img/biais-1.webp" alt=""><img src="img/biais-2.webp" alt=""><i></i><em>1929</em><em>Aujourd’hui</em></a>
+<h2><a href="meme-point-de-vue/index.html">Angers, même point de vue</a></h2><p>Le château, la cathédrale ou les quais, photographiés autrefois d’un avion ou d’un ballon, à côté de la même vue prise aujourd’hui.</p></article>
+<article class="p seul"><a class="v" href="lieu-par-lieu/index.html" tabindex="-1" aria-hidden="true"><img src="img/lieu-1.webp" alt=""><img src="img/lieu-2.webp" alt=""><i></i><em>1923</em><em>2025</em></a>
+<h2><a href="lieu-par-lieu/index.html">Angers, lieu par lieu</a></h2><p>Choisissez un quartier ou un monument, comme la gare ou la place du Ralliement, et voyez comment il a changé au fil des années.</p></article>
+<article class="p seul"><a class="v" href="et-chez-moi/index.html" tabindex="-1" aria-hidden="true"><img src="img/chezmoi-1.webp" alt=""><img src="img/chezmoi-2.webp" alt=""><i></i><em>1949</em><em>2025</em></a>
+<h2><a href="et-chez-moi/index.html">Et chez moi ?</a></h2><p>Tapez votre adresse et regardez à quoi ressemblait votre rue avant.</p></article>
+<article class="p seul"><a class="v" href="vu-du-ciel/index.html" tabindex="-1" aria-hidden="true"><img src="img/atlas-1.webp" alt=""><img src="img/atlas-2.webp" alt=""><i></i><em>1949</em><em>2025</em></a>
+<h2><a href="vu-du-ciel/index.html">Angers vu du ciel</a></h2><p>Une carte du centre-ville pour remonter le temps. Zoomez où vous voulez et comparez les années de votre choix.</p></article>
 <div class="fam"><h2>Lire</h2></div>
-<article class="p large"><a class="v" href="rive-et-route/index.html" tabindex="-1" aria-hidden="true"><img src="img/rive-1.webp" alt=""><img src="img/rive-2.webp" alt=""><i></i><em>1960</em><em>2025</em></a>
-<h2><a href="rive-et-route/index.html">La rive et la route</a></h2><p>Comment Angers a changé son port en voie rapide, ses prés inondables en quartier, et ajouté quatre ponts à la Maine. Le récit défile, la photo suit.</p>
-<div class="liens"><a class="o" href="rive-et-route/index.html">Lire le récit</a><a href="rive-et-route/index.html#berges">Les voies sur berge</a><a href="rive-et-route/index.html#saint-serge">Saint-Serge</a><a href="rive-et-route/index.html#ponts">Les ponts</a></div></article>
-<article class="p"><a class="v" href="1944/index.html" tabindex="-1" aria-hidden="true"><img src="img/guerre-1.webp" alt=""><img src="img/guerre-2.webp" alt=""><i></i><em>14 août 1944</em><em>1949</em></a>
-<h2><a href="1944/index.html">Angers, été 1944</a></h2><p>Les bombardements, les ponts dynamités et la Libération, sur les photos prises en juillet et en août 1944 par des avions de reconnaissance alliés. Puis la reconstruction.</p>
-<div class="liens"><a class="o" href="1944/index.html">Lire le récit</a><a href="1944/index.html#gare">La gare</a><a href="1944/index.html#juin">Avrillé</a><a href="1944/index.html#liberation">La Libération</a><a href="1944/index.html#apres">Reconstruire</a></div></article>
-<article class="p"><a class="v" href="mairie/index.html" tabindex="-1" aria-hidden="true"><img src="img/mairie-1.webp" alt=""><img src="img/mairie-2.webp" alt=""><i></i><em>1964</em><em>2025</em></a>
-<h2><a href="mairie/index.html">La mairie d’Angers</a></h2><p>Cinq siècles et deux adresses : la maison des Halles, place Imbach, puis l’ancien collège du boulevard. Avec le chantier de 1979 et le Grand-Cercle, le palais disparu du boulevard Foch.</p>
-<div class="liens"><a class="o" href="mairie/index.html">Lire le récit</a><a href="mairie/index.html#halles">Place des Halles</a><a href="mairie/index.html#chantier">Le grand chantier</a><a href="mairie/index.html#cercle">Le Grand-Cercle</a></div></article>
-<article class="p"><a class="v" href="crue-1995/index.html" tabindex="-1" aria-hidden="true"><img src="img/crue-1.webp" alt=""><img src="img/crue-2.webp" alt=""><i></i><em>31 janvier 1995</em><em>Aujourd’hui</em></a>
-<h2><a href="crue-1995/index.html">La crue de janvier 1995</a></h2><p>La Maine à 6,66 mètres, de l’île Saint-Aubin au lac de Maine : soixante clichés pris après le pic, assemblés en une seule planche, et dix-huit photos au ras de l’eau.</p>
-<div class="liens"><a class="o" href="crue-1995/index.html">Ouvrir la planche</a><a href="crue-1995/index.html#sol">Les photos au sol</a><a href="crue-1995/index.html#centre">Le centre</a><a href="crue-1995/index.html#saint-serge">Saint-Serge</a><a href="crue-1995/index.html#lac-de-maine">Lac de Maine</a><a href="crue-1995/index.html#ile-saint-aubin">Île Saint-Aubin</a></div></article>
-<article class="p"><a class="v haut" href="proces-du-ballon/index.html" tabindex="-1" aria-hidden="true"><img src="img/proces-1.webp" alt=""><img src="img/proces-2.webp" alt=""><i></i><em>Vers 1908</em><em>Aujourd’hui</em></a>
-<h2><a href="proces-du-ballon/index.html">Vraiment pris en ballon ?</a></h2><p>Neuf cartes postales se disent « prises en ballon ». Six pièces à examiner, un calcul à lancer, et votre verdict.</p>
-<div class="liens"><a class="o" href="proces-du-ballon/index.html">Ouvrir l’enquête</a></div></article>
+<article class="p large seul"><a class="v" href="rive-et-route/index.html" tabindex="-1" aria-hidden="true"><img src="img/rive-1.webp" alt=""><img src="img/rive-2.webp" alt=""><i></i><em>1960</em><em>2025</em></a>
+<h2><a href="rive-et-route/index.html">La rive et la route</a></h2><p>Le port d’Angers est devenu une voie rapide et les prés inondables un quartier, avec quatre ponts de plus sur la Maine. La photo change à mesure que vous lisez.</p></article>
+<article class="p seul"><a class="v" href="1944/index.html" tabindex="-1" aria-hidden="true"><img src="img/guerre-1.webp" alt=""><img src="img/guerre-2.webp" alt=""><i></i><em>14 août 1944</em><em>1949</em></a>
+<h2><a href="1944/index.html">Angers, été 1944</a></h2><p>Des avions de reconnaissance alliés ont photographié la ville en juillet 1944, après les bombardements, puis en août, quatre jours après la Libération. La fin du récit montre la reconstruction.</p></article>
+<article class="p seul"><a class="v" href="mairie/index.html" tabindex="-1" aria-hidden="true"><img src="img/mairie-1.webp" alt=""><img src="img/mairie-2.webp" alt=""><i></i><em>1964</em><em>2025</em></a>
+<h2><a href="mairie/index.html">La mairie d’Angers</a></h2><p>Longtemps installée place Imbach, la mairie occupe depuis 1823 un ancien collège du boulevard. On y suit aussi le chantier de 1979 et la fin du Grand-Cercle, un palais du boulevard Foch démoli en 1961.</p></article>
+<article class="p seul"><a class="v" href="crue-1995/index.html" tabindex="-1" aria-hidden="true"><img src="img/crue-1.webp" alt=""><img src="img/crue-2.webp" alt=""><i></i><em>31 janvier 1995</em><em>Aujourd’hui</em></a>
+<h2><a href="crue-1995/index.html">La crue de janvier 1995</a></h2><p>Un avion de l’IGN a photographié la Maine juste après le pic à 6,66 mètres, de l’île Saint-Aubin au lac de Maine. Ses soixante clichés sont assemblés ici, avec dix-huit photos prises au bord de l’eau.</p></article>
+<article class="p seul"><a class="v haut" href="proces-du-ballon/index.html" tabindex="-1" aria-hidden="true"><img src="img/proces-1.webp" alt=""><img src="img/proces-2.webp" alt=""><i></i><em>Vers 1908</em><em>Aujourd’hui</em></a>
+<h2><a href="proces-du-ballon/index.html">Vraiment pris en ballon ?</a></h2><p>Neuf cartes postales se disent « prises en ballon », et il y a de quoi en douter. Examinez les six pièces, lancez le calcul, puis tranchez.</p></article>
 <div class="fam"><h2>Comprendre</h2><p>Pour les plus curieux : comment une photo prise en 1923 par un avion militaire arrive pile au-dessus de votre rue.</p></div>
-<article class="p large"><a class="v" href="technique/index.html" tabindex="-1" aria-hidden="true"><img src="img/tech-1.webp" alt=""><img src="img/tech-2.webp" alt=""><i></i><em>Photo de 1929</em><em>Relief mesuré au laser</em></a>
-<h2><a href="technique/index.html">Comment c’est fait</a></h2><p>Retrouver l’avion, le relief et l’objectif, puis remettre chaque photo à sa place, à un mètre près environ. Avec les essais ratés et les mesures.</p>
-<div class="liens"><a class="o" href="technique/index.html">Lire l’article</a></div></article>
-<article class="p"><a class="v" href="sources/index.html" tabindex="-1" aria-hidden="true"><img src="img/sources-1.webp" alt=""></a>
-<h2><a href="sources/index.html">D’où viennent les photos ?</a></h2><p>Les 3 224 clichés de l’IGN sur une carte, année par année, et ce que racontent les bords des films. Touchez votre quartier : combien de fois a-t-il été photographié ?</p>
-<div class="liens"><a class="o" href="sources/index.html">Ouvrir la carte</a></div></article>
-<article class="p"><a class="v" href="outils/index.html" tabindex="-1" aria-hidden="true"><img src="img/atelier-1.webp" alt=""></a>
-<h2><a href="outils/index.html">Les outils faits main</a></h2><p>739 repères posés un par un, et les outils fabriqués pour y arriver. Essayez d’en poser trois : l’écart s’affiche en mètres.</p>
-<div class="liens"><a class="o" href="outils/index.html">Essayer</a></div></article>
+<article class="p large seul"><a class="v" href="technique/index.html" tabindex="-1" aria-hidden="true"><img src="img/tech-1.webp" alt=""><img src="img/tech-2.webp" alt=""><i></i><em>Photo de 1929</em><em>Relief mesuré au laser</em></a>
+<h2><a href="technique/index.html">Comment c’est fait</a></h2><p>On cherche où était l’avion, puis on repose chaque photo sur la ville, à un mètre près environ. Les essais ratés sont racontés aussi.</p></article>
+<article class="p seul"><a class="v" href="sources/index.html" tabindex="-1" aria-hidden="true"><img src="img/sources-1.webp" alt=""></a>
+<h2><a href="sources/index.html">D’où viennent les photos ?</a></h2><p>Les 3 224 clichés de l’IGN sur une carte, année par année, et ce que racontent les bords des films. Touchez votre quartier : combien de fois a-t-il été photographié ?</p></article>
+<article class="p seul"><a class="v" href="outils/index.html" tabindex="-1" aria-hidden="true"><img src="img/atelier-1.webp" alt=""></a>
+<h2><a href="outils/index.html">Les outils faits main</a></h2><p>Les outils bricolés pour caler les vieilles photos à la main, avant de laisser faire le calcul.</p></article>
 </div>
 </main>
 <footer><div class="in"><p>Photographies aériennes et orthophotographies © IGN, Remonter le temps et BD ORTHO. Carte postale vers 1908 : Archives patrimoniales d’Angers. Vue actuelle de biais : Google.</p></div></footer>
@@ -95,6 +91,7 @@ footer{background:var(--nuit);color:var(--doux);font-size:14px}footer p{margin:0
 const A=[1923,1949,1964,1978,2002,2025],F=document.getElementById('frise'),n=A.length;let sel=-1;
 F.innerHTML=A.map((a,i)=>`<button data-i="${i}" aria-pressed="false" aria-label="Agrandir ${a}"><img src="img/h${a}.webp" alt="" draggable="false"><span><b>${a}</b></span></button>`).join('');
 const B=[...F.children];
+document.getElementById('suite').onclick=e=>{e.preventDefault();stop();document.getElementById('projets').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 // la bande choisie s'élargit, les autres gardent de quoi lire leur année
 function pose(k){sel=k;const g=k<0?1/n:innerWidth<760?.4:.5,p=k<0?1/n:(1-g)/(n-1);let x=0;B.forEach((b,i)=>{const l=i===k?g:p;b.style.setProperty('--a',x*100+'%');x+=l;b.style.setProperty('--b',Math.min(100,x*100)+'%');b.setAttribute('aria-pressed',i===k)})}
 pose(-1);
@@ -106,7 +103,6 @@ F.onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();const i=+b.
 let souris='';F.onpointermove=e=>{if(e.pointerType!=='mouse')return;
 // à l'ouverture, le navigateur signale une souris immobile : seul un vrai déplacement compte
 const ici=e.screenX+' '+e.screenY,bouge=souris&&souris!==ici;souris=ici;if(!bouge)return;stop();const b=e.target.closest('button');if(b&&+b.dataset.i!==sel)pose(+b.dataset.i)};F.onpointerleave=e=>{if(e.pointerType==='mouse'&&!demo)pose(-1)};
-document.getElementById('lieux').innerHTML='<a class="o" href="lieu-par-lieu/index.html">Ouvrir les lieux</a>'+[['port-ligny','Port-Ligny'],['chateau','Château'],['cathedrale','Cathédrale'],['ralliement','Ralliement'],['moliere','Molière'],['halles','Les Halles'],['gare','Gare'],['saint-serge','Saint-Serge'],['saint-nicolas','Saint-Nicolas'],['desjardins','Caserne Desjardins']].map(([k,t])=>`<a href="lieu-par-lieu/index.html#${k}">${t}</a>`).join('');
 }
 </script>
 </body>
