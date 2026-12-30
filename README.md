@@ -17,6 +17,7 @@ Un siècle de photos aériennes d'Angers, de 1908 à 2025, à comparer date par 
 | `technique/` | Comment les photos sont calées, et ce qui reste faux |
 | `sources/` | D'où viennent les photos : carte des 3 224 clichés de l'IGN et bords de films |
 | `outils/` | Les outils bricolés pour caler les vieilles photos à la main |
+| `partage/` | Images d'aperçu pour les réseaux sociaux |
 
 Le site est statique. Pour l'ouvrir en local : `python3 -m http.server`, puis <http://localhost:8000>.
 
@@ -34,6 +35,7 @@ Le site est statique. Pour l'ouvrir en local : `python3 -m http.server`, puis <h
 | Documents de `mairie/p/` et de `1944/p/` | Provenances diverses : Archives patrimoniales d'Angers, Inventaire général (Région Pays de la Loire et Ville d'Angers), Archives départementales, Bibliothèque municipale, collections privées, US National Archives, IGN. Le crédit de chaque image est en bas de sa page. Tous droits réservés, sauf mention « domaine public » ou CC0 |
 | Vues Google Earth, `meme-point-de-vue/img/*-neuf*`, `technique/i/ob-google.webp`, `outils/i/1929-google.webp`, `img/biais-2.webp` et `img/proces-2.webp` | Google et ses fournisseurs d'images. [Conditions de Google](https://about.google/brand-resource-center/products-and-services/geo-guidelines/) |
 | Photo du centre en 1949, fichiers `1949-centre-vieux*` et `o-1949-centre.webp` | Source et auteur inconnus. Aucun droit de réutilisation n'est accordé |
+| Images d'aperçu, `partage/` | Montages des photos ci-dessus, aux mêmes conditions. Le crédit est écrit sur chaque image |
 | Police Barlow, `polices/` | [SIL Open Font License 1.1](polices/OFL.txt) |
 
 Pour réutiliser une photo d'archives, il faut l'accord de ses ayants droit. Le crédit de chaque photo, avec sa cote et sa notice, figure en bas de la page où elle apparaît.
